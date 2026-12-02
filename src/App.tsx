@@ -1,6 +1,10 @@
-import { useState } from "react";
+import React, { useState } from "react";
 
 import styles from "./App.module.css";
+
+type Exact<T, Shape> = T & {
+  [K in Exclude<keyof T, keyof Shape>]?: never;
+};
 
 type Component<TProps, TDelegate extends React.ElementType, TOmit extends string = ""> = TProps &
   Omit<React.ComponentProps<TDelegate>, keyof TProps | TOmit>;
@@ -12,16 +16,18 @@ function View<TDelegate extends React.ElementType = "div">({
   as: Component = "div",
   horizontal,
   flex,
+  align,
   children,
   className,
   ...props
 }: Component<{
-    as?: TDelegate | "div",
-    horizontal?: boolean,
-    flex?: boolean,
-    className?: ClassName,
-    children?: React.ReactNode,
-}, TDelegate, "children">) {
+  as?: TDelegate | "div",
+  horizontal?: boolean,
+  flex?: boolean,
+  align?: "center",
+  className?: ClassName,
+  children?: React.ReactNode,
+}, TDelegate>) {
   const viewClassName = [
     styles.View,
     horizontal && styles.horizontal,
@@ -37,67 +43,29 @@ function View<TDelegate extends React.ElementType = "div">({
 }
 
 // oxfmt-ignore
-function Text<TDelegate extends React.ElementType = "div">({
-  as: Component = "div",
-  children,
-  ...props
-}: Component<{
-  as?: TDelegate | "div",
-}, TDelegate>) {
-  return (
-    <Component {...props}>
-      {children}
-    </Component>
-  )
-}
-
-// oxfmt-ignore
 function Text2<TDelegate extends React.ElementType = "div">({
   as: Component = "div",
   children,
   ...props
 }: Component<{
   as?: TDelegate | "div",
-}, TDelegate>) {
+  children: React.ReactNode,
+}, typeof View<TDelegate>>) {
   return (
-    <View as={Component as React.ElementType} {...props}>
+    <View align="center" as={Component as React.ElementType} {...props}>
       {children}
     </View>
   )
-}
-
-function Button(props: Component<object, typeof View<"div">>) {
-  return <View as="button">Press Me</View>;
-}
-
-function Button2<TDelegate extends React.ElementType = "button">({
-  as,
-  ...props
-}: Component<
-  {
-    as?: TDelegate | "div";
-  },
-  typeof View<"div">
->) {
-  return (
-    <View as={as as React.ElementType} {...props}>
-      Press Me
-    </View>
-  );
 }
 
 function App() {
   const [count, setCount] = useState(0);
 
   return (
-    <View flex>
-      <Text as="a" href="/" flex>
+    <View flex align="center">
+      <Text2 flex as="a" href="/">
         Hello
-      </Text>
-      <Text flex>foo</Text>
-      <Text2 flex>foo</Text2>
-      <Button flex></Button>
-      <Button2 flex as="button"></Button2>
+      </Text2>
     </View>
   );
 }
