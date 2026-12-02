@@ -1,0 +1,13 @@
+.View {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.horizontal {
+  flex-direction: row;
+}
+
+.flex {
+  flex: 1;
+}
