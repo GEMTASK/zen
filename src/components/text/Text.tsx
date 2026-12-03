@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import type { Component } from "../../types";
+import type { Component, FontSize } from "../../types";
 
 import View from "../view";
 
@@ -23,7 +23,7 @@ export default function Text<TDelegate extends React.ElementType = "div">({
   ...props
 }: Component<{
   as?: TDelegate | "div",
-  fontSize?: "12px" | "14px" | "18px" | "24px",
+  fontSize?: FontSize,
   children: React.ReactNode,
 }, typeof View<TDelegate>>) {
   const { parentElementIsText } = useContext(TextContext);

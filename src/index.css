@@ -1,5 +1,6 @@
 :root {
   --intuition-default-font: system-ui, "Segoe UI", Roboto, sans-serif;
+
   --intuition-content-color: hsl(210, 15%, 100%);
   --intuition-border-color: hsl(210, 13.79%, 88.63%);
   --intuition-panel-color: hsl(210, 16.67%, 97.65%);
