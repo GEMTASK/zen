@@ -23,7 +23,7 @@ export default function Text<TDelegate extends React.ElementType = "div">({
   ...props
 }: Component<{
   as?: TDelegate | "div",
-  fontSize?: "12px" | "14px",
+  fontSize?: "12px" | "14px" | "18px" | "24px",
   children: React.ReactNode,
 }, typeof View<TDelegate>>) {
   const { parentElementIsText } = useContext(TextContext);
