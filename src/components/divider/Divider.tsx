@@ -4,7 +4,7 @@ import { View } from "..";
 import styles from "./Divider.module.css";
 
 // oxfmt-ignore
-export default function Template({
+export default function Divider({
   className,
   ...props
 }: Component<object, typeof View<"div">>) {

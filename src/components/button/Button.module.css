@@ -1,0 +1,23 @@
+.Button {
+  outline: none;
+  border: none;
+  background: var(--intuition-primary-color);
+  color: white;
+  cursor: pointer;
+
+  &:focus-visible::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px dashed white;
+    border-radius: inherit;
+  }
+
+  &:active {
+    filter: brightness(0.9);
+  }
+}
+
+.pill {
+  border-radius: 9999px;
+}

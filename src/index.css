@@ -1,16 +1,17 @@
 :root {
   --intuition-default-font: system-ui, "Segoe UI", Roboto, sans-serif;
 
+  --intuition-primary-color: hsl(210, 85%, 60%);
   --intuition-content-color: hsl(210, 15%, 100%);
   --intuition-border-color: hsl(210, 13.79%, 88.63%);
   --intuition-panel-color: hsl(210, 16.67%, 97.65%);
   --intuition-gutter-color: hsl(210, 16.67%, 95.29%);
   --intuition-icon-color: hsl(210, 15.79%, 92.55%);
 
-  --intuition-24px-font-margin: -6px 0 -5px 0;
-  --intuition-18px-font-margin: -5px 0 -5px 0;
-  --intuition-14px-font-margin: -4px 0 -4px 0;
-  --intuition-12px-font-margin: -4px 0 -4px 0;
+  --intuition-24px-font-margin: -6px 0 -4px 0;
+  --intuition-18px-font-margin: -4px 0 -4px 0;
+  --intuition-14px-font-margin: -3px 0 -3px 0;
+  --intuition-12px-font-margin: -3px 0 -3px 0;
 }
 
 body {
