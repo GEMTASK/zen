@@ -1,0 +1,15 @@
+._panel {
+  background: var(--intuition-panel-color);
+}
+
+._gutter {
+  background: var(--intuition-gutter-color);
+}
+
+._icon {
+  background: var(--intuition-icon-color);
+}
+
+._divider {
+  background: var(--intuition-divider-color);
+}

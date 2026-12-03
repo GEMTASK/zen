@@ -1,0 +1,28 @@
+.top {
+  border-top: 1px solid var(--intuition-border-color);
+}
+
+.bottom {
+  border-bottom: 1px solid var(--intuition-border-color);
+}
+
+.left {
+  border-left: 1px solid var(--intuition-border-color);
+}
+
+.right {
+  border-right: 1px solid var(--intuition-border-color);
+}
+
+.top_bottom {
+  border-top: 1px solid var(--intuition-border-color);
+  border-bottom: 1px solid var(--intuition-border-color);
+}
+
+.top_right_bottom_left {
+  border: 1px solid var(--intuition-border-color);
+}
+
+.none {
+  border: none;
+}
