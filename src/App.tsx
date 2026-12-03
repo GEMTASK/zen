@@ -85,11 +85,9 @@ function Window({
       <View
         horizontal
         border="bottom"
-        // padding="8px 16px"
         fillColor="$panel"
+        rounded="top"
         style={{
-          borderTopLeftRadius: 4,
-          borderTopRightRadius: 4,
           justifyContent: "center",
           alignItems: "center",
           minHeight: 32,

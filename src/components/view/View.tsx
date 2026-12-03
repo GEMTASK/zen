@@ -2,6 +2,7 @@ import type { Component } from "../../types";
 
 import styles from "./View.module.css";
 import borderStyles from "../../styles/border.module.css";
+import roundedStyles from "../../styles/rounded.module.css";
 import paddingStyles from "../../styles/padding.module.css";
 import spacingStyles from "../../styles/spacing.module.css";
 import fillColorStyles from "../../styles/fillColor.module.css";
@@ -34,7 +35,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   fillColor?: "$content" | "$panel" | "$gutter" | "$icon" | "$border",
   absolute?: boolean;
   shadow?: boolean,
-  rounded?: boolean,
+  rounded?: boolean | "top",
   selectable?: boolean,
   className?: ClassName,
   children?: React.ReactNode,
@@ -49,7 +50,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
     fillColor && fillColorStyles[fillColor.replace(/\$/, "_")],
     absolute && styles.absolute,
     shadow && styles.shadow,
-    rounded && styles.rounded,
+    rounded && roundedStyles[rounded !== true ? rounded.replace(/ /, "_") : "top_right_bottom_left"],
     selectable && styles.selectable,
     className,
   ].flat().filter(Boolean).join(" ");
