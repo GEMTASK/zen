@@ -3,6 +3,7 @@ import type { Component } from "../../types";
 import styles from "./View.module.css";
 import borderStyles from "../../styles/border.module.css";
 import paddingStyles from "../../styles/padding.module.css";
+import spacingStyles from "../../styles/spacing.module.css";
 import fillColorStyles from "../../styles/fillColor.module.css";
 
 type ClassName = (undefined | false | string) | ClassName[];
@@ -13,8 +14,13 @@ export default function View<TDelegate extends React.ElementType = "div">({
   horizontal,
   flex,
   padding,
+  spacing,
   border,
   fillColor,
+  absolute,
+  shadow,
+  rounded,
+  selectable,
   children,
   className,
   ...props
@@ -22,9 +28,14 @@ export default function View<TDelegate extends React.ElementType = "div">({
   as?: TDelegate | "div",
   horizontal?: boolean,
   flex?: boolean,
-  padding?: "16px",
+  padding?: "8px" | "16px" | "8px 16px",
+  spacing?: "8px" | "16px",
   border?: boolean | "top" | "bottom",
   fillColor?: "$content" | "$panel" | "$gutter" | "$icon" | "$border",
+  absolute?: boolean;
+  shadow?: boolean,
+  rounded?: boolean,
+  selectable?: boolean,
   className?: ClassName,
   children?: React.ReactNode,
 }, TDelegate>) {
@@ -33,8 +44,13 @@ export default function View<TDelegate extends React.ElementType = "div">({
     horizontal && styles.horizontal,
     flex && styles.flex,
     padding && paddingStyles[`_${padding.replace(/ /, "_")}`],
+    spacing && spacingStyles[`_${spacing.replace(/ /, "_")}`],
     border && borderStyles[border !== true ? border.replace(/ /, "_") : "top_right_bottom_left"],
     fillColor && fillColorStyles[fillColor.replace(/\$/, "_")],
+    absolute && styles.absolute,
+    shadow && styles.shadow,
+    rounded && styles.rounded,
+    selectable && styles.selectable,
     className,
   ].flat().filter(Boolean).join(" ");
 
