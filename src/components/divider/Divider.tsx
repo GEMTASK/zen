@@ -10,7 +10,7 @@ export default function Template({
 }: Component<object, typeof View<"div">>) {
   return (
     <View
-      fillColor="divider"
+      fillColor="$border"
       className={[styles.Divider, className]}
       {...props}
     />

@@ -24,7 +24,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   flex?: boolean,
   padding?: "16px",
   border?: boolean | "top" | "bottom",
-  fillColor?: "_panel" | "_gutter" | "_icon" | "_divider",
+  fillColor?: "$content" | "$panel" | "$gutter" | "$icon" | "$border",
   className?: ClassName,
   children?: React.ReactNode,
 }, TDelegate>) {
@@ -34,7 +34,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
     flex && styles.flex,
     padding && paddingStyles[`_${padding.replace(/ /, "_")}`],
     border && borderStyles[border !== true ? border.replace(/ /, "_") : "top_right_bottom_left"],
-    fillColor && fillColorStyles[fillColor],
+    fillColor && fillColorStyles[fillColor.replace(/\$/, "_")],
     className,
   ].flat().filter(Boolean).join(" ");
 
