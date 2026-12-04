@@ -113,7 +113,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
       {...props}
     >
       {children}
-      {isTooltipVisible && tooltipElement && windowElement && createPortal(tooltipElement, windowElement)}
+      {isTooltipVisible && windowElement && createPortal(tooltipElement, windowElement)}
     </Component>
   );
 }
