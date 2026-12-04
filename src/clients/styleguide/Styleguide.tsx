@@ -7,9 +7,11 @@ const handleMenuItemClick = () => {
 };
 
 const menuItems = [
+  <Menu.Label label="Menu Label" />,
   <Menu.Item value="1" icon={HomeIcon} title="Menu Item 1" onClick={handleMenuItemClick} />, //
   <Menu.Item value="2" icon={HomeIcon} title="Longer Menu Item 2" />, //
   <Menu.Divider />,
+  <Menu.Label label="Menu Label" />,
   <Menu.Item icon={HomeIcon} title="Menu Item with no Value" />, //
 ];
 
@@ -52,6 +54,8 @@ export default function Styleguide() {
         <Text>14px</Text>
         <Divider />
         <Text fontSize="12px">12px</Text>
+        <Divider />
+        <Text fontSize="11px">11px</Text>
         <Divider />
       </View>
       <View horizontal spacing="8px">

@@ -18,6 +18,7 @@ const TextContext = React.createContext<TextContext>({
 export default function Text<TDelegate extends React.ElementType = "div">({
   as: Component = "div",
   light,
+  caps,
   fontSize,
   className,
   children,
@@ -25,6 +26,7 @@ export default function Text<TDelegate extends React.ElementType = "div">({
 }: Component<{
   as?: TDelegate | "div",
   light?: boolean,
+  caps?: boolean,
   fontSize?: FontSize,
   children: React.ReactNode,
 }, typeof View<TDelegate>>) {
@@ -32,6 +34,7 @@ export default function Text<TDelegate extends React.ElementType = "div">({
 
   const innerClassName = [
     light && styles.light,
+    caps && styles.caps,
     fontSize && fontSizeStyles[`_${fontSize}`],
   ].filter(Boolean).join(" ");
 

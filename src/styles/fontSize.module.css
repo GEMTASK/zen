@@ -1,3 +1,9 @@
+._11px {
+  font-size: 11px;
+  line-height: 16px;
+  margin: var(--intuition-11px-font-margin);
+}
+
 ._12px {
   font-size: 12px;
   line-height: 18px;

@@ -2,7 +2,15 @@ import React, { useState } from "react";
 
 import type { Component } from "../../types";
 
-import { View, Popover, Button, Divider } from "..";
+import { View, Popover, Button, Divider, Text } from "..";
+
+function MenuLabel({ label }: { label: string }) {
+  return (
+    <Text light caps style={{ margin: "8px 12px" }} fontSize="11px">
+      {label}
+    </Text>
+  );
+}
 
 function MenuDivider() {
   return <Divider style={{ margin: "8px 16px" }} />;
@@ -93,4 +101,5 @@ export default function Menu({
 }
 
 Menu.Item = MenuItem;
+Menu.Label = MenuLabel;
 Menu.Divider = MenuDivider;
