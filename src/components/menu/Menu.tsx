@@ -2,19 +2,38 @@ import React from "react";
 
 import type { Component } from "../../types";
 
-import { View, Popover, Button } from "..";
+import { View, Popover, Button, Divider } from "..";
 
-function MenuItem({ title, children }: Component<{ title: string }, typeof Button>) {
+function MenuDivider() {
+  return <Divider style={{ margin: "8px 16px" }} />;
+}
+
+function MenuItem({
+  title,
+  value,
+  children,
+  onClick,
+  _onSelect,
+  ...props
+}: Component<
+  { title: string; value?: string; _onSelect?: (value: string | undefined) => void },
+  typeof Button
+>) {
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    onClick?.(event);
+
+    _onSelect?.(value);
+  };
+
   return (
     <Button
       hover
-      // align="middle left"
+      align="middle left"
       // fontWeight="400"
-      // cornerRadius="0px"
       // tooltipAnchor="right"
       // style={{ whiteSpace: "nowrap", ...style }}
-      // onClick={handleClick}
-      // {...props}
+      onClick={handleClick}
+      {...props}
     >
       {title ?? children}
     </Button>
@@ -26,21 +45,28 @@ function MenuItem({ title, children }: Component<{ title: string }, typeof Butto
 export default function Menu({
   items,
   children,
+  onItemSelect,
   ...props
 }: Component<
   {
     items: React.ReactElement<{
-      onSelect?: (value: string | undefined) => void;
+      _onSelect?: (value: string) => void;
     }>[];
+    onItemSelect?: (value: string | undefined) => void;
   },
   typeof Popover,
   "content"
 >) {
+  const handleItemSelect = (value: string) => {
+    onItemSelect?.(value);
+  };
+
   const popoverContent = (
     <View padding="8px 0px">
       {items.map((item, index) =>
         React.cloneElement(item, {
           key: index,
+          _onSelect: handleItemSelect,
         }),
       )}
     </View>
@@ -54,3 +80,4 @@ export default function Menu({
 }
 
 Menu.Item = MenuItem;
+Menu.Divider = MenuDivider;

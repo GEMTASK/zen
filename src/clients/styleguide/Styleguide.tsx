@@ -1,15 +1,21 @@
 import { HomeIcon } from "lucide-react";
 
-import { Button, Divider, Menu, Popover, Text, View } from "../../components";
+import { Button, Divider, Menu, Text, View } from "../../components";
 
-const popoverContent = (
-  <View padding="8px 0px">
-    <Button hover>Menu Item 1</Button>
-    <Button hover>Menu Item 2</Button>
-  </View>
-);
+const handleMenuItemClick = () => {
+  console.log("Menu Item 1");
+};
 
-const menuItems = [<Button hover>Menu Item 1</Button>, <Button hover>Menu Item 2</Button>];
+const menuItems = [
+  <Menu.Item value="1" icon={HomeIcon} title="Menu Item 1" onClick={handleMenuItemClick} />, //
+  <Menu.Item value="2" icon={HomeIcon} title="Longer Menu Item 2" />, //
+  <Menu.Divider />,
+  <Menu.Item icon={HomeIcon} title="Menu Item with no Value" />, //
+];
+
+const handleMenuItemSelect = (value: string | undefined) => {
+  console.log(value);
+};
 
 export default function Styleguide() {
   return (
@@ -23,7 +29,7 @@ export default function Styleguide() {
           Hello
         </Text>
       </View>
-      <Menu items={menuItems}>
+      <Menu items={menuItems} onItemSelect={handleMenuItemSelect}>
         <View
           border="bottom"
           padding="16px"

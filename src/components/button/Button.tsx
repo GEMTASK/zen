@@ -40,7 +40,7 @@ export default function Button({
       className={buttonClassName}
       {...props}
     >
-      {icon && <Icon icon={icon} size={16} />}
+      {icon && <Icon icon={icon} size={16} style={{ margin: "-2px 0" }} />}
       <Text>{children}</Text>
     </View>
   );
