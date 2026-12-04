@@ -5,6 +5,7 @@ import View from "../view";
 
 import styles from "./Text.module.css";
 import fontSizeStyles from "../../styles/fontSize.module.css";
+import fontWeightStyles from "../../styles/fontWeight.module.css";
 
 type TextContext = {
   parentElementIsText: boolean;
@@ -20,6 +21,7 @@ export default function Text<TDelegate extends React.ElementType = "div">({
   light,
   caps,
   fontSize,
+  fontWeight,
   className,
   children,
   ...props
@@ -28,6 +30,7 @@ export default function Text<TDelegate extends React.ElementType = "div">({
   light?: boolean,
   caps?: boolean,
   fontSize?: FontSize,
+  fontWeight?: "500" | "600" | "700",
   children: React.ReactNode,
 }, typeof View<TDelegate>>) {
   const { parentElementIsText } = useContext(TextContext);
@@ -36,6 +39,7 @@ export default function Text<TDelegate extends React.ElementType = "div">({
     light && styles.light,
     caps && styles.caps,
     fontSize && fontSizeStyles[`_${fontSize}`],
+    fontWeight && fontWeightStyles[`_${fontWeight}`],
   ].filter(Boolean).join(" ");
 
   if (parentElementIsText) {

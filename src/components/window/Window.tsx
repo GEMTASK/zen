@@ -98,7 +98,9 @@ export default function Window({
         onPointerMove={handleTitlebarPointerMove}
         onPointerUp={handleTitlebarPointerUp}
       >
-        <Text>Window</Text>
+        <Text light fontWeight="700">
+          Window
+        </Text>
       </View>
       {children}
     </View>
