@@ -17,13 +17,19 @@ const menuItems = [
 ];
 
 const selectOptions = [
-  { value: 1, label: "One" }, //
-  { value: 2, label: "Two" }, //
-  { value: 3, label: "Three" }, //
+  "Options",
+  { value: 1, icon: HomeIcon, label: "Option One" }, //
+  { value: 2, icon: HomeIcon, label: "Option Two" }, //
+  { value: 3, icon: HomeIcon, label: "Option Three" }, //
+  null,
+  "More Options",
+  { value: 4, icon: HomeIcon, label: "Option Four" }, //
+  { value: 5, icon: HomeIcon, label: "Option Five" }, //
+  { value: 6, icon: HomeIcon, label: "Option Six" }, //
 ];
 
 export default function Styleguide() {
-  const [selectValue, setSelectValue] = useState<number>(0);
+  const [selectValue, setSelectValue] = useState<number>(1);
 
   const handleMenuItemSelect = (value: string | number | null | undefined) => {
     console.log(value);
