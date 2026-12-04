@@ -71,6 +71,7 @@ export default function Window({
 
   return (
     <View
+      id="window"
       absolute
       shadow
       rounded

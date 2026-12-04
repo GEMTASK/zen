@@ -6,6 +6,8 @@ import roundedStyles from "../../styles/rounded.module.css";
 import paddingStyles from "../../styles/padding.module.css";
 import spacingStyles from "../../styles/spacing.module.css";
 import fillColorStyles from "../../styles/fillColor.module.css";
+import { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 type ClassName = (undefined | false | string) | ClassName[];
 
@@ -22,6 +24,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   shadow,
   rounded,
   selectable,
+  tooltip,
   children,
   className,
   ...props
@@ -37,9 +40,46 @@ export default function View<TDelegate extends React.ElementType = "div">({
   shadow?: boolean,
   rounded?: boolean | "top",
   selectable?: boolean,
+  tooltip?: React.ReactNode,
   className?: ClassName,
   children?: React.ReactNode,
 }, TDelegate>) {
+  const [isTooltipVisible, setIstooltipVisible] = useState(false);
+  const [windowElement, setWindowElement] = useState<HTMLElement | null>();
+
+  const viewElementRef = useRef<HTMLDivElement>(null);
+  const tooltipElementRef = useRef<HTMLDivElement>(null);
+
+  const handlePointerEnter = () => {
+    if (tooltip) {
+      setIstooltipVisible(true);
+    }
+  };
+
+  const handlePointerLeave = () => {
+    if (tooltip) {
+      setIstooltipVisible(false);
+    }
+  };
+
+  useLayoutEffect(() => {
+    if (isTooltipVisible && viewElementRef.current && tooltipElementRef.current && windowElement) {
+      const viewClientRect = viewElementRef.current.getBoundingClientRect();
+      const tooltipClientRect = tooltipElementRef.current.getBoundingClientRect();
+      const windowClientRect = windowElement.getBoundingClientRect();
+
+      const view = {
+        left: viewClientRect.left - windowClientRect.left,
+        top: viewClientRect.top - windowClientRect.top
+      };
+
+      tooltipElementRef.current.style.left = `${view.left - (tooltipClientRect.width - viewClientRect.width) / 2}px`;
+      tooltipElementRef.current.style.top = `${view.top - tooltipClientRect.height - 8}px`;
+    }
+
+    setWindowElement(viewElementRef.current?.closest("#window"));
+  }, [isTooltipVisible, windowElement]);
+
   const viewClassName = [
     styles.View,
     horizontal && styles.horizontal,
@@ -55,9 +95,16 @@ export default function View<TDelegate extends React.ElementType = "div">({
     className,
   ].flat().filter(Boolean).join(" ");
 
+  const tooltipElement = tooltip && (
+    <div ref={tooltipElementRef} className={styles.tooltip}>
+      {tooltip}
+    </div>
+  );
+
   return (
-    <Component className={viewClassName} {...props}>
+    <Component ref={viewElementRef} className={viewClassName} onPointerEnter={handlePointerEnter} onPointerLeave={handlePointerLeave} {...props}>
       {children}
+      {isTooltipVisible && tooltipElement && windowElement && createPortal(tooltipElement, windowElement)}
     </Component>
   );
 }

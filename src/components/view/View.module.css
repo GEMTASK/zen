@@ -1,3 +1,13 @@
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 .View {
   display: flex;
   flex-direction: column;
@@ -29,4 +39,15 @@
 
 .selectable {
   user-select: text;
+}
+
+.tooltip {
+  position: absolute;
+  font: 14px/14px var(--intuition-default-font);
+  background: #495057;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  width: max-content;
+  animation: 0.1s ease-in 0.3s backwards fadeIn;
 }

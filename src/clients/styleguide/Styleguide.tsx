@@ -13,7 +13,13 @@ export default function Styleguide() {
           Hello
         </Text>
       </View>
-      <View border="bottom" padding="16px" spacing="8px" fillColor="$gutter">
+      <View
+        border="bottom"
+        padding="16px"
+        spacing="8px"
+        fillColor="$gutter"
+        tooltip="Some tooltip text"
+      >
         <Text style={{ fontWeight: 500 }}>Header Title</Text>
         <Text fontSize="12px">Hello</Text>
       </View>
