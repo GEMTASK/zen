@@ -1,6 +1,6 @@
 import { HomeIcon } from "lucide-react";
 
-import { Button, Divider, Text, View } from "../../components";
+import { Button, Divider, Popover, Text, View } from "../../components";
 
 export default function Styleguide() {
   return (
@@ -14,19 +14,20 @@ export default function Styleguide() {
           Hello
         </Text>
       </View>
-      <View
-        clickable
-        border="bottom"
-        padding="16px"
-        spacing="8px"
-        fillColor="$gutter"
-        tooltip="Some tooltip text"
-      >
-        <Text style={{ fontWeight: 500 }}>Header Title</Text>
-        <Text light fontSize="12px">
-          Hello
-        </Text>
-      </View>
+      <Popover content={<Text padding="16px">Hello</Text>}>
+        <View
+          border="bottom"
+          padding="16px"
+          spacing="8px"
+          fillColor="$gutter"
+          tooltip="Some tooltip text"
+        >
+          <Text style={{ fontWeight: 500 }}>Header Title</Text>
+          <Text light fontSize="12px">
+            Hello
+          </Text>
+        </View>
+      </Popover>
       <View selectable padding="16px">
         <Divider />
         <Text fontSize="24px">24px</Text>

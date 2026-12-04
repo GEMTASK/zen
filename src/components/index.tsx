@@ -3,5 +3,6 @@ export { default as Text } from "./text";
 export { default as Icon } from "./icon";
 export { default as Button } from "./button";
 export { default as Divider } from "./divider";
+export { default as Popover } from "./popover";
 export { default as Window } from "./window";
 export { default as Desktop } from "./desktop";
