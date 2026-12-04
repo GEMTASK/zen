@@ -6,21 +6,24 @@ import type { Component } from "../../types";
 import { View } from "..";
 
 export default function Popover({
+  isVisible,
   content,
   children,
+  onVisibilityChange,
   ...props
 }: Component<
   {
+    isVisible: boolean;
     content: React.ReactNode;
     children: React.ReactElement<{
       ref: React.RefObject<HTMLDivElement | null>;
       clickable?: boolean;
       onClick: React.MouseEventHandler;
     }>;
+    onVisibilityChange?: (isVisible: boolean) => void;
   },
   typeof View<"div">
 >) {
-  const [isVisible, setIsVisible] = useState(false);
   const [windowElement, setWindowElement] = useState<HTMLElement | null>();
 
   const childElementRef = useRef<HTMLDivElement>(null);
@@ -32,7 +35,7 @@ export default function Popover({
       popoverElementRef.current !== event.target &&
       !popoverElementRef.current?.contains(event.target as HTMLElement)
     ) {
-      setIsVisible(false);
+      onVisibilityChange?.(false);
     }
   }, []);
 
@@ -88,7 +91,7 @@ export default function Popover({
           ref: childElementRef,
           clickable: true,
           onClick: (event: React.MouseEvent) => {
-            setIsVisible(true);
+            onVisibilityChange?.(true);
 
             onlyChild.props.onClick?.(event);
           },

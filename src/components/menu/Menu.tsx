@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 import type { Component } from "../../types";
 
@@ -55,10 +55,18 @@ export default function Menu({
     onItemSelect?: (value: string | undefined) => void;
   },
   typeof Popover,
-  "content"
+  "isVisible" | "content"
 >) {
+  const [isPopoverVisible, setIsPopoverVisible] = useState(false);
+
   const handleItemSelect = (value: string) => {
     onItemSelect?.(value);
+
+    setIsPopoverVisible(false);
+  };
+
+  const handlePopoverVisibilityChange = (isVisible: boolean) => {
+    setIsPopoverVisible(isVisible);
   };
 
   const popoverContent = (
@@ -73,7 +81,12 @@ export default function Menu({
   );
 
   return (
-    <Popover content={popoverContent} {...props}>
+    <Popover
+      isVisible={isPopoverVisible}
+      content={popoverContent}
+      onVisibilityChange={handlePopoverVisibilityChange}
+      {...props}
+    >
       {children}
     </Popover>
   );
