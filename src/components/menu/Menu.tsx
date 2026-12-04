@@ -37,7 +37,7 @@ export default function Menu({
   "content"
 >) {
   const popoverContent = (
-    <View>
+    <View padding="8px 0px">
       {items.map((item, index) =>
         React.cloneElement(item, {
           key: index,

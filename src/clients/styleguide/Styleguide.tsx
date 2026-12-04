@@ -1,6 +1,6 @@
 import { HomeIcon } from "lucide-react";
 
-import { Button, Divider, Popover, Text, View } from "../../components";
+import { Button, Divider, Menu, Popover, Text, View } from "../../components";
 
 const popoverContent = (
   <View padding="8px 0px">
@@ -8,6 +8,8 @@ const popoverContent = (
     <Button hover>Menu Item 2</Button>
   </View>
 );
+
+const menuItems = [<Button hover>Menu Item 1</Button>, <Button hover>Menu Item 2</Button>];
 
 export default function Styleguide() {
   return (
@@ -21,7 +23,7 @@ export default function Styleguide() {
           Hello
         </Text>
       </View>
-      <Popover content={popoverContent}>
+      <Menu items={menuItems}>
         <View
           border="bottom"
           padding="16px"
@@ -34,7 +36,7 @@ export default function Styleguide() {
             Hello
           </Text>
         </View>
-      </Popover>
+      </Menu>
       <View selectable padding="16px">
         <Divider />
         <Text fontSize="24px">24px</Text>
