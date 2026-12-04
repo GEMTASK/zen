@@ -9,30 +9,24 @@ const handleMenuItemClick = () => {
 
 const menuItems = [
   <Menu.Label label="Menu Label" />,
-  <Menu.Item value="1" icon={HomeIcon} title="Menu Item 1" onClick={handleMenuItemClick} />, //
-  <Menu.Item value={2} icon={HomeIcon} title="Longer Menu Item 2" />, //
+  <Menu.Item value="1" icon={HomeIcon} title="Menu Item 1" onClick={handleMenuItemClick} />,
+  <Menu.Item value={2} icon={HomeIcon} title="Longer Menu Item 2" />,
   <Menu.Divider />,
   <Menu.Label label="Menu Label" />,
-  <Menu.Item icon={HomeIcon} title="Menu Item with no Value" />, //
+  <Menu.Item icon={HomeIcon} title="Menu Item with no Value" />,
 ];
 
 const selectOptions = [
   "Options",
-  { value: 1, icon: HomeIcon, label: "Option One" }, //
-  { value: 2, icon: HomeIcon, label: "Option Two" }, //
-  { value: 3, icon: HomeIcon, label: "Option Three" }, //
+  { value: 1, icon: HomeIcon, label: "Option One" },
+  { value: 2, icon: HomeIcon, label: "Option Two" },
+  { value: 3, icon: HomeIcon, label: "Option Three" },
   null,
-  "More Options",
-  { value: 4, icon: HomeIcon, label: "Option Four" }, //
-  { value: 5, icon: HomeIcon, label: "Option Five" }, //
-  { value: 6, icon: HomeIcon, label: "Option Six" }, //
   [
     "More Options",
-    {
-      value: 7,
-      icon: HomeIcon,
-      label: "Option Six",
-    },
+    { value: 4, icon: HomeIcon, label: "Option Four" },
+    { value: 5, icon: HomeIcon, label: "Option Five" },
+    { value: 6, icon: HomeIcon, label: "Option Six" },
   ],
 ];
 
