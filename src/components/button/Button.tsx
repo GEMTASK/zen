@@ -23,8 +23,8 @@ export default function Button({
       as="button"
       padding="8px 16px"
       spacing="8px"
+      align="middle center"
       className={buttonClassName}
-      style={{ justifyContent: "center", alignItems: "center" }}
       {...props}
     >
       {icon && <Icon icon={icon} size={16} />}

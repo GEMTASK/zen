@@ -6,3 +6,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+.light {
+  opacity: 0.6;
+}

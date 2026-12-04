@@ -17,18 +17,21 @@ const TextContext = React.createContext<TextContext>({
 // oxfmt-ignore
 export default function Text<TDelegate extends React.ElementType = "div">({
   as: Component = "div",
+  light,
   fontSize,
   className,
   children,
   ...props
 }: Component<{
   as?: TDelegate | "div",
+  light?: boolean,
   fontSize?: FontSize,
   children: React.ReactNode,
 }, typeof View<TDelegate>>) {
   const { parentElementIsText } = useContext(TextContext);
 
   const innerClassName = [
+    light && styles.light,
     fontSize && fontSizeStyles[`_${fontSize}`],
   ].filter(Boolean).join(" ");
 

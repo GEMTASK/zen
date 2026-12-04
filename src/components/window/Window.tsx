@@ -89,9 +89,8 @@ export default function Window({
         border="bottom"
         fillColor="$panel"
         rounded="top"
+        align="middle center"
         style={{
-          justifyContent: "center",
-          alignItems: "center",
           minHeight: 32,
         }}
         onPointerDown={handleTitlebarPointerDown}

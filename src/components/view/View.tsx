@@ -1,3 +1,6 @@
+import { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+
 import type { Component } from "../../types";
 
 import styles from "./View.module.css";
@@ -6,8 +9,8 @@ import roundedStyles from "../../styles/rounded.module.css";
 import paddingStyles from "../../styles/padding.module.css";
 import spacingStyles from "../../styles/spacing.module.css";
 import fillColorStyles from "../../styles/fillColor.module.css";
-import { useLayoutEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import alignVerticalStyles from "../../styles/alignVerti.module.css";
+import alignHorizontalStyles from "../../styles/alignHoriz.module.css";
 
 type ClassName = (undefined | false | string) | ClassName[];
 
@@ -15,6 +18,7 @@ type ClassName = (undefined | false | string) | ClassName[];
 export default function View<TDelegate extends React.ElementType = "div">({
   as: Component = "div",
   horizontal,
+  align,
   flex,
   padding,
   spacing,
@@ -32,6 +36,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
 }: Component<{
   as?: TDelegate | "div",
   horizontal?: boolean,
+  align?: "middle center"
   flex?: boolean,
   padding?: "8px" | "16px" | "8px 16px",
   spacing?: "8px" | "16px",
@@ -82,9 +87,12 @@ export default function View<TDelegate extends React.ElementType = "div">({
     setWindowElement(viewElementRef.current?.closest("#window"));
   }, [isTooltipVisible, windowElement]);
 
+  const alignStyles = horizontal ? alignHorizontalStyles : alignVerticalStyles;
+
   const viewClassName = [
     styles.View,
     horizontal && styles.horizontal,
+    align && alignStyles[align.replace(/ /, "_")],
     flex && styles.flex,
     padding && paddingStyles[`_${padding.replace(/ /, "_")}`],
     spacing && spacingStyles[`_${spacing.replace(/ /, "_")}`],

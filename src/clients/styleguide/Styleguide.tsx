@@ -1,4 +1,5 @@
 import { HomeIcon } from "lucide-react";
+
 import { Button, Divider, Text, View } from "../../components";
 
 export default function Styleguide() {
@@ -22,7 +23,9 @@ export default function Styleguide() {
         tooltip="Some tooltip text"
       >
         <Text style={{ fontWeight: 500 }}>Header Title</Text>
-        <Text fontSize="12px">Hello</Text>
+        <Text light fontSize="12px">
+          Hello
+        </Text>
       </View>
       <View selectable padding="16px">
         <Divider />
