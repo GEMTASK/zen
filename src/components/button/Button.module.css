@@ -17,6 +17,10 @@
   }
 
   &:active {
+    filter: brightness(0.95);
+  }
+
+  &.primary:active {
     filter: brightness(0.9);
   }
 
