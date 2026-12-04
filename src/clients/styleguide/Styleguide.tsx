@@ -26,6 +26,14 @@ const selectOptions = [
   { value: 4, icon: HomeIcon, label: "Option Four" }, //
   { value: 5, icon: HomeIcon, label: "Option Five" }, //
   { value: 6, icon: HomeIcon, label: "Option Six" }, //
+  [
+    "More Options",
+    {
+      value: 7,
+      icon: HomeIcon,
+      label: "Option Six",
+    },
+  ],
 ];
 
 export default function Styleguide() {

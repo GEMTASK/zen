@@ -11,6 +11,8 @@ type OptionValue<TValue> =
       value: TValue;
     };
 
+type OptionValueArray<TValue> = OptionValue<TValue> | OptionValue<TValue>[];
+
 export default function Select<TValue extends string | number | null | undefined>({
   value,
   options,
@@ -19,7 +21,7 @@ export default function Select<TValue extends string | number | null | undefined
 }: Component<
   {
     value: TValue;
-    options: OptionValue<TValue>[];
+    options: OptionValueArray<TValue>[];
     onValueChange?: (value: string | number | null | undefined) => void;
   },
   typeof Menu,
@@ -29,7 +31,9 @@ export default function Select<TValue extends string | number | null | undefined
     onValueChange?.(value);
   };
 
-  const menuItems = options.map((option) =>
+  const flattenedOptions = options.flat() as OptionValue<TValue>[];
+
+  const menuItems = flattenedOptions.map((option) =>
     option === null ? (
       <Menu.Divider />
     ) : typeof option === "string" ? (
@@ -44,7 +48,9 @@ export default function Select<TValue extends string | number | null | undefined
     ),
   );
 
-  const optionValues = options.filter((option) => option !== null && typeof option !== "string");
+  const optionValues = flattenedOptions.filter(
+    (option) => option !== null && typeof option !== "string",
+  );
 
   return (
     <Menu items={menuItems} onItemSelect={handleMenuItemSelect} {...props}>

@@ -6,7 +6,7 @@ import { View, Popover, Button, Divider, Text } from "..";
 
 function MenuLabel({ label }: { label: string }) {
   return (
-    <Text light caps style={{ margin: "8px 12px" }} fontSize="11px">
+    <Text light caps style={{ margin: "8px 16px" }} fontSize="11px">
       {label}
     </Text>
   );
