@@ -1,8 +1,7 @@
 .Button {
   outline: none;
   border: none;
-  background: var(--intuition-primary-color);
-  color: white;
+  background: none;
   cursor: pointer;
 
   &:focus-visible::before {
@@ -16,8 +15,22 @@
   &:active {
     filter: brightness(0.9);
   }
+
+  &.primary {
+    background: var(--intuition-primary-color);
+    color: white;
+  }
+
+  &.hover:hover {
+    background: var(--intuition-icon-color);
+  }
 }
 
 .pill {
   border-radius: 9999px;
+}
+
+.primary {
+  background: var(--intuition-primary-color);
+  background: white;
 }

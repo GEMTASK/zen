@@ -7,15 +7,28 @@ import styles from "./Button.module.css";
 export default function Button({
   pill,
   icon,
+  primary,
+  hover,
   clickable,
   className,
   children,
   ...props
 }: Component<
-  { pill?: boolean; icon?: React.ComponentProps<typeof Icon>["icon"] },
+  {
+    pill?: boolean;
+    icon?: React.ComponentProps<typeof Icon>["icon"];
+    primary?: boolean;
+    hover?: boolean;
+  },
   typeof View<"button">
 >) {
-  const buttonClassName = [styles.Button, pill && styles.pill, className];
+  const buttonClassName = [
+    styles.Button,
+    pill && styles.pill,
+    primary && styles.primary,
+    hover && styles.hover,
+    className,
+  ];
 
   return (
     <View

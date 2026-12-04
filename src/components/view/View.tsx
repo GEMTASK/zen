@@ -38,7 +38,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   horizontal?: boolean,
   align?: "middle center"
   flex?: boolean,
-  padding?: "8px" | "16px" | "8px 16px",
+  padding?: "8px" | "16px" | "8px 0px" | "8px 16px",
   spacing?: "8px" | "16px",
   border?: boolean | "top" | "bottom",
   fillColor?: "$content" | "$panel" | "$gutter" | "$icon" | "$border",

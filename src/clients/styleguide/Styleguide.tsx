@@ -2,6 +2,13 @@ import { HomeIcon } from "lucide-react";
 
 import { Button, Divider, Popover, Text, View } from "../../components";
 
+const popoverContent = (
+  <View padding="8px 0px">
+    <Button hover>Menu Item 1</Button>
+    <Button hover>Menu Item 2</Button>
+  </View>
+);
+
 export default function Styleguide() {
   return (
     <View padding="16px">
@@ -14,7 +21,7 @@ export default function Styleguide() {
           Hello
         </Text>
       </View>
-      <Popover content={<Text padding="16px">Hello</Text>}>
+      <Popover content={popoverContent}>
         <View
           border="bottom"
           padding="16px"
@@ -39,7 +46,7 @@ export default function Styleguide() {
         <Text fontSize="12px">12px</Text>
         <Divider />
       </View>
-      <Button pill icon={HomeIcon} onClick={() => alert("Clicked!")}>
+      <Button primary pill icon={HomeIcon}>
         Press Me
       </Button>
     </View>
