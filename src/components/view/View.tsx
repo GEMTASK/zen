@@ -102,7 +102,13 @@ export default function View<TDelegate extends React.ElementType = "div">({
   );
 
   return (
-    <Component ref={viewElementRef} className={viewClassName} onPointerEnter={handlePointerEnter} onPointerLeave={handlePointerLeave} {...props}>
+    <Component
+      ref={viewElementRef}
+      className={viewClassName}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      {...props}
+    >
       {children}
       {isTooltipVisible && tooltipElement && windowElement && createPortal(tooltipElement, windowElement)}
     </Component>
