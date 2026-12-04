@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { HomeIcon } from "lucide-react";
 
-import { Button, Divider, Menu, Text, View } from "../../components";
+import { Button, Divider, Menu, Select, Text, View } from "../../components";
 
 const handleMenuItemClick = () => {
   console.log("Menu Item 1");
@@ -9,17 +10,35 @@ const handleMenuItemClick = () => {
 const menuItems = [
   <Menu.Label label="Menu Label" />,
   <Menu.Item value="1" icon={HomeIcon} title="Menu Item 1" onClick={handleMenuItemClick} />, //
-  <Menu.Item value="2" icon={HomeIcon} title="Longer Menu Item 2" />, //
+  <Menu.Item value={2} icon={HomeIcon} title="Longer Menu Item 2" />, //
   <Menu.Divider />,
   <Menu.Label label="Menu Label" />,
   <Menu.Item icon={HomeIcon} title="Menu Item with no Value" />, //
 ];
 
-const handleMenuItemSelect = (value: string | undefined) => {
-  console.log(value);
-};
+const selectOptions = [
+  { value: 1, label: "One" }, //
+  { value: 2, label: "Two" }, //
+  { value: 3, label: "Three" }, //
+];
 
 export default function Styleguide() {
+  const [selectValue, setSelectValue] = useState<number>(0);
+
+  const handleMenuItemSelect = (value: string | number | null | undefined) => {
+    console.log(value);
+  };
+
+  const handleSelectValueChange = (value: string | number | null | undefined) => {
+    console.log(value);
+
+    if (typeof value !== "number") {
+      return;
+    }
+
+    setSelectValue(value);
+  };
+
   return (
     <View padding="16px">
       <View flex horizontal border="bottom" fillColor="$panel" padding="16px" spacing="16px">
@@ -45,6 +64,13 @@ export default function Styleguide() {
           </Text>
         </View>
       </Menu>
+      <View horizontal padding="16px">
+        <Select
+          value={selectValue}
+          options={selectOptions}
+          onValueChange={handleSelectValueChange}
+        />
+      </View>
       <View selectable padding="16px">
         <Divider />
         <Text fontSize="24px">24px</Text>

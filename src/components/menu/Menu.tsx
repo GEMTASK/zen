@@ -24,7 +24,11 @@ function MenuItem({
   _onSelect,
   ...props
 }: Component<
-  { title: string; value?: string; _onSelect?: (value: string | undefined) => void },
+  {
+    title: string;
+    value?: string | number | null | undefined;
+    _onSelect?: (value: string | number | null | undefined) => void;
+  },
   typeof Button
 >) {
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -58,16 +62,16 @@ export default function Menu({
 }: Component<
   {
     items: React.ReactElement<{
-      _onSelect?: (value: string) => void;
+      _onSelect?: (value: string | number | null | undefined) => void;
     }>[];
-    onItemSelect?: (value: string | undefined) => void;
+    onItemSelect?: (value: string | number | null | undefined) => void;
   },
   typeof Popover,
   "isVisible" | "content"
 >) {
   const [isPopoverVisible, setIsPopoverVisible] = useState(false);
 
-  const handleItemSelect = (value: string) => {
+  const handleItemSelect = (value: string | number | null | undefined) => {
     onItemSelect?.(value);
 
     setIsPopoverVisible(false);

@@ -32,6 +32,10 @@
   &.hover:hover {
     background: var(--intuition-icon-color);
   }
+
+  &.selected {
+    background: var(--intuition-selected-color);
+  }
 }
 
 .pill {
