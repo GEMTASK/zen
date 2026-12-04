@@ -14,6 +14,7 @@ export default function Styleguide() {
         </Text>
       </View>
       <View
+        clickable
         border="bottom"
         padding="16px"
         spacing="8px"

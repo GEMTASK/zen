@@ -41,6 +41,12 @@
   user-select: text;
 }
 
+.clickable {
+  &:active {
+    opacity: 0.6;
+  }
+}
+
 .tooltip {
   position: absolute;
   font: 14px/14px var(--intuition-default-font);

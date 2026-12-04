@@ -25,6 +25,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   rounded,
   selectable,
   tooltip,
+  clickable,
   children,
   className,
   ...props
@@ -41,6 +42,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   rounded?: boolean | "top",
   selectable?: boolean,
   tooltip?: React.ReactNode,
+  clickable?: boolean,
   className?: ClassName,
   children?: React.ReactNode,
 }, TDelegate>) {
@@ -92,6 +94,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
     shadow && styles.shadow,
     rounded && roundedStyles[rounded !== true ? rounded.replace(/ /, "_") : "top_right_bottom_left"],
     selectable && styles.selectable,
+    clickable && styles.clickable,
     className,
   ].flat().filter(Boolean).join(" ");
 
