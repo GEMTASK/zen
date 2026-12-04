@@ -7,6 +7,7 @@ import styles from "./Button.module.css";
 export default function Button({
   pill,
   icon,
+  clickable,
   className,
   children,
   ...props
