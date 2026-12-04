@@ -46,9 +46,14 @@ export default function Styleguide() {
         <Text fontSize="12px">12px</Text>
         <Divider />
       </View>
-      <Button primary pill icon={HomeIcon}>
-        Press Me
-      </Button>
+      <View horizontal spacing="8px">
+        <Button pill icon={HomeIcon}>
+          Press Me
+        </Button>
+        <Button primary pill icon={HomeIcon}>
+          Press Me
+        </Button>
+      </View>
     </View>
   );
 }
