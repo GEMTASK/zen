@@ -81,6 +81,7 @@ export default function Window({
         left: position?.x,
         top: position?.y,
         zIndex: order,
+        minHeight: 32,
       }}
       onPointerDown={handleWindowFocus}
     >

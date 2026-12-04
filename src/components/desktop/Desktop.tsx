@@ -7,7 +7,7 @@ import Styleguide from "../../clients/styleguide/Styleguide";
 export default function Desktop() {
   const [windows, setWindows] = useState([
     { id: crypto.randomUUID(), position: { x: 100, y: 100 }, client: <Styleguide /> },
-    { id: crypto.randomUUID(), position: { x: 350, y: 100 }, client: <Styleguide /> },
+    { id: crypto.randomUUID(), position: { x: 450, y: 100 }, client: <Styleguide /> },
   ]);
 
   const [orderedWindowIds, setOrderedWindowIds] = useState<string[]>(

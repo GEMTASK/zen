@@ -4,7 +4,7 @@
   background: none;
   cursor: pointer;
 
-  &:not(.primary) {
+  &:not(.hover) {
     background: var(--intuition-icon-color);
   }
 
@@ -32,9 +32,4 @@
 
 .pill {
   border-radius: 9999px;
-}
-
-.primary {
-  background: var(--intuition-primary-color);
-  background: white;
 }
