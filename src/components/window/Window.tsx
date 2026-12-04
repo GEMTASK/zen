@@ -88,7 +88,7 @@ export default function Window({
       <View
         horizontal
         border="bottom"
-        fillColor="$panel"
+        fillColor="$gutter"
         rounded="top"
         align="middle center"
         style={{

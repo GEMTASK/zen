@@ -1,6 +1,6 @@
 import type { Component } from "../../types";
 
-import { View, Text, Menu } from "..";
+import { View, Text, Menu, Icon } from "..";
 
 type OptionValue<TValue> =
   | string
@@ -52,13 +52,18 @@ export default function Select<TValue extends string | number | null | undefined
     (option) => option !== null && typeof option !== "string",
   );
 
+  const option = optionValues.find((option) => option.value === value);
+
   return (
     <Menu items={menuItems} onItemSelect={handleMenuItemSelect} {...props}>
       <View as="label" spacing="8px">
         <Text light caps fontSize="11px">
           Label
         </Text>
-        <Text>{optionValues.find((option) => option.value === value)?.label ?? "–"}</Text>
+        <View horizontal align="middle left" spacing="4px">
+          {option?.icon && <Icon icon={option.icon} size={14} style={{ margin: "-2px 0" }} />}
+          <Text>{optionValues.find((option) => option.value === value)?.label ?? "–"}</Text>
+        </View>
       </View>
     </Menu>
   );

@@ -8,6 +8,7 @@
   --intuition-icon-color: hsl(210, 15.79%, 92.55%);
   --intuition-border-color: hsl(210, 13.79%, 88.63%);
   --intuition-selected-color: hsl(205, 100%, 95.29%);
+  --intuition-button-radius: 9999px;
 
   --intuition-24px-font-margin: -6px 0 -5px 0;
   --intuition-18px-font-margin: -5px 0 -5px 0;

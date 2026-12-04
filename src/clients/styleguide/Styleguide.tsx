@@ -48,7 +48,7 @@ export default function Styleguide() {
   };
 
   return (
-    <View padding="16px">
+    <View>
       <View flex horizontal border="bottom" fillColor="$panel" padding="16px" spacing="16px">
         <Text flex as="a" href="/">
           Hello
@@ -58,47 +58,52 @@ export default function Styleguide() {
           Hello
         </Text>
       </View>
-      <Menu items={menuItems} onItemSelect={handleMenuItemSelect}>
-        <View
-          border="bottom"
-          padding="16px"
-          spacing="8px"
-          fillColor="$gutter"
-          tooltip="Some tooltip text"
-        >
-          <Text style={{ fontWeight: 500 }}>Header Title</Text>
-          <Text light fontSize="12px">
-            Hello
-          </Text>
+      <View padding="16px" spacing="16px">
+        <Menu items={menuItems} onItemSelect={handleMenuItemSelect}>
+          <View
+            border="bottom"
+            padding="16px"
+            spacing="8px"
+            fillColor="$gutter"
+            tooltip="Some tooltip text"
+          >
+            <Text style={{ fontWeight: 500 }}>Header Title</Text>
+            <Text light fontSize="12px">
+              Hello
+            </Text>
+          </View>
+        </Menu>
+        <View horizontal align="middle justify">
+          <Select
+            value={selectValue}
+            options={selectOptions}
+            onValueChange={handleSelectValueChange}
+          />
+          <Button pill tooltip="Some tooltip text">
+            Press Me
+          </Button>
         </View>
-      </Menu>
-      <View horizontal padding="16px">
-        <Select
-          value={selectValue}
-          options={selectOptions}
-          onValueChange={handleSelectValueChange}
-        />
-      </View>
-      <View selectable padding="16px">
-        <Divider />
-        <Text fontSize="24px">24px</Text>
-        <Divider />
-        <Text fontSize="18px">18px</Text>
-        <Divider />
-        <Text>14px</Text>
-        <Divider />
-        <Text fontSize="12px">12px</Text>
-        <Divider />
-        <Text fontSize="11px">11px</Text>
-        <Divider />
-      </View>
-      <View horizontal spacing="8px">
-        <Button pill icon={HomeIcon}>
-          Press Me
-        </Button>
-        <Button primary pill icon={HomeIcon}>
-          Press Me
-        </Button>
+        <View selectable>
+          <Divider />
+          <Text fontSize="24px">24px</Text>
+          <Divider />
+          <Text fontSize="18px">18px</Text>
+          <Divider />
+          <Text>14px</Text>
+          <Divider />
+          <Text fontSize="12px">12px</Text>
+          <Divider />
+          <Text fontSize="11px">11px</Text>
+          <Divider />
+        </View>
+        <View horizontal spacing="8px">
+          <Button pill icon={HomeIcon}>
+            Press Me
+          </Button>
+          <Button primary pill icon={HomeIcon}>
+            Press Me
+          </Button>
+        </View>
       </View>
     </View>
   );
