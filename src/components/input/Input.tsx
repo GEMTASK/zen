@@ -12,7 +12,7 @@ export default function Input({
   ...props
 }: Component<
   {
-    value: string;
+    value?: string;
     label?: string;
     flush?: boolean;
     onValueChange?: (value: string) => void;

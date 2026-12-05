@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { HomeIcon } from "lucide-react";
 
-import { Button, Checkbox, Checklist, Divider, Input, Menu, Select, Text, View } from "../../components";
+import { Button, Checkbox, Checklist, Divider, Form, Input, Menu, Select, Text, View } from "../../components";
+
+const InputField = Form.Field.withComponent(Input);
 
 const handleMenuItemClick = () => {
   console.log("Menu Item 1");
@@ -33,6 +35,7 @@ const selectOptions = [
 export default function Styleguide() {
   const [selectValue, setSelectValue] = useState(1);
   const [checkboxValue, setCheckboxValue] = useState(false);
+  const [formFields, setFormFields] = useState({ username: "john.smith" });
   const [inputValue, setInputValue] = useState("");
   const [checklistItems, setChecklistItems] = useState([
     { id: "0", checkboxValue: true, inputValue: "Checklist item" },
@@ -57,6 +60,10 @@ export default function Styleguide() {
 
   const handleInputValueChange = (value: string) => {
     setInputValue(value);
+  };
+
+  const handleFormFieldChange = (name: string, value: string | number | null | undefined) => {
+    console.log(name, value);
   };
 
   const handleChecklistValueChange = (items: { id: string; checkboxValue: boolean; inputValue: string }[]) => {
@@ -93,9 +100,10 @@ export default function Styleguide() {
           <Checkbox label="Do you agree?" value={checkboxValue} onValueChange={handleCheckboxValueChange} />
           <Checkbox label="I do not agree" value={checkboxValue} onValueChange={handleCheckboxValueChange} />
         </View>
-        <View>
-          <Input label="Input Label" value={inputValue} onValueChange={handleInputValueChange} />
-        </View>
+        <Form fields={formFields} spacing="16px" onFieldChange={handleFormFieldChange}>
+          <InputField name="username" label="Input Label" />
+          <InputField name="password" label="Input Label" />
+        </Form>
         <View>
           <Checklist items={checklistItems} onValueChange={handleChecklistValueChange} />
         </View>
