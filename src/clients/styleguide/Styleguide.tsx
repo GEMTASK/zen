@@ -104,7 +104,7 @@ export default function Styleguide() {
           />
         </View>
         <View>
-          <Input value={inputValue} onValueChange={(value: string) => console.log(value)} />
+          <Input value={inputValue} onValueChange={handleInputValueChange} />
         </View>
         <View selectable>
           <Divider />
@@ -123,7 +123,7 @@ export default function Styleguide() {
           <Button pill icon={HomeIcon}>
             Press Me
           </Button>
-          <Button primary pill icon={HomeIcon}>
+          <Button primary pill icon={HomeIcon} onClick={() => setInputValue("Hello")}>
             Press Me
           </Button>
         </View>

@@ -27,8 +27,15 @@ export default function Input({
           rounded
           border
           as="input"
+          key={value}
           defaultValue={value}
-          style={{ minHeight: 32, border: "none", outline: "none", padding: "0 8px 0 8px" }}
+          style={{
+            minHeight: 32,
+            border: "none",
+            outline: "none",
+            padding: "0 8px 0 8px",
+            font: "14px/20px var(--intuition-default-font)",
+          }}
           onBlur={handleInputBlur}
         />
       </View>
