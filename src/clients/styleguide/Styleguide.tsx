@@ -114,7 +114,7 @@ export default function Styleguide() {
           />
         </View>
         <View>
-          <Input value={inputValue} onValueChange={handleInputValueChange} />
+          <Input label="Input Label" value={inputValue} onValueChange={handleInputValueChange} />
         </View>
         <View>
           <Checklist

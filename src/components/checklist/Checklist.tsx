@@ -9,11 +9,21 @@ type ChecklistItem = {
 };
 
 function ChecklistItem({
+  id,
   checkboxValue,
   inputValue,
-}: Component<{ checkboxValue: boolean; inputValue: string }, typeof View<"div">>) {
+  onItemCheckboxValueChange,
+}: Component<
+  {
+    id: string;
+    checkboxValue: boolean;
+    inputValue: string;
+    onItemCheckboxValueChange: (id: string, value: boolean) => void;
+  },
+  typeof View<"div">
+>) {
   const handleCheckboxValueChange = (value: boolean) => {
-    console.log(value);
+    onItemCheckboxValueChange(id, value);
   };
 
   const handleInputValueChange = (value: string) => {
@@ -31,11 +41,24 @@ function ChecklistItem({
 export default function Checklist({
   items,
   ...props
-}: Component<{ items: ChecklistItem[] }, typeof View<"div">>) {
+}: Component<
+  { items: ChecklistItem[]; onValueChange: (items: ChecklistItem[]) => void },
+  typeof View<"div">
+>) {
+  const handleItemCheckboxValueChange = (id: string, value: boolean) => {
+    console.log(id, value);
+  };
+
   return (
     <View flex spacing="4px" {...props}>
       {items.map(({ id, checkboxValue, inputValue }) => (
-        <ChecklistItem key={id} checkboxValue={checkboxValue} inputValue={inputValue} />
+        <ChecklistItem
+          id={id}
+          key={id}
+          checkboxValue={checkboxValue}
+          inputValue={inputValue}
+          onItemCheckboxValueChange={handleItemCheckboxValueChange}
+        />
       ))}
     </View>
   );
