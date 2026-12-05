@@ -10,8 +10,8 @@ export default function Checkbox({
   ...props
 }: Component<
   {
-    label: string;
     value: boolean;
+    label?: string;
     onValueChange?: (value: boolean) => void;
   },
   typeof View<"input">

@@ -1,0 +1,9 @@
+.Input {
+  &:focus-within {
+    border-color: var(--intuition-primary-color);
+  }
+
+  &.flush:not(:focus-within) {
+    border-color: transparent;
+  }
+}

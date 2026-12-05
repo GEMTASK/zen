@@ -1,7 +1,17 @@
 import { useState } from "react";
 import { HomeIcon } from "lucide-react";
 
-import { Button, Checkbox, Divider, Input, Menu, Select, Text, View } from "../../components";
+import {
+  Button,
+  Checkbox,
+  Checklist,
+  Divider,
+  Input,
+  Menu,
+  Select,
+  Text,
+  View,
+} from "../../components";
 
 const handleMenuItemClick = () => {
   console.log("Menu Item 1");
@@ -105,6 +115,14 @@ export default function Styleguide() {
         </View>
         <View>
           <Input value={inputValue} onValueChange={handleInputValueChange} />
+        </View>
+        <View>
+          <Checklist
+            items={[
+              { checkboxValue: true, inputValue: "Hello" },
+              { checkboxValue: true, inputValue: "Hello" },
+            ]}
+          />
         </View>
         <View selectable>
           <Divider />
