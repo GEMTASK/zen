@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { HomeIcon } from "lucide-react";
 
-import { Button, Checkbox, Divider, Menu, Select, Text, View } from "../../components";
+import { Button, Checkbox, Divider, Input, Menu, Select, Text, View } from "../../components";
 
 const handleMenuItemClick = () => {
   console.log("Menu Item 1");
@@ -33,14 +33,13 @@ const selectOptions = [
 export default function Styleguide() {
   const [selectValue, setSelectValue] = useState(1);
   const [checkboxValue, setCheckboxValue] = useState(false);
+  const [inputValue, setInputValue] = useState("");
 
   const handleMenuItemSelect = (value: string | number | null | undefined) => {
     console.log(value);
   };
 
   const handleSelectValueChange = (value: string | number | null | undefined) => {
-    console.log(value);
-
     if (typeof value !== "number") {
       return;
     }
@@ -50,6 +49,10 @@ export default function Styleguide() {
 
   const handleCheckboxValueChange = (value: boolean) => {
     setCheckboxValue(value);
+  };
+
+  const handleInputValueChange = (value: string) => {
+    setInputValue(value);
   };
 
   return (
@@ -99,6 +102,9 @@ export default function Styleguide() {
             value={checkboxValue}
             onValueChange={handleCheckboxValueChange}
           />
+        </View>
+        <View>
+          <Input value={inputValue} onValueChange={(value: string) => console.log(value)} />
         </View>
         <View selectable>
           <Divider />
