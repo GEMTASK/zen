@@ -32,27 +32,8 @@ export default function Input({
           {label}
         </Text>
       )}
-      <View
-        rounded={!flush}
-        border={flush ? "bottom" : true}
-        style={{ margin: flush ? "-4px 0" : "0" }}
-        className={inputClassName}
-      >
-        <View
-          rounded
-          as="input"
-          key={value}
-          defaultValue={value}
-          style={{
-            minHeight: flush ? 27 : 32,
-            border: "none",
-            outline: "none",
-            padding: flush ? "0" : "0 8px 0 8px",
-            width: "100%",
-            font: "14px/20px var(--intuition-default-font)",
-          }}
-          onBlur={handleInputBlur}
-        />
+      <View rounded={!flush} border={flush ? "bottom" : true} className={inputClassName}>
+        <View rounded as="input" key={value} defaultValue={value} onBlur={handleInputBlur} />
       </View>
     </View>
   );

@@ -3,7 +3,25 @@
     border-color: var(--intuition-primary-color);
   }
 
-  &.flush:not(:focus-within) {
-    border-color: transparent;
+  input {
+    font: 14px/20px var(--intuition-default-font);
+    background: transparent;
+    min-height: 32px;
+    padding: 0 8px;
+    border: none;
+    outline: none;
+  }
+
+  &.flush {
+    margin: -4px 0;
+
+    &:not(:focus-within) {
+      border-color: transparent;
+    }
+
+    input {
+      min-height: 28px;
+      padding: 0;
+    }
   }
 }
