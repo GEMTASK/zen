@@ -1,17 +1,7 @@
 import { useState } from "react";
 import { HomeIcon } from "lucide-react";
 
-import {
-  Button,
-  Checkbox,
-  Checklist,
-  Divider,
-  Input,
-  Menu,
-  Select,
-  Text,
-  View,
-} from "../../components";
+import { Button, Checkbox, Checklist, Divider, Input, Menu, Select, Text, View } from "../../components";
 
 const handleMenuItemClick = () => {
   console.log("Menu Item 1");
@@ -44,6 +34,10 @@ export default function Styleguide() {
   const [selectValue, setSelectValue] = useState(1);
   const [checkboxValue, setCheckboxValue] = useState(false);
   const [inputValue, setInputValue] = useState("");
+  const [checklistItems, setChecklistItems] = useState([
+    { id: "0", checkboxValue: true, inputValue: "Checklist item" },
+    { id: "1", checkboxValue: true, inputValue: "Another checklist item" },
+  ]);
 
   const handleMenuItemSelect = (value: string | number | null | undefined) => {
     console.log(value);
@@ -65,6 +59,10 @@ export default function Styleguide() {
     setInputValue(value);
   };
 
+  const handleChecklistValueChange = (items: { id: string; checkboxValue: boolean; inputValue: string }[]) => {
+    setChecklistItems(items);
+  };
+
   return (
     <View>
       <View flex horizontal border="bottom" fillColor="$panel" padding="16px" spacing="16px">
@@ -78,13 +76,7 @@ export default function Styleguide() {
       </View>
       <View padding="16px" spacing="16px">
         <Menu items={menuItems} onItemSelect={handleMenuItemSelect}>
-          <View
-            border="bottom"
-            padding="16px"
-            spacing="8px"
-            fillColor="$gutter"
-            tooltip="Some tooltip text"
-          >
+          <View border="bottom" padding="16px" spacing="8px" fillColor="$gutter" tooltip="Some tooltip text">
             <Text style={{ fontWeight: 500 }}>Header Title</Text>
             <Text light fontSize="12px">
               Hello
@@ -92,37 +84,20 @@ export default function Styleguide() {
           </View>
         </Menu>
         <View horizontal align="middle justify">
-          <Select
-            value={selectValue}
-            options={selectOptions}
-            onValueChange={handleSelectValueChange}
-          />
+          <Select value={selectValue} options={selectOptions} onValueChange={handleSelectValueChange} />
           <Button pill tooltip="Some tooltip text">
             Press Me
           </Button>
         </View>
         <View horizontal spacing="16px">
-          <Checkbox
-            label="Do you agree?"
-            value={checkboxValue}
-            onValueChange={handleCheckboxValueChange}
-          />
-          <Checkbox
-            label="I do not agree"
-            value={checkboxValue}
-            onValueChange={handleCheckboxValueChange}
-          />
+          <Checkbox label="Do you agree?" value={checkboxValue} onValueChange={handleCheckboxValueChange} />
+          <Checkbox label="I do not agree" value={checkboxValue} onValueChange={handleCheckboxValueChange} />
         </View>
         <View>
           <Input label="Input Label" value={inputValue} onValueChange={handleInputValueChange} />
         </View>
         <View>
-          <Checklist
-            items={[
-              { id: "0", checkboxValue: true, inputValue: "Checklist item" },
-              { id: "1", checkboxValue: true, inputValue: "Another checklist item" },
-            ]}
-          />
+          <Checklist items={checklistItems} onValueChange={handleChecklistValueChange} />
         </View>
         <View selectable>
           <Divider />

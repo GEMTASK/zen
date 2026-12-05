@@ -12,22 +12,24 @@ function ChecklistItem({
   id,
   checkboxValue,
   inputValue,
-  onItemCheckboxValueChange,
+  onCheckboxValueChange,
+  onInputValueChange,
 }: Component<
   {
     id: string;
     checkboxValue: boolean;
     inputValue: string;
-    onItemCheckboxValueChange: (id: string, value: boolean) => void;
+    onCheckboxValueChange: (id: string, value: boolean) => void;
+    onInputValueChange: (id: string, value: string) => void;
   },
   typeof View<"div">
 >) {
   const handleCheckboxValueChange = (value: boolean) => {
-    onItemCheckboxValueChange(id, value);
+    onCheckboxValueChange(id, value);
   };
 
   const handleInputValueChange = (value: string) => {
-    console.log(value);
+    onInputValueChange(id, value);
   };
 
   return (
@@ -40,13 +42,15 @@ function ChecklistItem({
 
 export default function Checklist({
   items,
+  onValueChange,
   ...props
-}: Component<
-  { items: ChecklistItem[]; onValueChange: (items: ChecklistItem[]) => void },
-  typeof View<"div">
->) {
+}: Component<{ items: ChecklistItem[]; onValueChange?: (items: ChecklistItem[]) => void }, typeof View<"div">>) {
   const handleItemCheckboxValueChange = (id: string, value: boolean) => {
-    console.log(id, value);
+    onValueChange?.(items.map((item) => (item.id === id ? { ...item, checkboxValue: value } : item)));
+  };
+
+  const handleItemInputValueChange = (id: string, value: string) => {
+    onValueChange?.(items.map((item) => (item.id === id ? { ...item, inputValue: value } : item)));
   };
 
   return (
@@ -57,7 +61,8 @@ export default function Checklist({
           key={id}
           checkboxValue={checkboxValue}
           inputValue={inputValue}
-          onItemCheckboxValueChange={handleItemCheckboxValueChange}
+          onCheckboxValueChange={handleItemCheckboxValueChange}
+          onInputValueChange={handleItemInputValueChange}
         />
       ))}
     </View>
