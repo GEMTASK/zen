@@ -119,8 +119,8 @@ export default function Styleguide() {
         <View>
           <Checklist
             items={[
-              { id: "0", checkboxValue: true, inputValue: "Hello" },
-              { id: "1", checkboxValue: true, inputValue: "Hello" },
+              { id: "0", checkboxValue: true, inputValue: "Checklist item" },
+              { id: "1", checkboxValue: true, inputValue: "Another checklist item" },
             ]}
           />
         </View>
