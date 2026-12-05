@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { HomeIcon } from "lucide-react";
 
-import { Button, Divider, Menu, Select, Text, View } from "../../components";
+import { Button, Checkbox, Divider, Menu, Select, Text, View } from "../../components";
 
 const handleMenuItemClick = () => {
   console.log("Menu Item 1");
@@ -31,7 +31,8 @@ const selectOptions = [
 ];
 
 export default function Styleguide() {
-  const [selectValue, setSelectValue] = useState<number>(1);
+  const [selectValue, setSelectValue] = useState(1);
+  const [checkboxValue, setCheckboxValue] = useState(false);
 
   const handleMenuItemSelect = (value: string | number | null | undefined) => {
     console.log(value);
@@ -45,6 +46,10 @@ export default function Styleguide() {
     }
 
     setSelectValue(value);
+  };
+
+  const handleCheckboxValueChange = (value: boolean) => {
+    setCheckboxValue(value);
   };
 
   return (
@@ -83,6 +88,18 @@ export default function Styleguide() {
             Press Me
           </Button>
         </View>
+        <View horizontal spacing="16px">
+          <Checkbox
+            label="Do you agree?"
+            value={checkboxValue}
+            onValueChange={handleCheckboxValueChange}
+          />
+          <Checkbox
+            label="I do not agree"
+            value={checkboxValue}
+            onValueChange={handleCheckboxValueChange}
+          />
+        </View>
         <View selectable>
           <Divider />
           <Text fontSize="24px">24px</Text>
@@ -96,7 +113,7 @@ export default function Styleguide() {
           <Text fontSize="11px">11px</Text>
           <Divider />
         </View>
-        <View horizontal spacing="8px">
+        <View horizontal align="middle center" spacing="16px">
           <Button pill icon={HomeIcon}>
             Press Me
           </Button>

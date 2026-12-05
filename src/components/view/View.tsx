@@ -41,7 +41,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   padding?: "8px" | "16px" | "8px 0px" | "8px 16px",
   spacing?: "4px" | "8px" | "16px",
   border?: boolean | "top" | "bottom",
-  fillColor?: "$content" | "$panel" | "$gutter" | "$icon" | "$border",
+  fillColor?: "$primary"|"$content" | "$panel" | "$gutter" | "$icon" | "$border",
   absolute?: boolean;
   shadow?: boolean,
   rounded?: boolean | "top",
@@ -113,15 +113,17 @@ export default function View<TDelegate extends React.ElementType = "div">({
   );
 
   return (
-    <Component
-      ref={viewElementRef}
-      className={viewClassName}
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
-      {...props}
-    >
-      {children}
+    <>
+      <Component
+        ref={viewElementRef}
+        className={viewClassName}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
+        {...props}
+      >
+        {children}
+      </Component>
       {isTooltipVisible && windowElement && createPortal(tooltipElement, windowElement)}
-    </Component>
+    </>
   );
 }
