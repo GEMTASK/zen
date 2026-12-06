@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { HomeIcon } from "lucide-react";
 
-import { Button, Checkbox, Checklist, Divider, Form, Input, Menu, Select, Text, View } from "../../components";
+import { Button, Checkbox, Checklist, Divider, Form, Input, List, Menu, Select, Text, View } from "../../components";
 
 const InputField = Form.Field.withComponent(Input);
 
@@ -122,6 +122,14 @@ export default function Styleguide() {
           <Text fontSize="11px">11px</Text>
           <Divider />
         </View>
+        <List>
+          <Text key="a" padding="12px 16px">
+            Foo
+          </Text>
+          <Text key="b" padding="12px 16px">
+            Bar
+          </Text>
+        </List>
         <View horizontal align="middle center" spacing="16px">
           <Button pill icon={HomeIcon}>
             Press Me
