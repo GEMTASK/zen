@@ -1,6 +1,6 @@
 import type { Component } from "../../types";
 
-import { View, Text } from "..";
+import { View, Text, Label } from "..";
 
 import styles from "./Input.module.css";
 
@@ -17,7 +17,7 @@ export default function Input({
     flush?: boolean;
     onValueChange?: (value: string) => void;
   },
-  typeof View<"div">
+  typeof View<"input">
 >) {
   const handleInputBlur = (event: React.FocusEvent<HTMLInputElement>) => {
     onValueChange?.(event.currentTarget.value);
@@ -26,15 +26,10 @@ export default function Input({
   const inputClassName = [styles.Input, flush && styles.flush];
 
   return (
-    <View spacing="8px" {...props}>
-      {label && (
-        <Text light caps fontSize="11px">
-          {label}
-        </Text>
-      )}
+    <Label flex label={label} spacing="8px">
       <View rounded={!flush} border={flush ? "bottom" : true} className={inputClassName}>
-        <View rounded as="input" key={value} defaultValue={value} onBlur={handleInputBlur} />
+        <View rounded as="input" key={value} defaultValue={value} onBlur={handleInputBlur} {...props} />
       </View>
-    </View>
+    </Label>
   );
 }
