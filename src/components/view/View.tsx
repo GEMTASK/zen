@@ -30,6 +30,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   selectable,
   tooltip,
   clickable,
+  active,
   children,
   className,
   ...props
@@ -48,6 +49,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   selectable?: boolean,
   tooltip?: React.ReactNode,
   clickable?: boolean,
+  active?: boolean,
   className?: ClassName,
   children?: React.ReactNode,
 }, TDelegate>) {

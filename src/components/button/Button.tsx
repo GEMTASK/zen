@@ -9,6 +9,7 @@ export default function Button({
   icon,
   primary,
   hover,
+  active,
   selected,
   clickable,
   className,
@@ -20,6 +21,7 @@ export default function Button({
     icon?: React.ComponentProps<typeof Icon>["icon"];
     primary?: boolean;
     hover?: boolean;
+    active?: boolean;
     selected?: boolean;
   },
   typeof View<"button">
@@ -29,6 +31,7 @@ export default function Button({
     pill && styles.pill,
     primary && styles.primary,
     hover && styles.hover,
+    active && styles.active,
     selected && styles.selected,
     className,
   ];

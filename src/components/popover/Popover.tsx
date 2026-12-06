@@ -8,6 +8,7 @@ import { View } from "..";
 export default function Popover({
   isVisible,
   content,
+  tooltip,
   children,
   onVisibilityChange,
   ...props
@@ -17,7 +18,9 @@ export default function Popover({
     content: React.ReactNode;
     children: React.ReactElement<{
       ref: React.RefObject<HTMLDivElement | null>;
-      clickable?: boolean;
+      clickable: boolean;
+      tooltip: React.ReactNode;
+      active: boolean;
       onClick: React.MouseEventHandler;
     }>;
     onVisibilityChange?: (isVisible: boolean) => void;
@@ -90,6 +93,8 @@ export default function Popover({
         React.cloneElement(onlyChild, {
           ref: childElementRef,
           clickable: true,
+          active: isVisible,
+          tooltip,
           onClick: (event: React.MouseEvent) => {
             onVisibilityChange?.(true);
 

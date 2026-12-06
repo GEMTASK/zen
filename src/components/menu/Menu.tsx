@@ -22,6 +22,7 @@ function MenuItem({
   children,
   onClick,
   _onSelect,
+  style,
   ...props
 }: Component<
   {
@@ -43,7 +44,7 @@ function MenuItem({
       align="middle left"
       // fontWeight="400"
       // tooltipAnchor="right"
-      // style={{ whiteSpace: "nowrap", ...style }}
+      style={{ whiteSpace: "nowrap", ...style }}
       onClick={handleClick}
       {...props}
     >

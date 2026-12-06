@@ -16,7 +16,8 @@
     border-radius: inherit;
   }
 
-  &:active {
+  &:active,
+  &.active {
     filter: brightness(0.95);
   }
 

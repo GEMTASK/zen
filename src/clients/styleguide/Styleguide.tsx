@@ -92,9 +92,11 @@ export default function Styleguide() {
         </Menu>
         <View horizontal align="middle justify">
           <Select value={selectValue} options={selectOptions} onValueChange={handleSelectValueChange} />
-          <Button pill tooltip="Some tooltip text">
-            Press Me
-          </Button>
+          <Menu items={menuItems}>
+            <Button pill tooltip="Some tooltip text">
+              Press Me
+            </Button>
+          </Menu>
         </View>
         <View horizontal spacing="16px">
           <Checkbox label="Do you agree?" value={checkboxValue} onValueChange={handleCheckboxValueChange} />
