@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { HomeIcon } from "lucide-react";
 
-import { Button, Checkbox, Checklist, Divider, Form, Input, List, Menu, Select, Text, View } from "../../components";
+import { View, Text, Divider, Button, Menu, Modal, List } from "../../components";
+import { Checkbox, Checklist, Form, Input, Select } from "../../components";
 
 const InputField = Form.Field.withComponent(Input);
 
@@ -32,11 +33,15 @@ const selectOptions = [
   ],
 ];
 
+//
+// Styleguide
+//
+
 export default function Styleguide() {
   const [selectValue, setSelectValue] = useState(1);
   const [checkboxValue, setCheckboxValue] = useState(false);
   const [formFields, setFormFields] = useState({ username: "john.smith" });
-  const [inputValue, setInputValue] = useState("");
+  const [isModalVisible, setIsModalVisible] = useState(false);
   const [checklistItems, setChecklistItems] = useState([
     { id: "0", checkboxValue: true, inputValue: "Checklist item" },
     { id: "1", checkboxValue: true, inputValue: "Another checklist item" },
@@ -58,10 +63,6 @@ export default function Styleguide() {
     setCheckboxValue(value);
   };
 
-  const handleInputValueChange = (value: string) => {
-    setInputValue(value);
-  };
-
   const handleFormFieldChange = (name: string, value: string | number | null | undefined) => {
     console.log(name, value);
   };
@@ -81,6 +82,12 @@ export default function Styleguide() {
           Hello
         </Text>
       </View>
+      <View padding="16px">
+        <Button pill onClick={() => setIsModalVisible(true)}>
+          Open Modal
+        </Button>
+      </View>
+      <Divider />
       <View padding="16px" spacing="16px">
         <Menu items={menuItems} onItemSelect={handleMenuItemSelect}>
           <View border="bottom" padding="16px" spacing="8px" fillColor="$gutter" tooltip="Some tooltip text">
@@ -134,11 +141,16 @@ export default function Styleguide() {
           <Button pill icon={HomeIcon}>
             Press Me
           </Button>
-          <Button primary pill icon={HomeIcon} onClick={() => setInputValue("Hello")}>
+          <Button primary pill icon={HomeIcon}>
             Press Me
           </Button>
         </View>
       </View>
+      {isModalVisible && (
+        <Modal title="Modal Title" onRequestClose={() => setIsModalVisible(false)}>
+          <Text>Hello</Text>
+        </Modal>
+      )}
     </View>
   );
 }

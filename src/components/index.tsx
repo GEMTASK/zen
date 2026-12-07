@@ -7,6 +7,7 @@ export { default as Divider } from "./divider";
 export { default as List } from "./list";
 export { default as Popover } from "./popover";
 export { default as Menu } from "./menu";
+export { default as Modal } from "./modal";
 //
 export { default as Form } from "./form";
 export { default as Input } from "./input";
