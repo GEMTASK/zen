@@ -1,10 +1,14 @@
 .Modal {
-  border-color: red;
-  inset: 0;
+  min-width: min(100vw, 440px);
 
-  &::backdrop {
-    /* background: hsla(0, 0%, 0%, 0.25); */
-    /* backdrop-filter: blur(4px); */
+  &:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    box-shadow:
+      0 4px 16px hsla(0, 0%, 0%, 0.25),
+      0 0 0 1px hsla(0, 0%, 0%, 0.1);
   }
 }
 

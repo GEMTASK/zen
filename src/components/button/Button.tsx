@@ -40,14 +40,14 @@ export default function Button({
     <View
       horizontal
       as="button"
-      padding="8px 16px"
+      padding={children ? "8px 16px" : "8px"}
       spacing="8px"
       align="middle center"
       className={buttonClassName}
       {...props}
     >
       {icon && <Icon icon={icon} size={16} style={{ margin: "-2px 0" }} />}
-      <Text>{children}</Text>
+      {children && <Text>{children}</Text>}
     </View>
   );
 }

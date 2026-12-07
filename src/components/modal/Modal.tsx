@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { XIcon } from "lucide-react";
 
 import type { Component } from "../../types";
 import { View, Text, Button } from "..";
@@ -19,13 +20,16 @@ export default function Modal({
   }, []);
 
   return (
-    <View absolute align="top center" className={styles.Modal} {...props}>
+    <View absolute align="top center" style={{ inset: 0 }} {...props}>
       <View absolute className={styles.Overlay} />
-      <View shadow>
-        <View border="bottom" fillColor="$content" padding="16px">
-          <Text>{title}</Text>
+      <View className={styles.Modal}>
+        <View horizontal border="bottom" fillColor="$content" padding="12px 16px" spacing="16px" align="middle left">
+          <Text flex fontSize="24px">
+            {title}
+          </Text>
+          <Button pill icon={XIcon} onClick={() => onRequestClose?.()} />
         </View>
-        <View fillColor="$content" padding="16px">
+        <View fillColor="$content" padding="16px" align="middle center">
           <Button primary pill onClick={() => onRequestClose?.()}>
             Press Me
           </Button>

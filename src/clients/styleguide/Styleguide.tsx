@@ -82,12 +82,11 @@ export default function Styleguide() {
           Hello
         </Text>
       </View>
-      <View padding="16px">
+      <View border="bottom" padding="16px">
         <Button pill onClick={() => setIsModalVisible(true)}>
           Open Modal
         </Button>
       </View>
-      <Divider />
       <View padding="16px" spacing="16px">
         <Menu items={menuItems} onItemSelect={handleMenuItemSelect}>
           <View border="bottom" padding="16px" spacing="8px" fillColor="$gutter" tooltip="Some tooltip text">
