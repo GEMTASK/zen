@@ -33,6 +33,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   active,
   children,
   className,
+  onLayout,
   ...props
 }: Component<{
   as?: TDelegate | "div",
@@ -52,12 +53,15 @@ export default function View<TDelegate extends React.ElementType = "div">({
   active?: boolean,
   className?: ClassName,
   children?: React.ReactNode,
+  onLayout?: (element: HTMLElement) => void,
 }, TDelegate>) {
   const [isTooltipVisible, setIstooltipVisible] = useState(false);
   const [windowElement, setWindowElement] = useState<HTMLElement | null>();
 
   const viewElementRef = useRef<HTMLDivElement>(null);
   const tooltipElementRef = useRef<HTMLDivElement>(null);
+
+  //
 
   const handlePointerEnter = () => {
     if (tooltip) {
@@ -88,6 +92,14 @@ export default function View<TDelegate extends React.ElementType = "div">({
 
     setWindowElement(viewElementRef.current?.closest("#window"));
   }, [isTooltipVisible, windowElement]);
+
+  useLayoutEffect(() => {
+    if (viewElementRef.current) {
+      onLayout?.(viewElementRef.current);
+    }
+  }, [onLayout]);
+
+  //
 
   const alignStyles = horizontal ? alignHorizontalStyles : alignVerticalStyles;
 

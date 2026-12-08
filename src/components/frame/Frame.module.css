@@ -1,0 +1,36 @@
+.Handle {
+  width: 32px;
+  height: 32px;
+}
+
+.topLeft {
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  cursor: nwse-resize;
+}
+
+.topRight {
+  top: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  cursor: nesw-resize;
+}
+
+.bottomLeft {
+  bottom: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  cursor: nesw-resize;
+}
+
+.bottomRight {
+  bottom: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  cursor: nwse-resize;
+}

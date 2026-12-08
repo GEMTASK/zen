@@ -23,7 +23,9 @@ export default function Window({
   },
   typeof View<"div">
 >) {
+  const initialWindowRectRef = useRef<DOMRect | null>(null);
   const initialMoveEventRef = useRef<{ x: number; y: number } | null>(null);
+
   const windowElementRef = useRef<HTMLDivElement>(null);
 
   const handleTitlebarPointerDown = (event: React.PointerEvent) => {
@@ -63,6 +65,21 @@ export default function Window({
     onFocus?.(id);
   };
 
+  const handleFrameResizeStart = () => {
+    if (windowElementRef.current) {
+      initialWindowRectRef.current = windowElementRef.current.getBoundingClientRect();
+    }
+  };
+
+  const handleFrameResizeUpdate = (deltaLeft: number, deltaTop: number, deltaWidth: number, deltaHeight: number) => {
+    if (windowElementRef.current && initialWindowRectRef.current) {
+      windowElementRef.current.style.left = `${initialWindowRectRef.current.left + deltaLeft}px`;
+      windowElementRef.current.style.top = `${initialWindowRectRef.current.top + deltaTop}px`;
+      windowElementRef.current.style.width = `${initialWindowRectRef.current.width + deltaWidth}px`;
+      windowElementRef.current.style.height = `${initialWindowRectRef.current.height + deltaHeight}px`;
+    }
+  };
+
   useLayoutEffect(() => {
     if (windowElementRef.current) {
       onLayout?.(id, windowElementRef.current);
@@ -85,7 +102,12 @@ export default function Window({
       }}
       onPointerDown={handleWindowFocus}
     >
-      <Frame absolute style={{ inset: -12 }} onUpdate={(x: number, y: number) => console.log(x, y)} />
+      <Frame
+        absolute
+        style={{ inset: -16 }}
+        onResizeStart={handleFrameResizeStart}
+        onResizeUpdate={handleFrameResizeUpdate}
+      />
       <View
         horizontal
         border="bottom"
