@@ -63,11 +63,13 @@ export default function Frame({
   return (
     <View className={styles.Frame} {...props}>
       <View absolute id="top-left" className={styles.topLeft} {...handleEvents} />
+      <View absolute id="top-center" className={styles.topCenter} {...handleEvents} />
       <View absolute id="top-right" className={styles.topRight} {...handleEvents} />
       <View absolute id="middle-right" className={styles.centerRight} {...handleEvents} />
       <View absolute id="bottom-right" className={styles.bottomRight} {...handleEvents} />
       <View absolute id="bottom-center" className={styles.bottomCenter} {...handleEvents} />
       <View absolute id="bottom-left" className={styles.bottomLeft} {...handleEvents} />
+      <View absolute id="middle-left" className={styles.middleLeft} {...handleEvents} />
     </View>
   );
 }
