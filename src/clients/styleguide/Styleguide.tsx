@@ -72,8 +72,8 @@ export default function Styleguide() {
   };
 
   return (
-    <View>
-      <View flex horizontal border="bottom" fillColor="$panel" padding="16px" spacing="16px">
+    <View flex>
+      <View horizontal border="bottom" fillColor="$panel" padding="16px" spacing="16px">
         <Text flex as="a" href="/">
           Hello
         </Text>
@@ -82,12 +82,12 @@ export default function Styleguide() {
           Hello
         </Text>
       </View>
-      <View border="bottom" padding="16px">
-        <Button pill onClick={() => setIsModalVisible(true)}>
-          Open Modal
-        </Button>
-      </View>
-      <View padding="16px" spacing="16px">
+      <View flex padding="16px" spacing="16px">
+        <View>
+          <Button pill onClick={() => setIsModalVisible(true)}>
+            Open Modal
+          </Button>
+        </View>
         <Menu items={menuItems} onItemSelect={handleMenuItemSelect}>
           <View border="bottom" padding="16px" spacing="8px" fillColor="$gutter" tooltip="Some tooltip text">
             <Text style={{ fontWeight: 500 }}>Header Title</Text>
@@ -136,14 +136,14 @@ export default function Styleguide() {
             Bar
           </Text>
         </List>
-        <View horizontal align="middle center" spacing="16px">
-          <Button pill icon={HomeIcon}>
-            Press Me
-          </Button>
-          <Button primary pill icon={HomeIcon}>
-            Press Me
-          </Button>
-        </View>
+      </View>
+      <View horizontal align="middle center" padding="16px" spacing="16px">
+        <Button pill icon={HomeIcon}>
+          Press Me
+        </Button>
+        <Button primary pill icon={HomeIcon}>
+          Press Me
+        </Button>
       </View>
       {isModalVisible && (
         <Modal title="Modal Title" onRequestClose={() => setIsModalVisible(false)}>

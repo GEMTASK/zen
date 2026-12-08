@@ -125,8 +125,10 @@ export default function Window({
           Window
         </Text>
       </View>
-      <View id="window" style={{ zIndex: 0 }}>
-        <View style={{ zIndex: -1 }}>{children}</View>
+      <View flex id="window" style={{ zIndex: 0 }}>
+        <View flex style={{ zIndex: -1 }}>
+          {children}
+        </View>
       </View>
     </View>
   );

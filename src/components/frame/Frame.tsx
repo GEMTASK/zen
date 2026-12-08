@@ -19,10 +19,6 @@ export default function Frame({
 >) {
   const initialEventRef = useRef<{ x: number; y: number } | null>(null);
 
-  const handleLayout = (element: HTMLElement) => {
-    // console.log(">>>", element);
-  };
-
   const handlePointerDown = (event: React.PointerEvent<HTMLElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
 
@@ -42,20 +38,15 @@ export default function Frame({
 
       const deltaTop = state[0] === "top" ? event.clientY - initialEventRef.current.y : 0;
       const deltaLeft = state[1] === "left" ? event.clientX - initialEventRef.current.x : 0;
-      const deltaHeight =
-        state[0] === "bottom"
-          ? event.clientY - initialEventRef.current.y
-          : state[0] === "top"
-            ? initialEventRef.current.y - event.clientY
-            : 0;
-      const deltaWidth =
-        state[1] === "right"
-          ? event.clientX - initialEventRef.current.x
-          : state[1] === "left"
-            ? initialEventRef.current.x - event.clientX
-            : 0;
+      const deltaHeight = state[0] === "bottom" ? event.clientY - initialEventRef.current.y : 0;
+      const deltaWidth = state[1] !== "center" ? event.clientX - initialEventRef.current.x : 0;
 
-      onResizeUpdate(deltaLeft, deltaTop, deltaWidth, deltaHeight);
+      onResizeUpdate(
+        deltaLeft,
+        deltaTop,
+        deltaWidth * (state[1] === "left" ? -1 : 1),
+        deltaHeight * (state[1] === "top" ? -1 : 1),
+      );
     }
   };
 
@@ -63,8 +54,7 @@ export default function Frame({
     initialEventRef.current = null;
   };
 
-  const events = {
-    onLayout: handleLayout,
+  const handleEvents = {
     onPointerDown: handlePointerDown,
     onPointerMove: handlePointerMove,
     onPointerUp: handlePointerUp,
@@ -72,10 +62,12 @@ export default function Frame({
 
   return (
     <View className={styles.Frame} {...props}>
-      <View absolute border id="top-left" className={styles.topLeft} {...events} />
-      <View absolute border id="top-right" className={styles.topRight} {...events} />
-      <View absolute border id="bottom-left" className={styles.bottomLeft} {...events} />
-      <View absolute border id="bottom-right" className={styles.bottomRight} {...events} />
+      <View absolute id="top-left" className={styles.topLeft} {...handleEvents} />
+      <View absolute id="top-right" className={styles.topRight} {...handleEvents} />
+      <View absolute id="middle-right" className={styles.centerRight} {...handleEvents} />
+      <View absolute id="bottom-right" className={styles.bottomRight} {...handleEvents} />
+      <View absolute id="bottom-center" className={styles.bottomCenter} {...handleEvents} />
+      <View absolute id="bottom-left" className={styles.bottomLeft} {...handleEvents} />
     </View>
   );
 }
