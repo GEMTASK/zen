@@ -71,10 +71,10 @@ export default function Window({
 
   return (
     <View
-      id="window"
       absolute
       shadow
       rounded
+      id="window"
       fillColor="$content"
       ref={windowElementRef}
       style={{
@@ -102,7 +102,9 @@ export default function Window({
           Window
         </Text>
       </View>
-      <View style={{ zIndex: -1 }}>{children}</View>
+      <View id="window" style={{ zIndex: 0 }}>
+        <View style={{ zIndex: -1 }}>{children}</View>
+      </View>
     </View>
   );
 }

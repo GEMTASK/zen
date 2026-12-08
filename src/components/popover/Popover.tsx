@@ -32,15 +32,18 @@ export default function Popover({
   const childElementRef = useRef<HTMLDivElement>(null);
   const popoverElementRef = useRef<HTMLDivElement>(null);
 
-  const handleDocumentPointerDown = useCallback((event: PointerEvent) => {
-    if (
-      popoverElementRef.current &&
-      popoverElementRef.current !== event.target &&
-      !popoverElementRef.current?.contains(event.target as HTMLElement)
-    ) {
-      onVisibilityChange?.(false);
-    }
-  }, []);
+  const handleDocumentPointerDown = useCallback(
+    (event: PointerEvent) => {
+      if (
+        popoverElementRef.current &&
+        popoverElementRef.current !== event.target &&
+        !popoverElementRef.current?.contains(event.target as HTMLElement)
+      ) {
+        onVisibilityChange?.(false);
+      }
+    },
+    [onVisibilityChange],
+  );
 
   useLayoutEffect(() => {
     if (isVisible && childElementRef.current && popoverElementRef.current && windowElement) {

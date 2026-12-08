@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { XIcon } from "lucide-react";
 
 import type { Component } from "../../types";
@@ -11,15 +12,15 @@ export default function Modal({
   onRequestClose,
   ...props
 }: Component<{ title: string; onRequestClose?: () => void }, typeof View<"dialog">>) {
-  const dialogElementRef = useRef<HTMLDialogElement>(null);
+  const [windowElement, setWindowElement] = useState<HTMLElement | null>();
 
-  useEffect(() => {
-    if (dialogElementRef.current) {
-      dialogElementRef.current.show();
-    }
-  }, []);
+  const dialogElementRef = useRef<HTMLDivElement>(null);
 
-  return (
+  useLayoutEffect(() => {
+    setWindowElement(dialogElementRef.current?.closest("#window"));
+  }, [windowElement]);
+
+  const modalContent = (
     <View absolute align="top center" style={{ inset: 0 }} {...props}>
       <View absolute className={styles.Overlay} />
       <View className={styles.Modal}>
@@ -36,5 +37,12 @@ export default function Modal({
         </View>
       </View>
     </View>
+  );
+
+  return (
+    <>
+      <View ref={dialogElementRef} />
+      {windowElement && createPortal(modalContent, windowElement)}
+    </>
   );
 }

@@ -1,5 +1,6 @@
 .Modal {
   min-width: min(100vw, 440px);
+  top: -1px;
 
   &:before {
     content: "";
