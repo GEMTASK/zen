@@ -15,5 +15,6 @@ export { default as Checkbox } from "./checkbox";
 export { default as Select } from "./select";
 export { default as Checklist } from "./checklist";
 //
+export { default as Frame } from "./frame";
 export { default as Window } from "./window";
 export { default as Desktop } from "./desktop";

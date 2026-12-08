@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 
 import type { Component } from "../../types";
 
-import { Text, View } from "..";
+import { Frame, Text, View } from "..";
 
 export default function Window({
   id,
@@ -85,6 +85,7 @@ export default function Window({
       }}
       onPointerDown={handleWindowFocus}
     >
+      <Frame absolute style={{ inset: -12 }} onUpdate={(x: number, y: number) => console.log(x, y)} />
       <View
         horizontal
         border="bottom"
