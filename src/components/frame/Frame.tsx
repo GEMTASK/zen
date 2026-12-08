@@ -38,15 +38,15 @@ export default function Frame({
 
       const deltaTop = state[0] === "top" ? event.clientY - initialEventRef.current.y : 0;
       const deltaLeft = state[1] === "left" ? event.clientX - initialEventRef.current.x : 0;
-      const deltaHeight = state[0] === "bottom" ? event.clientY - initialEventRef.current.y : 0;
+      const deltaHeight =
+        state[0] === "bottom"
+          ? event.clientY - initialEventRef.current.y
+          : state[0] === "top"
+            ? initialEventRef.current.y - event.clientY
+            : 0;
       const deltaWidth = state[1] !== "center" ? event.clientX - initialEventRef.current.x : 0;
 
-      onResizeUpdate(
-        deltaLeft,
-        deltaTop,
-        deltaWidth * (state[1] === "left" ? -1 : 1),
-        deltaHeight * (state[1] === "top" ? -1 : 1),
-      );
+      onResizeUpdate(deltaLeft, deltaTop, deltaWidth * (state[1] === "left" ? -1 : 1), deltaHeight);
     }
   };
 
