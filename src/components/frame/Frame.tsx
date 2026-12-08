@@ -34,19 +34,19 @@ export default function Frame({
 
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
     if (initialEventRef.current) {
-      const state = event.currentTarget.id.split("-");
+      const resizeState = event.currentTarget.id.split("-");
 
-      const deltaTop = state[0] === "top" ? event.clientY - initialEventRef.current.y : 0;
-      const deltaLeft = state[1] === "left" ? event.clientX - initialEventRef.current.x : 0;
-      const deltaHeight =
-        state[0] === "bottom"
-          ? event.clientY - initialEventRef.current.y
-          : state[0] === "top"
-            ? initialEventRef.current.y - event.clientY
-            : 0;
-      const deltaWidth = state[1] !== "center" ? event.clientX - initialEventRef.current.x : 0;
+      const deltaLeft = resizeState[1] === "left" ? event.clientX - initialEventRef.current.x : 0;
+      const deltaTop = resizeState[0] === "top" ? event.clientY - initialEventRef.current.y : 0;
+      const deltaWidth = resizeState[1] !== "center" ? event.clientX - initialEventRef.current.x : 0;
+      const deltaHeight = resizeState[0] !== "middle" ? event.clientY - initialEventRef.current.y : 0;
 
-      onResizeUpdate(deltaLeft, deltaTop, deltaWidth * (state[1] === "left" ? -1 : 1), deltaHeight);
+      onResizeUpdate(
+        deltaLeft,
+        deltaTop,
+        deltaWidth * (resizeState[1] === "left" ? -1 : 1),
+        deltaHeight * (resizeState[0] === "top" ? -1 : 1),
+      );
     }
   };
 
