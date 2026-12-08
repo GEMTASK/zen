@@ -39,18 +39,11 @@ export default function Select<TValue extends string | number | null | undefined
     ) : typeof option === "string" ? (
       <Menu.Label label={option} />
     ) : (
-      <Menu.Item
-        selected={option.value === value}
-        icon={option.icon}
-        value={option.value}
-        title={option.label}
-      />
+      <Menu.Item selected={option.value === value} icon={option.icon} value={option.value} title={option.label} />
     ),
   );
 
-  const optionValues = flattenedOptions.filter(
-    (option) => option !== null && typeof option !== "string",
-  );
+  const optionValues = flattenedOptions.filter((option) => option !== null && typeof option !== "string");
 
   const option = optionValues.find((option) => option.value === value);
 
