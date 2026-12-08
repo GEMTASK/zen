@@ -102,7 +102,7 @@ export default function Window({
           Window
         </Text>
       </View>
-      {children}
+      <View style={{ zIndex: -1 }}>{children}</View>
     </View>
   );
 }

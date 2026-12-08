@@ -104,7 +104,7 @@ export default function Styleguide() {
             </Button>
           </Menu>
         </View>
-        <View horizontal spacing="16px">
+        <View horizontal spacing="16px" style={{ zIndex: 1000 }}>
           <Checkbox label="Do you agree?" value={checkboxValue} onValueChange={handleCheckboxValueChange} />
           <Checkbox label="I do not agree" value={checkboxValue} onValueChange={handleCheckboxValueChange} />
         </View>
