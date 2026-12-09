@@ -4,6 +4,10 @@
   background: none;
   cursor: pointer;
 
+  &:not(.icon) {
+    min-width: 100px;
+  }
+
   &:not(.hover) {
     background: var(--intuition-icon-color);
   }

@@ -31,6 +31,7 @@ export default function Button({
   const buttonClassName = [
     styles.Button,
     pill && styles.pill,
+    icon && !children && styles.icon,
     primary && styles.primary,
     hover && styles.hover,
     active && styles.active,
