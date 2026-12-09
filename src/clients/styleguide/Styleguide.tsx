@@ -47,6 +47,8 @@ export default function Styleguide() {
     { id: "1", checkboxValue: true, inputValue: "Another checklist item" },
   ]);
 
+  //
+
   const handleMenuItemSelect = (value: string | number | null | undefined) => {
     console.log(value);
   };
@@ -70,6 +72,14 @@ export default function Styleguide() {
   const handleChecklistValueChange = (items: { id: string; checkboxValue: boolean; inputValue: string }[]) => {
     setChecklistItems(items);
   };
+
+  //
+
+  const modalActions = [
+    <Button pill primary>
+      Press Me
+    </Button>,
+  ];
 
   return (
     <View flex>
@@ -146,7 +156,7 @@ export default function Styleguide() {
         </Button>
       </View>
       {isModalVisible && (
-        <Modal title="Modal Title" onRequestClose={() => setIsModalVisible(false)}>
+        <Modal title="Modal Title" actions={modalActions} onRequestClose={() => setIsModalVisible(false)}>
           <Text>Hello</Text>
         </Modal>
       )}
