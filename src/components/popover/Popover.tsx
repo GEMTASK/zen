@@ -8,6 +8,7 @@ import { View } from "..";
 export default function Popover({
   isVisible,
   content,
+  contentOffset = 8,
   tooltip,
   children,
   onVisibilityChange,
@@ -16,6 +17,7 @@ export default function Popover({
   {
     isVisible: boolean;
     content: React.ReactNode;
+    contentOffset?: number;
     children: React.ReactElement<{
       ref: React.RefObject<HTMLDivElement | null>;
       clickable: boolean;
@@ -57,14 +59,14 @@ export default function Popover({
       };
 
       popoverElementRef.current.style.left = `${childClientRect.left + 0 - windowClientRect.left}px`;
-      popoverElementRef.current.style.top = `${childClientRect.bottom + 0 - windowClientRect.top + 8}px`;
+      popoverElementRef.current.style.top = `${childClientRect.bottom + 0 - windowClientRect.top + contentOffset}px`;
 
       // popoverElementRef.current.style.left = `${view.left - (tooltipClientRect.width - viewClientRect.width) / 2}px`;
       // popoverElementRef.current.style.top = `${view.top - tooltipClientRect.height - 8}px`;
     }
 
     setWindowElement(childElementRef.current?.closest("#window"));
-  }, [isVisible, windowElement]);
+  }, [isVisible, windowElement, contentOffset]);
 
   useEffect(() => {
     document.addEventListener("pointerdown", handleDocumentPointerDown);
@@ -96,7 +98,7 @@ export default function Popover({
         React.cloneElement(onlyChild, {
           ref: childElementRef,
           clickable: true,
-          active: isVisible,
+          active: isVisible || onlyChild.props.active,
           tooltip,
           onClick: (event: React.MouseEvent) => {
             onVisibilityChange?.(true);

@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { CircleQuestionMarkIcon } from "lucide-react";
 
-import { View, Window } from "..";
+import { Menu, View, Window } from "..";
 
 import Styleguide from "../../clients/styleguide/Styleguide";
 
@@ -24,20 +25,32 @@ export default function Desktop() {
     });
   };
 
+  const desktopMenuItems = [<Menu.Item icon={CircleQuestionMarkIcon} title="About Desktop" />];
+
   return (
     <View style={{ userSelect: "none" }}>
-      {windows.map(({ id, position, client }) => (
-        <Window
-          key={id}
-          id={id}
-          position={position}
-          order={orderedWindowIds.indexOf(id)}
-          onFocus={handleWindowFocus}
-          onUpdate={handleWindowUpdate}
-        >
-          {client}
-        </Window>
-      ))}
+      <View id="window" horizontal shadow fillColor="$content" padding="0px 8px">
+        <Menu items={desktopMenuItems} contentOffset={0}>
+          <Menu.Item bold title="Desktop" padding="8px" />
+        </Menu>
+        <Menu items={desktopMenuItems} contentOffset={0}>
+          <Menu.Item title="Utilities" padding="8px" />
+        </Menu>
+      </View>
+      <View style={{ zIndex: -1 }}>
+        {windows.map(({ id, position, client }) => (
+          <Window
+            key={id}
+            id={id}
+            position={position}
+            order={orderedWindowIds.indexOf(id)}
+            onFocus={handleWindowFocus}
+            onUpdate={handleWindowUpdate}
+          >
+            {client}
+          </Window>
+        ))}
+      </View>
     </View>
   );
 }

@@ -4,10 +4,6 @@
   background: none;
   cursor: pointer;
 
-  &:not(.icon) {
-    min-width: 100px;
-  }
-
   &:not(.hover) {
     background: var(--intuition-icon-color);
   }
@@ -20,8 +16,7 @@
     border-radius: inherit;
   }
 
-  &:active,
-  &.active {
+  &:active {
     filter: brightness(0.95);
   }
 
@@ -34,6 +29,7 @@
     color: white;
   }
 
+  &.hover.active,
   &.hover:hover {
     background: var(--intuition-icon-color);
   }

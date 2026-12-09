@@ -10,6 +10,10 @@
   padding: 8px 0px;
 }
 
+._0px_8px {
+  padding: 0px 8px;
+}
+
 ._8px_16px {
   padding: 8px 16px;
 }
