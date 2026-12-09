@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { HomeIcon } from "lucide-react";
+import { ChevronDownIcon, HomeIcon } from "lucide-react";
 
 import { View, Text, Divider, Button, Menu, Modal, List } from "../../components";
 import { Checkbox, Checklist, Form, Input, Select } from "../../components";
@@ -99,7 +99,7 @@ export default function Styleguide() {
         <View horizontal align="middle justify">
           <Select value={selectValue} options={selectOptions} onValueChange={handleSelectValueChange} />
           <Menu items={menuItems}>
-            <Button pill tooltip="Some tooltip text">
+            <Button pill tooltip="Some tooltip text" rightIcon={ChevronDownIcon}>
               Press Me
             </Button>
           </Menu>

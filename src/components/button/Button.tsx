@@ -7,6 +7,7 @@ import styles from "./Button.module.css";
 export default function Button({
   pill,
   icon,
+  rightIcon,
   primary,
   hover,
   active,
@@ -19,6 +20,7 @@ export default function Button({
   {
     pill?: boolean;
     icon?: React.ComponentProps<typeof Icon>["icon"];
+    rightIcon?: React.ComponentProps<typeof Icon>["icon"];
     primary?: boolean;
     hover?: boolean;
     active?: boolean;
@@ -36,6 +38,8 @@ export default function Button({
     className,
   ];
 
+  const horizontalIconMargin = rightIcon?.displayName === "ChevronDown" ? -2 : 0;
+
   return (
     <View
       horizontal
@@ -47,7 +51,8 @@ export default function Button({
       {...props}
     >
       {icon && <Icon icon={icon} size={16} style={{ margin: "-2px 0" }} />}
-      {children && <Text>{children}</Text>}
+      {children && <Text fontWeight={pill ? "500" : undefined}>{children}</Text>}
+      {rightIcon && <Icon icon={rightIcon} size={16} style={{ margin: `-2px ${horizontalIconMargin}px` }} />}
     </View>
   );
 }

@@ -1,6 +1,7 @@
 import type { Component } from "../../types";
 
 import { View, Text, Menu, Icon } from "..";
+import { ChevronDownIcon } from "lucide-react";
 
 type OptionValue<TValue> =
   | string
@@ -50,9 +51,12 @@ export default function Select<TValue extends string | number | null | undefined
   return (
     <Menu items={menuItems} onItemSelect={handleMenuItemSelect} {...props}>
       <View as="label" spacing="8px">
-        <Text light caps fontSize="11px">
-          Label
-        </Text>
+        <View horizontal align="middle left">
+          <Text light caps fontSize="11px">
+            Label
+          </Text>
+          <Icon icon={ChevronDownIcon} size="14" style={{ opacity: 0.4, margin: "-2px 0" }} />
+        </View>
         <View horizontal align="middle left" spacing="4px">
           {option?.icon && <Icon icon={option.icon} size={14} style={{ margin: "-2px 0" }} />}
           <Text>{optionValues.find((option) => option.value === value)?.label ?? "–"}</Text>
