@@ -26,10 +26,17 @@ export default function Input({
   const inputClassName = [styles.Input, flush && styles.flush];
 
   return (
-    <Label flex label={label} spacing="8px">
+    <View flex as="label" spacing="8px">
+      {label && (
+        <Text light caps fontSize="11px">
+          {label}
+        </Text>
+      )}
       <View rounded={!flush} border={flush ? "bottom" : true} className={inputClassName}>
         <View rounded as="input" key={value} defaultValue={value} onBlur={handleInputBlur} {...props} />
       </View>
-    </Label>
+    </View>
   );
 }
+
+// Formatting
