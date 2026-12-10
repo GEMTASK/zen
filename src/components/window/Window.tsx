@@ -15,7 +15,7 @@ export default function Window({
 }: Component<
   {
     id: string;
-    position: { x: number; y: number };
+    position?: { x: number; y: number };
     order: number;
     onFocus?: (id: string) => void;
     onLayout?: (id: string, element: HTMLElement) => void;

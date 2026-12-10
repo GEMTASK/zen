@@ -93,9 +93,6 @@ export default function Popover({
           clickable: true,
           active: isVisible || onlyChild.props.active,
           tooltip,
-          onBlur: () => {
-            onVisibilityChange?.(false);
-          },
           onClick: (event: React.MouseEvent) => {
             onVisibilityChange?.(true);
 

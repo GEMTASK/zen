@@ -18,6 +18,7 @@ type ClassName = (undefined | false | string) | ClassName[];
 export default function View<TDelegate extends React.ElementType = "div">({
   as: Component = "div",
   horizontal,
+  wrap,
   align,
   flex,
   padding,
@@ -38,10 +39,11 @@ export default function View<TDelegate extends React.ElementType = "div">({
 }: Component<{
   as?: TDelegate | "div",
   horizontal?: boolean,
+  wrap?: boolean,
   align?: "top center" | "middle left" | "middle center" | "middle justify"
   flex?: boolean,
   padding?: "8px" | "16px" | "0px 8px"| "8px 0px" | "8px 16px" |"12px 16px",
-  spacing?: "4px" | "8px" | "16px",
+  spacing?: "4px" | "8px" |"12px" | "16px" |"24px",
   border?: boolean | "top" | "bottom",
   fillColor?: "$primary"|"$content" | "$panel" | "$gutter" | "$icon" | "$border",
   absolute?: boolean;
@@ -106,6 +108,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   const viewClassName = [
     styles.View,
     horizontal && styles.horizontal,
+    wrap && styles.wrap,
     align && alignStyles[align.replace(/ /, "_")],
     flex && styles.flex,
     padding && paddingStyles[`_${padding.replace(/ /, "_")}`],

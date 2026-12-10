@@ -4,6 +4,8 @@ import type { Component, FontSize } from "../../types";
 import View from "../view";
 
 import styles from "./Text.module.css";
+import textColorStyles from "../../styles/textColor.module.css";
+import textAlignStyles from "../../styles/textAlign.module.css";
 import fontSizeStyles from "../../styles/fontSize.module.css";
 import fontWeightStyles from "../../styles/fontWeight.module.css";
 
@@ -20,6 +22,8 @@ export default function Text<TDelegate extends React.ElementType = "div">({
   as: Component = "div",
   light,
   caps,
+  textColor,
+  textAlign,
   fontSize,
   fontWeight,
   className,
@@ -29,6 +33,8 @@ export default function Text<TDelegate extends React.ElementType = "div">({
   as?: TDelegate | "div",
   light?: boolean,
   caps?: boolean,
+  textColor?: "$primary",
+  textAlign?: "center",
   fontSize?: FontSize,
   fontWeight?: "500" | "600" | "700",
   children: React.ReactNode,
@@ -38,6 +44,8 @@ export default function Text<TDelegate extends React.ElementType = "div">({
   const innerClassName = [
     light && styles.light,
     caps && styles.caps,
+    textColor && textColorStyles[textColor],
+    textAlign && textAlignStyles[textAlign],
     fontSize && fontSizeStyles[`_${fontSize}`],
     fontWeight && fontWeightStyles[`_${fontWeight}`],
   ].filter(Boolean).join(" ");

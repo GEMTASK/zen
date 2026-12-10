@@ -6,6 +6,14 @@
   gap: 8px;
 }
 
+._12px {
+  gap: 12px;
+}
+
 ._16px {
   gap: 16px;
+}
+
+._24px {
+  gap: 24px;
 }
