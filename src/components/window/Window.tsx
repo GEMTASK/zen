@@ -7,6 +7,7 @@ import { Frame, Text, View } from "..";
 export default function Window({
   id,
   position,
+  size,
   order,
   children,
   onFocus,
@@ -16,6 +17,7 @@ export default function Window({
   {
     id: string;
     position?: { x: number; y: number };
+    size?: { width?: number; height?: number };
     order: number;
     onFocus?: (id: string) => void;
     onLayout?: (id: string, element: HTMLElement) => void;
@@ -27,6 +29,8 @@ export default function Window({
   const initialMoveEventRef = useRef<{ x: number; y: number } | null>(null);
 
   const windowElementRef = useRef<HTMLDivElement>(null);
+
+  //
 
   const handleTitlebarPointerDown = (event: React.PointerEvent) => {
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -80,11 +84,24 @@ export default function Window({
     }
   };
 
+  //
+
   useLayoutEffect(() => {
     if (windowElementRef.current) {
       onLayout?.(id, windowElementRef.current);
     }
   }, [id, onLayout]);
+
+  //
+
+  const windowStyle = {
+    left: position?.x,
+    top: position?.y,
+    width: size?.width,
+    height: size?.height,
+    zIndex: order,
+    minHeight: 32,
+  };
 
   return (
     <View
@@ -94,12 +111,7 @@ export default function Window({
       id="window"
       fillColor="$content"
       ref={windowElementRef}
-      style={{
-        left: position?.x,
-        top: position?.y,
-        zIndex: order,
-        minHeight: 32,
-      }}
+      style={windowStyle}
       onPointerDown={handleWindowFocus}
     >
       <Frame

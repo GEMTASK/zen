@@ -10,6 +10,7 @@ type Client = {
   title: string;
   client: React.ReactElement<{ args?: Record<string, string> }>;
   position?: { x: number; y: number };
+  size?: { width?: number; height?: number };
 };
 
 function initClient(clients: Record<string, Client>, clientName: string, args?: Record<string, string>) {
@@ -29,8 +30,8 @@ function initClient(clients: Record<string, Client>, clientName: string, args?: 
 }
 
 const clients = {
-  about: { title: "About Desktop", client: <About /> },
-  styleguide: { title: "Styleguide", client: <Styleguide /> },
+  about: { title: "About Desktop", client: <About />, size: { width: 500, height: 255 } },
+  styleguide: { title: "Styleguide", client: <Styleguide />, size: { width: 645, height: undefined } },
 };
 
 const startupClients: Client[] = [
@@ -91,11 +92,12 @@ export default function Desktop() {
         </Menu>
       </View>
       <View style={{ zIndex: -1 }}>
-        {windows.map(({ id, position, client }) => (
+        {windows.map(({ id, client, position, size }) => (
           <Window
             key={id}
             id={id}
             position={position}
+            size={size}
             order={orderedWindowIds.indexOf(id)}
             onFocus={handleWindowFocus}
             onUpdate={handleWindowUpdate}
