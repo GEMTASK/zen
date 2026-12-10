@@ -28,7 +28,7 @@ export default function Input({
   return (
     <View flex as="label" spacing="8px">
       {label && (
-        <Text light caps clickable fontSize="11px">
+        <Text light caps clickable fontSize="11px" tabIndex={-1}>
           {label}
         </Text>
       )}
@@ -38,5 +38,3 @@ export default function Input({
     </View>
   );
 }
-
-// Formatting
