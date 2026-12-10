@@ -71,6 +71,14 @@ export default function Styleguide() {
     setChecklistItems(items);
   };
 
+  //
+
+  const modalActions = [
+    <Button primary pill>
+      Press Me
+    </Button>,
+  ];
+
   return (
     <View flex>
       <View horizontal border="bottom" fillColor="$panel" padding="16px" spacing="16px">
@@ -146,8 +154,19 @@ export default function Styleguide() {
         </Button>
       </View>
       {isModalVisible && (
-        <Modal title="Modal Title" onRequestClose={() => setIsModalVisible(false)}>
-          <Text>Hello</Text>
+        <Modal
+          title="Modal Title"
+          actions={modalActions}
+          style={{ maxWidth: 600 }}
+          onRequestClose={() => setIsModalVisible(false)}
+        >
+          <Text selectable padding="24px">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+            dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
+            ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+            nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit
+            anim id est laborum.
+          </Text>
         </Modal>
       )}
     </View>

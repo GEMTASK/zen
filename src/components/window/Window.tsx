@@ -57,7 +57,7 @@ export default function Window({
       windowElementRef.current.style.left = `${initialWindowRectRef.current.left + deltaLeft}px`;
       windowElementRef.current.style.top = `${initialWindowRectRef.current.top + deltaTop - windowElementRef.current.parentElement.offsetTop}px`;
 
-      if (deltaWidth && deltaHeight) {
+      if (deltaWidth !== undefined && deltaHeight !== undefined) {
         windowElementRef.current.style.width = `${initialWindowRectRef.current.width + deltaWidth}px`;
         windowElementRef.current.style.height = `${initialWindowRectRef.current.height + deltaHeight}px`;
       }
@@ -102,9 +102,9 @@ export default function Window({
   return (
     <View
       absolute
-      shadow
       rounded
       id="window"
+      shadow="heavy"
       fillColor="$content"
       ref={windowElementRef}
       style={windowStyle}

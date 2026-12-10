@@ -5,6 +5,7 @@ import type { Component } from "../../types";
 
 import styles from "./View.module.css";
 import borderStyles from "../../styles/border.module.css";
+import shadowStyles from "../../styles/shadow.module.css";
 import roundedStyles from "../../styles/rounded.module.css";
 import paddingStyles from "../../styles/padding.module.css";
 import spacingStyles from "../../styles/spacing.module.css";
@@ -16,8 +17,8 @@ type ClassName = (undefined | false | string) | ClassName[];
 
 // oxfmt-ignore
 export default function View<TDelegate extends React.ElementType = "div">({
-  ref,
   as: Component = "div",
+  ref,
   horizontal,
   wrap,
   align,
@@ -25,9 +26,9 @@ export default function View<TDelegate extends React.ElementType = "div">({
   padding,
   spacing,
   border,
+  shadow,
   fillColor,
   absolute,
-  shadow,
   rounded,
   selectable,
   tooltip,
@@ -43,12 +44,12 @@ export default function View<TDelegate extends React.ElementType = "div">({
   wrap?: boolean,
   align?: "top center" | "middle left" | "middle center" | "middle justify"
   flex?: boolean,
-  padding?: "8px" | "16px" | "0px 8px"| "8px 0px" | "8px 16px" |"12px 16px",
+  padding?: "8px" | "16px" | "24px" | "0px 8px"| "8px 0px" | "8px 16px" |"12px 16px",
   spacing?: "4px" | "8px" |"12px" | "16px" |"24px",
   border?: boolean | "top" | "bottom",
+  shadow?: boolean | "light" | "heavy",
   fillColor?: "$primary"|"$content" | "$panel" | "$gutter" | "$icon" | "$border",
   absolute?: boolean;
-  shadow?: boolean,
   rounded?: boolean | "top" | "bottom",
   selectable?: boolean,
   tooltip?: React.ReactNode,
@@ -119,9 +120,9 @@ export default function View<TDelegate extends React.ElementType = "div">({
     padding && paddingStyles[`_${padding.replace(/ /, "_")}`],
     spacing && spacingStyles[`_${spacing.replace(/ /, "_")}`],
     border && borderStyles[border !== true ? border.replace(/ /, "_") : "top_right_bottom_left"],
+    shadow && shadowStyles[shadow !== true ? shadow : "light"],
     fillColor && fillColorStyles[fillColor.replace(/\$/, "_")],
     absolute && styles.absolute,
-    shadow && styles.shadow,
     rounded && roundedStyles[rounded !== true ? rounded.replace(/ /, "_") : "top_right_bottom_left"],
     selectable && styles.selectable,
     clickable && styles.clickable,

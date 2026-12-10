@@ -6,6 +6,8 @@ import { Menu, View, Window } from "..";
 import Styleguide from "../../clients/styleguide/Styleguide";
 import About from "./clients/about";
 
+import trianglesImage from "../../assets/wallpaper.jpg";
+
 type Client = {
   title: string;
   client: React.ReactElement<{ args?: Record<string, string> }>;
@@ -113,7 +115,13 @@ export default function Desktop() {
           <Menu.Item title="Utilities" padding="8px" style={{ minHeight: 32 }} />
         </Menu>
       </View>
-      <View flex style={{ zIndex: 0 }}>
+      <View
+        flex
+        style={{
+          zIndex: 0,
+          background: `url(${trianglesImage}) center center / cover`,
+        }}
+      >
         {windows.map(({ id, title, client, position, size }) => (
           <Window
             key={id}

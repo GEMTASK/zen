@@ -40,16 +40,16 @@ export default function Modal({
   //
 
   const modalContent = (
-    <View absolute align="top center" style={{ inset: 0 }} {...props}>
+    <View absolute align="top center" style={{ inset: 0 }}>
       <View absolute className={styles.Overlay} />
-      <View className={styles.Modal}>
+      <View shadow className={styles.Modal} {...props}>
         <View horizontal border="bottom" fillColor="$content" padding="12px 16px" spacing="16px" align="middle left">
           <Text flex fontSize="24px">
             {title}
           </Text>
           <Button pill icon={XIcon} onClick={() => onRequestClose?.()} />
         </View>
-        <View fillColor="$content" padding="16px" align="middle center">
+        <View fillColor="$content" align="middle center">
           {children}
         </View>
         {actions && (
