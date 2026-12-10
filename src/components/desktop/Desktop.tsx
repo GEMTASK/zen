@@ -58,9 +58,15 @@ export default function Desktop() {
     }
   };
 
-  const handleWindowDimensionsChange = (id: string, position: { x: number; y: number }) => {
+  const handleWindowDimensionsChange = (
+    id: string,
+    position: { x: number; y: number },
+    size: { width: number; height: number },
+  ) => {
+    console.log("handleWindowDimensionsChange", position, size);
+
     setWindows((windows) => {
-      return windows.map((window) => (window.id === id ? { ...window, position } : window));
+      return windows.map((window) => (window.id === id ? { ...window, position, size } : window));
     });
   };
 

@@ -9,11 +9,13 @@ import styles from "./Frame.module.css";
 export default function Frame({
   onResizeStart,
   onResizeUpdate,
+  onResizeEnd,
   ...props
 }: Component<
   {
     onResizeStart: () => void;
     onResizeUpdate: (deltaX: number, deltaY: number, deltaWidth: number, deltaHeight: number) => void;
+    onResizeEnd: () => void;
   },
   typeof View<"div">
 >) {
@@ -52,6 +54,8 @@ export default function Frame({
 
   const handlePointerUp = () => {
     initialEventRef.current = null;
+
+    onResizeEnd();
   };
 
   const handleEvents = {

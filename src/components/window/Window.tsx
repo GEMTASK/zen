@@ -23,7 +23,11 @@ export default function Window({
     order: number;
     onFocus?: (id: string) => void;
     onFirstLayout?: (id: string, element: HTMLElement) => void;
-    onDimensionsChange?: (id: string, position: { x: number; y: number }) => void;
+    onDimensionsChange?: (
+      id: string,
+      position: { x: number; y: number },
+      size: { width: number; height: number },
+    ) => void;
   },
   typeof View<"div">
 >) {
@@ -58,10 +62,17 @@ export default function Window({
     if (windowElementRef.current && initialMoveEventRef.current) {
       initialMoveEventRef.current = null;
 
-      onDimensionsChange?.(id, {
-        x: windowElementRef.current.offsetLeft,
-        y: windowElementRef.current.offsetTop,
-      });
+      onDimensionsChange?.(
+        id,
+        {
+          x: windowElementRef.current.offsetLeft,
+          y: windowElementRef.current.offsetTop,
+        },
+        {
+          width: windowElementRef.current.offsetWidth,
+          height: windowElementRef.current.offsetHeight,
+        },
+      );
 
       windowElementRef.current.style.willChange = "";
     }
@@ -83,6 +94,22 @@ export default function Window({
       windowElementRef.current.style.top = `${initialWindowRectRef.current.top + deltaTop}px`;
       windowElementRef.current.style.width = `${initialWindowRectRef.current.width + deltaWidth}px`;
       windowElementRef.current.style.height = `${initialWindowRectRef.current.height + deltaHeight}px`;
+    }
+  };
+
+  const handleFrameResizeEnd = () => {
+    if (windowElementRef.current && initialWindowRectRef.current) {
+      onDimensionsChange?.(
+        id,
+        {
+          x: windowElementRef.current.offsetLeft,
+          y: windowElementRef.current.offsetTop,
+        },
+        {
+          width: windowElementRef.current.offsetWidth,
+          height: windowElementRef.current.offsetHeight,
+        },
+      );
     }
   };
 
@@ -116,7 +143,12 @@ export default function Window({
       style={windowStyle}
       onPointerDown={handleWindowFocus}
     >
-      <Frame absolute onResizeStart={handleFrameResizeStart} onResizeUpdate={handleFrameResizeUpdate} />
+      <Frame
+        absolute
+        onResizeStart={handleFrameResizeStart}
+        onResizeUpdate={handleFrameResizeUpdate}
+        onResizeEnd={handleFrameResizeEnd}
+      />
       <View
         horizontal
         border="bottom"
