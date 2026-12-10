@@ -12,17 +12,44 @@ type Client = {
   position?: { x: number; y: number };
 };
 
-const clients: Record<string, Client> = {
+function initClient(clients: Record<string, Client>, clientName: string, args?: Record<string, string>) {
+  const client = clients[clientName];
+
+  if (client) {
+    return {
+      ...client,
+      id: crypto.randomUUID(),
+      client: React.cloneElement(client.client, {
+        args,
+      }),
+    };
+  }
+
+  throw new Error("Client does not exist");
+}
+
+const clients = {
   about: { title: "About Desktop", client: <About /> },
+  styleguide: { title: "Styleguide", client: <Styleguide /> },
 };
 
+const startupClients: Client[] = [
+  { ...clients.styleguide, position: { x: 100, y: 100 } },
+  { ...clients.styleguide, position: { x: 500, y: 100 } },
+];
+
+//
+// Desktop
+//
+
 export default function Desktop() {
-  const [windows, setWindows] = useState<(Client & { id: string })[]>([
-    { id: crypto.randomUUID(), title: "Styleguide", position: { x: 100, y: 100 }, client: <Styleguide /> },
-    { id: crypto.randomUUID(), title: "Styleguide", position: { x: 500, y: 100 }, client: <Styleguide /> },
-  ]);
+  const [windows, setWindows] = useState<(Client & { id: string })[]>(
+    startupClients.map((client) => ({ id: crypto.randomUUID(), ...client })),
+  );
 
   const [orderedWindowIds, setOrderedWindowIds] = useState<string[]>(windows.map((window) => window.id));
+
+  //
 
   const handleWindowFocus = (id: string) => {
     if (orderedWindowIds.at(-1) !== id) {
@@ -41,15 +68,15 @@ export default function Desktop() {
       return;
     }
 
-    const client = clients[clientName];
+    const client = initClient(clients, clientName);
 
     if (client) {
-      const id = crypto.randomUUID();
-
-      setWindows((windows) => [...windows, { id, ...client }]);
-      setOrderedWindowIds((windowIds) => [...windowIds, id]);
+      setWindows((windows) => [...windows, client]);
+      setOrderedWindowIds((windowIds) => [...windowIds, client.id]);
     }
   };
+
+  //
 
   const desktopMenuItems = [<Menu.Item value="about" icon={CircleQuestionMarkIcon} title="About Desktop" />];
 
