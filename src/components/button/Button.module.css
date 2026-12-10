@@ -8,7 +8,16 @@
     background: var(--intuition-icon-color);
   }
 
-  &:focus-visible::before {
+  &:not(.primary):focus-visible::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px dashed black;
+    border-radius: inherit;
+    opacity: 0.6;
+  }
+
+  &.primary:focus-visible::before {
     content: "";
     position: absolute;
     inset: 4px;

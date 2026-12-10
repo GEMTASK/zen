@@ -131,6 +131,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
       <Component
         ref={viewElementRef}
         className={viewClassName}
+        tabIndex={clickable ? 0 : undefined}
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
         {...props}

@@ -17,6 +17,7 @@ type OptionValueArray<TValue> = OptionValue<TValue> | OptionValue<TValue>[];
 export default function Select<TValue extends string | number | null | undefined>({
   value,
   options,
+  clickable,
   onValueChange,
   ...props
 }: Component<
@@ -50,7 +51,7 @@ export default function Select<TValue extends string | number | null | undefined
 
   return (
     <Menu items={menuItems} onItemSelect={handleMenuItemSelect} {...props}>
-      <View as="label" spacing="8px">
+      <View as="label" clickable={clickable} spacing="8px">
         <View horizontal align="middle left">
           <Text light caps fontSize="11px">
             Label

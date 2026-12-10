@@ -55,7 +55,7 @@ export default function Button({
     >
       {icon && <Icon icon={icon} size={16} style={{ margin: "-2px 0" }} />}
       {/* {children && <Text fontWeight={pill ? "500" : undefined}>{children}</Text>} */}
-      {children && <Text fontWeight={bold && "500"}>{children}</Text>}
+      {children && <Text fontWeight={bold ? "500" : undefined}>{children}</Text>}
       {rightIcon && <Icon icon={rightIcon} size={16} style={{ margin: `-2px ${horizontalIconMargin}px` }} />}
     </View>
   );
