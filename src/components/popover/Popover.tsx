@@ -23,6 +23,7 @@ export default function Popover({
       clickable: boolean;
       tooltip: React.ReactNode;
       active: boolean;
+      onBlur: React.FocusEventHandler;
       onClick: React.MouseEventHandler;
     }>;
     onVisibilityChange?: (isVisible: boolean) => void;
@@ -77,15 +78,7 @@ export default function Popover({
   }, [handleDocumentPointerDown]);
 
   const popoverContent = (
-    <View
-      ref={popoverElementRef}
-      absolute
-      shadow
-      rounded
-      fillColor="$content"
-      // style={{ pointerEvents: "auto", ...style }}
-      {...props}
-    >
+    <View ref={popoverElementRef} absolute shadow rounded fillColor="$content" {...props}>
       {content}
     </View>
   );
@@ -100,6 +93,9 @@ export default function Popover({
           clickable: true,
           active: isVisible || onlyChild.props.active,
           tooltip,
+          onBlur: () => {
+            onVisibilityChange?.(false);
+          },
           onClick: (event: React.MouseEvent) => {
             onVisibilityChange?.(true);
 
