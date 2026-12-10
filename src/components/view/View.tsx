@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import type { Component } from "../../types";
@@ -16,6 +16,7 @@ type ClassName = (undefined | false | string) | ClassName[];
 
 // oxfmt-ignore
 export default function View<TDelegate extends React.ElementType = "div">({
+  ref,
   as: Component = "div",
   horizontal,
   wrap,
@@ -48,7 +49,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   fillColor?: "$primary"|"$content" | "$panel" | "$gutter" | "$icon" | "$border",
   absolute?: boolean;
   shadow?: boolean,
-  rounded?: boolean | "top",
+  rounded?: boolean | "top" | "bottom",
   selectable?: boolean,
   tooltip?: React.ReactNode,
   clickable?: boolean,
@@ -77,6 +78,16 @@ export default function View<TDelegate extends React.ElementType = "div">({
     }
   };
 
+  //
+
+  useImperativeHandle(ref, () => viewElementRef.current);
+
+  useLayoutEffect(() => {
+    if (viewElementRef.current) {
+      onLayout?.(viewElementRef.current);
+    }
+  }, [onLayout]);
+
   useLayoutEffect(() => {
     if (isTooltipVisible && viewElementRef.current && tooltipElementRef.current && windowElement) {
       const viewClientRect = viewElementRef.current.getBoundingClientRect();
@@ -94,12 +105,6 @@ export default function View<TDelegate extends React.ElementType = "div">({
 
     setWindowElement(viewElementRef.current?.closest("#window"));
   }, [isTooltipVisible, windowElement]);
-
-  useLayoutEffect(() => {
-    if (viewElementRef.current) {
-      onLayout?.(viewElementRef.current);
-    }
-  }, [onLayout]);
 
   //
 

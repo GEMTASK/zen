@@ -7,13 +7,13 @@ import { View } from "..";
 import styles from "./Frame.module.css";
 
 export default function Frame({
-  onResizeStart,
+  onResizeBegin,
   onResizeUpdate,
   onResizeEnd,
   ...props
 }: Component<
   {
-    onResizeStart: () => void;
+    onResizeBegin: () => void;
     onResizeUpdate: (deltaX: number, deltaY: number, deltaWidth: number, deltaHeight: number) => void;
     onResizeEnd: () => void;
   },
@@ -21,17 +21,17 @@ export default function Frame({
 >) {
   const initialEventRef = useRef<{ x: number; y: number } | null>(null);
 
+  //
+
   const handlePointerDown = (event: React.PointerEvent<HTMLElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
 
-    if (event.currentTarget) {
-      initialEventRef.current = {
-        x: event.clientX,
-        y: event.clientY,
-      };
-    }
+    initialEventRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+    };
 
-    onResizeStart();
+    onResizeBegin();
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
@@ -57,6 +57,8 @@ export default function Frame({
 
     onResizeEnd();
   };
+
+  //
 
   const handleEvents = {
     onPointerDown: handlePointerDown,

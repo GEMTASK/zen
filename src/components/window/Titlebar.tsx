@@ -1,34 +1,33 @@
 import { useRef } from "react";
 
-import { Text, View } from "..";
 import type { Component } from "../../types";
+import { Text, View } from "..";
 
 export default function Titlebar({
-  title,
+  children,
+  onMoveBegin,
   onMoveUpdate,
+  onMoveEnd,
+  ...props
 }: Component<
   {
-    title: string;
+    onMoveBegin: () => void;
     onMoveUpdate: (deltaX: number, deltaY: number) => void;
+    onMoveEnd: () => void;
   },
   typeof View<"div">
 >) {
-  const initialWindowRectRef = useRef<DOMRect | null>(null);
   const initialEventRef = useRef<{ clientX: number; clientY: number } | null>(null);
-
-  const windowElementRef = useRef<HTMLDivElement>(null);
 
   const handleTitlebarPointerDown = (event: React.PointerEvent) => {
     event.currentTarget.setPointerCapture(event.pointerId);
 
-    if (windowElementRef.current) {
-      initialEventRef.current = {
-        clientX: event.clientX,
-        clientY: event.clientY,
-      };
+    initialEventRef.current = {
+      clientX: event.clientX,
+      clientY: event.clientY,
+    };
 
-      windowElementRef.current.style.willChange = "left, top";
-    }
+    onMoveBegin();
   };
 
   const handleTitlebarPointerMove = (event: React.PointerEvent<HTMLElement>) => {
@@ -38,16 +37,9 @@ export default function Titlebar({
   };
 
   const handleTitlebarPointerUp = () => {
-    if (windowElementRef.current && initialEventRef.current) {
-      initialEventRef.current = null;
+    initialEventRef.current = null;
 
-      // onUpdate?.(id, {
-      //   x: windowElementRef.current.offsetLeft,
-      //   y: windowElementRef.current.offsetTop,
-      // });
-
-      windowElementRef.current.style.willChange = "";
-    }
+    onMoveEnd();
   };
 
   return (
@@ -63,9 +55,10 @@ export default function Titlebar({
       onPointerDown={handleTitlebarPointerDown}
       onPointerMove={handleTitlebarPointerMove}
       onPointerUp={handleTitlebarPointerUp}
+      {...props}
     >
       <Text light fontWeight="700">
-        Window
+        {children}
       </Text>
     </View>
   );

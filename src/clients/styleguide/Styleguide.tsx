@@ -98,7 +98,7 @@ export default function Styleguide() {
         </Menu>
         <View horizontal align="middle justify">
           <Select value={selectValue} options={selectOptions} onValueChange={handleSelectValueChange} />
-          <Menu items={menuItems}>
+          <Menu items={menuItems} onItemSelect={handleMenuItemSelect}>
             <Button pill tooltip="Some tooltip text" rightIcon={ChevronDownIcon}>
               Press Me
             </Button>
