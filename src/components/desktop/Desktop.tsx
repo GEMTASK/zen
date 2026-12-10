@@ -70,6 +70,22 @@ export default function Desktop() {
     });
   };
 
+  const handleWindowLayout = (id: string, element: HTMLElement) => {
+    setWindows((windows) =>
+      windows.map((window) =>
+        window.id !== id || window.position
+          ? window
+          : {
+              ...window,
+              position: {
+                x: (document.body.offsetWidth - element.offsetWidth - 0) / 2,
+                y: (document.body.offsetHeight - element.offsetHeight - 32) / 2,
+              },
+            },
+      ),
+    );
+  };
+
   const handleMenuItemSelect = (clientName?: string | number | null) => {
     if (typeof clientName !== "string") {
       return;
@@ -88,16 +104,16 @@ export default function Desktop() {
   const desktopMenuItems = [<Menu.Item value="about" icon={CircleQuestionMarkIcon} title="About Desktop" />];
 
   return (
-    <View style={{ userSelect: "none" }}>
-      <View id="window" horizontal shadow fillColor="$content" padding="0px 8px">
+    <View flex style={{ userSelect: "none" }}>
+      <View id="window" horizontal shadow fillColor="$content" padding="0px 8px" style={{ zIndex: 1 }}>
         <Menu items={desktopMenuItems} contentOffset={0} onItemSelect={handleMenuItemSelect}>
-          <Menu.Item bold title="Desktop" padding="8px" />
+          <Menu.Item bold title="Desktop" padding="8px" style={{ minHeight: 32 }} />
         </Menu>
         <Menu items={desktopMenuItems} contentOffset={0}>
-          <Menu.Item title="Utilities" padding="8px" />
+          <Menu.Item title="Utilities" padding="8px" style={{ minHeight: 32 }} />
         </Menu>
       </View>
-      <View style={{ zIndex: -1 }}>
+      <View flex style={{ zIndex: 0 }}>
         {windows.map(({ id, title, client, position, size }) => (
           <Window
             key={id}
@@ -107,6 +123,7 @@ export default function Desktop() {
             size={size}
             order={orderedWindowIds.indexOf(id)}
             onFocus={handleWindowFocus}
+            onFirstLayout={handleWindowLayout}
             onDimensionsChange={handleWindowDimensionsChange}
           >
             {client}

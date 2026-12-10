@@ -1,4 +1,6 @@
 :root {
+  height: 100%;
+
   --intuition-default-font: system-ui, "Segoe UI", Roboto, sans-serif;
 
   --intuition-primary-color: hsl(210, 85%, 60%);
@@ -19,4 +21,11 @@
 
 body {
   margin: 0;
+  height: 100%;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
