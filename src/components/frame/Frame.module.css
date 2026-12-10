@@ -1,7 +1,11 @@
-.Handle {
+.Frame {
+  inset: -16px;
+}
+
+/* .Handle {
   width: 32px;
   height: 32px;
-}
+} */
 
 .topLeft {
   top: 0;

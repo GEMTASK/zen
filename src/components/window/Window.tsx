@@ -3,16 +3,18 @@ import { useLayoutEffect, useRef } from "react";
 import type { Component } from "../../types";
 
 import { Frame, Text, View } from "..";
+import Titlebar from "./Titlebar";
 
 export default function Window({
   id,
+  title,
   position,
   size,
   order,
   children,
   onFocus,
-  onLayout,
-  onUpdate,
+  onFirstLayout,
+  onDimensionsChange,
 }: Component<
   {
     id: string;
@@ -20,8 +22,8 @@ export default function Window({
     size?: { width?: number; height?: number };
     order: number;
     onFocus?: (id: string) => void;
-    onLayout?: (id: string, element: HTMLElement) => void;
-    onUpdate?: (id: string, position: { x: number; y: number }) => void;
+    onFirstLayout?: (id: string, element: HTMLElement) => void;
+    onDimensionsChange?: (id: string, position: { x: number; y: number }) => void;
   },
   typeof View<"div">
 >) {
@@ -56,7 +58,7 @@ export default function Window({
     if (windowElementRef.current && initialMoveEventRef.current) {
       initialMoveEventRef.current = null;
 
-      onUpdate?.(id, {
+      onDimensionsChange?.(id, {
         x: windowElementRef.current.offsetLeft,
         y: windowElementRef.current.offsetTop,
       });
@@ -88,9 +90,9 @@ export default function Window({
 
   useLayoutEffect(() => {
     if (windowElementRef.current) {
-      onLayout?.(id, windowElementRef.current);
+      onFirstLayout?.(id, windowElementRef.current);
     }
-  }, [id, onLayout]);
+  }, [id, onFirstLayout]);
 
   //
 
@@ -114,12 +116,7 @@ export default function Window({
       style={windowStyle}
       onPointerDown={handleWindowFocus}
     >
-      <Frame
-        absolute
-        style={{ inset: -16 }}
-        onResizeStart={handleFrameResizeStart}
-        onResizeUpdate={handleFrameResizeUpdate}
-      />
+      <Frame absolute onResizeStart={handleFrameResizeStart} onResizeUpdate={handleFrameResizeUpdate} />
       <View
         horizontal
         border="bottom"
@@ -134,7 +131,7 @@ export default function Window({
         onPointerUp={handleTitlebarPointerUp}
       >
         <Text light fontWeight="700">
-          Window
+          {title}
         </Text>
       </View>
       <View flex id="window" style={{ zIndex: 0 }}>

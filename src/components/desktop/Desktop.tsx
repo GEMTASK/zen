@@ -58,7 +58,7 @@ export default function Desktop() {
     }
   };
 
-  const handleWindowUpdate = (id: string, position: { x: number; y: number }) => {
+  const handleWindowDimensionsChange = (id: string, position: { x: number; y: number }) => {
     setWindows((windows) => {
       return windows.map((window) => (window.id === id ? { ...window, position } : window));
     });
@@ -92,15 +92,16 @@ export default function Desktop() {
         </Menu>
       </View>
       <View style={{ zIndex: -1 }}>
-        {windows.map(({ id, client, position, size }) => (
+        {windows.map(({ id, title, client, position, size }) => (
           <Window
             key={id}
             id={id}
+            title={title}
             position={position}
             size={size}
             order={orderedWindowIds.indexOf(id)}
             onFocus={handleWindowFocus}
-            onUpdate={handleWindowUpdate}
+            onDimensionsChange={handleWindowDimensionsChange}
           >
             {client}
           </Window>
