@@ -123,8 +123,8 @@ export default function Window({
       >
         {title}
       </Titlebar>
-      <View flex id="window" rounded="bottom" style={{ zIndex: 0, overflow: "clip" }}>
-        <View flex style={{ zIndex: -1 }}>
+      <View flex id="window" style={{ zIndex: 0 }}>
+        <View flex rounded="bottom" style={{ zIndex: -1, overflow: "clip" }}>
           {children}
         </View>
       </View>
