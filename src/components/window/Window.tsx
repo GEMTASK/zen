@@ -2,7 +2,8 @@ import { useLayoutEffect, useRef } from "react";
 
 import type { Component } from "../../types";
 
-import { Frame, Text, View } from "..";
+import { View, Frame } from "..";
+
 import Titlebar from "./Titlebar";
 
 export default function Window({
@@ -25,7 +26,7 @@ export default function Window({
     minimumSize?: { width?: number; height?: number };
     order: number;
     onFocus?: (id: string) => void;
-    onInitialLayout?: (id: string, element: HTMLElement, initialSize: { width: number; height: number }) => void;
+    onInitialLayout?: (id: string, initialSize: { width: number; height: number }) => void;
     onDimensionsChange?: (
       id: string,
       position: { x: number; y: number },
@@ -98,12 +99,12 @@ export default function Window({
     if (windowElementRef.current) {
       const windowRect = windowElementRef.current.getBoundingClientRect();
 
-      onInitialLayout?.(id, windowElementRef.current, {
+      onInitialLayout?.(id, {
         width: Math.ceil(windowRect.width),
         height: Math.ceil(windowRect.height),
       });
     }
-  }, [id, onInitialLayout, size?.width, size?.height]);
+  }, [id, onInitialLayout]);
 
   //
 

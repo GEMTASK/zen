@@ -50,7 +50,7 @@ export default function Desktop() {
     startupClients.map((client) => ({ id: crypto.randomUUID(), ...client })),
   );
 
-  const [orderedWindowIds, setOrderedWindowIds] = useState<string[]>(windows.map((window) => window.id));
+  const [orderedWindowIds, setOrderedWindowIds] = useState(windows.map((window) => window.id));
 
   //
 
@@ -72,25 +72,21 @@ export default function Desktop() {
     });
   };
 
-  const handleWindowInitialLayout = (
-    id: string,
-    element: HTMLElement,
-    initialSize: { width: number; height: number },
-  ) => {
+  const handleWindowInitialLayout = (id: string, initialSize: { width: number; height: number }) => {
     setWindows((windows) =>
       windows.map((window) =>
-        window.id !== id
-          ? window
-          : {
+        window.id === id
+          ? {
               ...window,
               ...(!window.position && {
                 position: {
-                  x: Math.ceil((document.body.offsetWidth - element.offsetWidth - 0) / 2),
-                  y: Math.ceil((document.body.offsetHeight - element.offsetHeight - 32) / 2),
+                  x: Math.ceil((document.body.clientWidth - initialSize.width) / 2),
+                  y: Math.ceil((document.body.clientHeight - initialSize.height - 32) / 2),
                 },
               }),
               ...(!window.minimumSize && { minimumSize: initialSize }),
-            },
+            }
+          : window,
       ),
     );
   };
@@ -113,6 +109,8 @@ export default function Desktop() {
   const desktopMenuItems = [
     <Menu.Item value="about" icon={CircleQuestionMarkIcon} title="About Desktop" />, //
   ];
+
+  //
 
   return (
     <View flex style={{ userSelect: "none" }}>
