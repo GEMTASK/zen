@@ -10,10 +10,11 @@ export default function Window({
   title,
   position,
   size,
+  minimumSize,
   order,
   children,
   onFocus,
-  onFirstLayout,
+  onInitialLayout,
   onDimensionsChange,
 }: Component<
   {
@@ -21,9 +22,10 @@ export default function Window({
     title: string;
     position?: { x: number; y: number };
     size?: { width?: number; height?: number };
+    minimumSize?: { width?: number; height?: number };
     order: number;
     onFocus?: (id: string) => void;
-    onFirstLayout?: (id: string, element: HTMLElement) => void;
+    onInitialLayout?: (id: string, element: HTMLElement, initialSize: { width: number; height: number }) => void;
     onDimensionsChange?: (
       id: string,
       position: { x: number; y: number },
@@ -50,32 +52,42 @@ export default function Window({
   const handleDimensionsChangeUpdate = (
     deltaLeft: number,
     deltaTop: number,
-    deltaWidth?: number,
-    deltaHeight?: number,
+    deltaWidth: number | undefined = 0,
+    deltaHeight: number | undefined = 0,
   ) => {
     if (windowElementRef.current && initialWindowRectRef.current && windowElementRef.current.parentElement) {
-      windowElementRef.current.style.left = `${initialWindowRectRef.current.left + deltaLeft}px`;
-      windowElementRef.current.style.top = `${initialWindowRectRef.current.top + deltaTop - windowElementRef.current.parentElement.offsetTop}px`;
+      const updatedWidth = initialWindowRectRef.current.width + deltaWidth;
+      const updatedHeight = initialWindowRectRef.current.height + deltaHeight;
 
-      if (deltaWidth !== undefined && deltaHeight !== undefined) {
+      if (minimumSize?.width && updatedWidth >= minimumSize.width) {
+        windowElementRef.current.style.left = `${initialWindowRectRef.current.left + deltaLeft}px`;
+      }
+
+      if (minimumSize?.height && updatedHeight >= minimumSize.height) {
+        windowElementRef.current.style.top = `${initialWindowRectRef.current.top + deltaTop - windowElementRef.current.parentElement.offsetTop}px`;
+      }
+
+      if (minimumSize?.width && updatedWidth >= minimumSize.width) {
         windowElementRef.current.style.width = `${initialWindowRectRef.current.width + deltaWidth}px`;
+      }
+
+      if (minimumSize?.height && updatedHeight >= minimumSize.height) {
         windowElementRef.current.style.height = `${initialWindowRectRef.current.height + deltaHeight}px`;
       }
     }
   };
 
   const handleDiemensionsChangeEnd = () => {
-    if (windowElementRef.current && initialWindowRectRef.current) {
+    if (windowElementRef.current && initialWindowRectRef.current && windowElementRef.current.parentElement) {
+      const windowRect = windowElementRef.current.getBoundingClientRect();
+
       onDimensionsChange?.(
         id,
         {
-          x: windowElementRef.current.offsetLeft,
-          y: windowElementRef.current.offsetTop,
+          x: Math.ceil(windowRect.left),
+          y: Math.ceil(windowRect.top) - windowElementRef.current.parentElement.offsetTop,
         },
-        {
-          width: windowElementRef.current.offsetWidth,
-          height: windowElementRef.current.offsetHeight,
-        },
+        { width: Math.ceil(windowRect.width), height: Math.ceil(windowRect.height) },
       );
     }
   };
@@ -84,17 +96,22 @@ export default function Window({
 
   useLayoutEffect(() => {
     if (windowElementRef.current) {
-      onFirstLayout?.(id, windowElementRef.current);
+      const windowRect = windowElementRef.current.getBoundingClientRect();
+
+      onInitialLayout?.(id, windowElementRef.current, {
+        width: Math.ceil(windowRect.width),
+        height: Math.ceil(windowRect.height),
+      });
     }
-  }, [id, onFirstLayout]);
+  }, [id, onInitialLayout, size?.width, size?.height]);
 
   //
 
   const windowStyle = {
     left: position?.x,
     top: position?.y,
-    width: size?.width,
-    height: size?.height,
+    width: minimumSize?.width,
+    height: minimumSize?.height,
     zIndex: order,
     minHeight: 32,
   };

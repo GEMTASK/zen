@@ -13,6 +13,7 @@ type Client = {
   client: React.ReactElement<{ args?: Record<string, string> }>;
   position?: { x: number; y: number };
   size?: { width?: number; height?: number };
+  minimumSize?: { width?: number; height?: number };
 };
 
 function initClient(clients: Record<string, Client>, clientName: string, args?: Record<string, string>) {
@@ -32,13 +33,12 @@ function initClient(clients: Record<string, Client>, clientName: string, args?: 
 }
 
 const clients = {
-  about: { title: "About Desktop", client: <About />, size: { width: 500, height: 255 } },
-  styleguide: { title: "Styleguide", client: <Styleguide />, size: { width: 645, height: undefined } },
+  about: { title: "About Desktop", client: <About />, minimumSize: { width: 500, height: 255 } },
+  styleguide: { title: "Styleguide", client: <Styleguide />, xminimumSize: { width: undefined, height: undefined } },
 };
 
 const startupClients: Client[] = [
-  { ...clients.styleguide, position: { x: 100, y: 100 } },
-  { ...clients.styleguide, position: { x: 500, y: 100 } },
+  { ...clients.styleguide, position: { x: 100, y: 100 } }, //
 ];
 
 //
@@ -72,17 +72,24 @@ export default function Desktop() {
     });
   };
 
-  const handleWindowLayout = (id: string, element: HTMLElement) => {
+  const handleWindowInitialLayout = (
+    id: string,
+    element: HTMLElement,
+    initialSize: { width: number; height: number },
+  ) => {
     setWindows((windows) =>
       windows.map((window) =>
-        window.id !== id || window.position
+        window.id !== id
           ? window
           : {
               ...window,
-              position: {
-                x: (document.body.offsetWidth - element.offsetWidth - 0) / 2,
-                y: (document.body.offsetHeight - element.offsetHeight - 32) / 2,
-              },
+              ...(!window.position && {
+                position: {
+                  x: Math.ceil((document.body.offsetWidth - element.offsetWidth - 0) / 2),
+                  y: Math.ceil((document.body.offsetHeight - element.offsetHeight - 32) / 2),
+                },
+              }),
+              ...(!window.minimumSize && { minimumSize: initialSize }),
             },
       ),
     );
@@ -103,7 +110,9 @@ export default function Desktop() {
 
   //
 
-  const desktopMenuItems = [<Menu.Item value="about" icon={CircleQuestionMarkIcon} title="About Desktop" />];
+  const desktopMenuItems = [
+    <Menu.Item value="about" icon={CircleQuestionMarkIcon} title="About Desktop" />, //
+  ];
 
   return (
     <View flex style={{ userSelect: "none" }}>
@@ -122,16 +131,17 @@ export default function Desktop() {
           background: `url(${trianglesImage}) center center / cover`,
         }}
       >
-        {windows.map(({ id, title, client, position, size }) => (
+        {windows.map(({ id, title, client, position, size, minimumSize }) => (
           <Window
             key={id}
             id={id}
             title={title}
             position={position}
             size={size}
+            minimumSize={minimumSize}
             order={orderedWindowIds.indexOf(id)}
             onFocus={handleWindowFocus}
-            onFirstLayout={handleWindowLayout}
+            onInitialLayout={handleWindowInitialLayout}
             onDimensionsChange={handleWindowDimensionsChange}
           >
             {client}
