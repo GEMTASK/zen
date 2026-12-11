@@ -129,13 +129,12 @@ export default function Desktop() {
           background: `url(${trianglesImage}) center center / cover`,
         }}
       >
-        {windows.map(({ id, title, client, position, size, minimumSize }) => (
+        {windows.map(({ id, title, client, position, minimumSize }) => (
           <Window
             key={id}
             id={id}
             title={title}
             position={position}
-            size={size}
             minimumSize={minimumSize}
             order={orderedWindowIds.indexOf(id)}
             onFocus={handleWindowFocus}

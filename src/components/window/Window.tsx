@@ -11,7 +11,6 @@ export default function Window({
   id,
   title,
   position,
-  size,
   minimumSize,
   order,
   children,
@@ -23,7 +22,6 @@ export default function Window({
     id: string;
     title: string;
     position?: { x: number; y: number };
-    size?: { width?: number; height?: number };
     minimumSize?: { width?: number; height?: number };
     order: number;
     onFocus?: (id: string) => void;
@@ -47,6 +45,8 @@ export default function Window({
 
   const handleDimensionsChangeBegin = () => {
     if (windowElementRef.current) {
+      windowElementRef.current.style.willChange = "left, top, width, height";
+
       initialWindowRectRef.current = windowElementRef.current.getBoundingClientRect();
     }
   };
@@ -82,6 +82,8 @@ export default function Window({
   const handleDiemensionsChangeEnd = () => {
     if (windowElementRef.current && initialWindowRectRef.current && windowElementRef.current.parentElement) {
       const windowRect = windowElementRef.current.getBoundingClientRect();
+
+      windowElementRef.current.style.willChange = "";
 
       onDimensionsChange?.(
         id,
