@@ -1,7 +1,8 @@
 import { useRef } from "react";
 
-import type { Component } from "../../types";
-import { Text, View } from "..";
+import type { Component } from "../../../../types";
+
+import { Text, View } from "../../..";
 
 export default function Titlebar({
   children,

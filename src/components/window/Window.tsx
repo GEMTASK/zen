@@ -2,9 +2,10 @@ import { useLayoutEffect, useRef } from "react";
 
 import type { Component } from "../../types";
 
-import { View, Frame } from "..";
+import { View } from "..";
 
-import Titlebar from "./Titlebar";
+import Titlebar from "./components/titlebar";
+import Frame from "./components/frame";
 
 export default function Window({
   id,

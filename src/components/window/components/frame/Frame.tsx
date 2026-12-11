@@ -1,8 +1,8 @@
 import { useRef } from "react";
 
-import type { Component } from "../../types";
+import type { Component } from "../../../../types";
 
-import { View } from "..";
+import { View } from "../../..";
 
 import styles from "./Frame.module.css";
 
