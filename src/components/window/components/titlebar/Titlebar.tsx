@@ -1,24 +1,29 @@
 import { useRef } from "react";
+import { XIcon } from "lucide-react";
 
 import type { Component } from "../../../../types";
 
-import { Text, View } from "../../..";
+import { Button, Text, View } from "../../..";
 
 export default function Titlebar({
   children,
   onMoveBegin,
   onMoveUpdate,
   onMoveEnd,
+  onCloseButtonClick,
   ...props
 }: Component<
   {
     onMoveBegin: () => void;
     onMoveUpdate: (deltaX: number, deltaY: number) => void;
     onMoveEnd: () => void;
+    onCloseButtonClick: () => void;
   },
   typeof View<"div">
 >) {
   const initialEventRef = useRef<{ clientX: number; clientY: number } | null>(null);
+
+  //
 
   const handleTitlebarPointerDown = (event: React.PointerEvent) => {
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -43,13 +48,29 @@ export default function Titlebar({
     onMoveEnd();
   };
 
+  const handleCloseButtonClick = () => {
+    onCloseButtonClick();
+  };
+
+  //
+
+  const buttonProps = {
+    style: {
+      minHeight: 31,
+      borderTopLeftRadius: 4,
+      color: "hsl(0, 0%, 25%)",
+    },
+    onPointerDown: (event: React.PointerEvent) => event.stopPropagation(),
+    onPointerUp: (event: React.PointerEvent) => event.stopPropagation(),
+  };
+
   return (
     <View
       horizontal
       border="bottom"
       fillColor="$gutter"
       rounded="top"
-      align="middle center"
+      align="middle justify"
       style={{
         minHeight: 32,
       }}
@@ -58,9 +79,11 @@ export default function Titlebar({
       onPointerUp={handleTitlebarPointerUp}
       {...props}
     >
-      <Text light fontWeight="700">
+      <Button hover icon={XIcon} padding="8px" {...buttonProps} onClick={handleCloseButtonClick} />
+      <Text flex light textAlign="center" fontWeight="700">
         {children}
       </Text>
+      <View style={{ width: 24, height: 24 }} />
     </View>
   );
 }

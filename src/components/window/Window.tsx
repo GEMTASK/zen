@@ -17,6 +17,7 @@ export default function Window({
   onFocus,
   onInitialLayout,
   onDimensionsChange,
+  onRequestClose,
 }: Component<
   {
     id: string;
@@ -31,6 +32,7 @@ export default function Window({
       position: { x: number; y: number },
       size: { width: number; height: number },
     ) => void;
+    onRequestClose?: (id: string) => void;
   },
   typeof View<"div">
 >) {
@@ -96,6 +98,10 @@ export default function Window({
     }
   };
 
+  const handleCloseButtonClick = () => {
+    onRequestClose?.(id);
+  };
+
   //
 
   useLayoutEffect(() => {
@@ -141,6 +147,7 @@ export default function Window({
         onMoveBegin={handleDimensionsChangeBegin}
         onMoveUpdate={handleDimensionsChangeUpdate}
         onMoveEnd={handleDiemensionsChangeEnd}
+        onCloseButtonClick={handleCloseButtonClick}
       >
         {title}
       </Titlebar>

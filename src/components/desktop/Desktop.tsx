@@ -104,6 +104,11 @@ export default function Desktop() {
     }
   };
 
+  const handleWWindowRequestClose = (id: string) => {
+    setWindows((windows) => windows.filter((window) => window.id !== id));
+    setOrderedWindowIds((windowIds) => windowIds.filter((windowId) => windowId !== id));
+  };
+
   //
 
   const desktopMenuItems = [
@@ -140,6 +145,7 @@ export default function Desktop() {
             onFocus={handleWindowFocus}
             onInitialLayout={handleWindowInitialLayout}
             onDimensionsChange={handleWindowDimensionsChange}
+            onRequestClose={handleWWindowRequestClose}
           >
             {client}
           </Window>
