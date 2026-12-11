@@ -56,8 +56,7 @@ export default function Titlebar({
 
   const buttonProps = {
     style: {
-      minHeight: 31,
-      borderTopLeftRadius: 4,
+      padding: "6px 4px",
       color: "hsl(0, 0%, 25%)",
     },
     onPointerDown: (event: React.PointerEvent) => event.stopPropagation(),
@@ -71,15 +70,13 @@ export default function Titlebar({
       fillColor="$gutter"
       rounded="top"
       align="middle justify"
-      style={{
-        minHeight: 32,
-      }}
+      style={{ padding: "4px 4px 3px 4px" }}
       onPointerDown={handleTitlebarPointerDown}
       onPointerMove={handleTitlebarPointerMove}
       onPointerUp={handleTitlebarPointerUp}
       {...props}
     >
-      <Button hover icon={XIcon} padding="8px" {...buttonProps} onClick={handleCloseButtonClick} />
+      <Button hover rounded icon={XIcon} {...buttonProps} onClick={handleCloseButtonClick} />
       <Text flex light textAlign="center" fontWeight="700">
         {children}
       </Text>
