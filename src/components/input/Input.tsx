@@ -32,7 +32,7 @@ export default function Input({
           {label}
         </Text>
       )}
-      <View rounded={!flush} border={flush ? "bottom" : true} className={inputClassName}>
+      <View rounded={!flush} border={flush ? "bottom" : true} fillColor="$content" className={inputClassName}>
         <View rounded as="input" key={value} defaultValue={value} onBlur={handleInputBlur} {...props} />
       </View>
     </View>

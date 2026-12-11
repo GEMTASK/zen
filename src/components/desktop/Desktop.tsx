@@ -1,14 +1,15 @@
 import React, { useState } from "react";
-import { CircleQuestionMarkIcon } from "lucide-react";
+import { CircleQuestionMarkIcon, GlobeIcon } from "lucide-react";
 
 import { Menu, View, Window } from "..";
 
-import Styleguide from "../../clients/styleguide/Styleguide";
 import About from "./clients/about";
+import Styleguide from "../../clients/styleguide/Styleguide";
+import Browser from "./browser";
 
 import trianglesImage from "../../assets/wallpaper.jpg";
 
-type Client = {
+export type Client = {
   title: string;
   client: React.ReactElement<{ args?: Record<string, string> }>;
   position?: { x: number; y: number };
@@ -35,6 +36,7 @@ function initClient(clients: Record<string, Client>, clientName: string, args?: 
 const clients = {
   about: { title: "About Desktop", client: <About />, minimumSize: { width: 500, height: 255 } },
   styleguide: { title: "Styleguide", client: <Styleguide />, xminimumSize: { width: undefined, height: undefined } },
+  browser: { icon: GlobeIcon, title: "Browser", client: <Browser />, minimumSize: { width: 1500, height: 1100 } },
 };
 
 const startupClients: Client[] = [
@@ -115,6 +117,10 @@ export default function Desktop() {
     <Menu.Item value="about" icon={CircleQuestionMarkIcon} title="About Desktop" />, //
   ];
 
+  const utilitiesMenuItems = [
+    <Menu.Item value="browser" icon={GlobeIcon} title="Browser" />, //
+  ];
+
   //
 
   return (
@@ -123,7 +129,7 @@ export default function Desktop() {
         <Menu items={desktopMenuItems} contentOffset={0} onItemSelect={handleMenuItemSelect}>
           <Menu.Item bold title="Desktop" padding="8px" style={{ minHeight: 32 }} />
         </Menu>
-        <Menu items={desktopMenuItems} contentOffset={0}>
+        <Menu items={utilitiesMenuItems} contentOffset={0} onItemSelect={handleMenuItemSelect}>
           <Menu.Item title="Utilities" padding="8px" style={{ minHeight: 32 }} />
         </Menu>
       </View>

@@ -14,6 +14,7 @@
   position: relative;
   box-sizing: border-box;
   appearance: none;
+  border: none;
 }
 
 .horizontal {
