@@ -47,6 +47,8 @@ export default function Styleguide() {
     { id: "1", checkboxValue: true, inputValue: "Another checklist item" },
   ]);
 
+  //
+
   const handleMenuItemSelect = (value: string | number | null | undefined) => {
     console.log(value);
   };
@@ -123,18 +125,12 @@ export default function Styleguide() {
         <View>
           <Checklist items={checklistItems} onValueChange={handleChecklistValueChange} />
         </View>
-        <View selectable>
-          <Divider />
+        <View selectable dividers border="top bottom">
           <Text fontSize="24px">24px</Text>
-          <Divider />
           <Text fontSize="18px">18px</Text>
-          <Divider />
           <Text>14px</Text>
-          <Divider />
           <Text fontSize="12px">12px</Text>
-          <Divider />
           <Text fontSize="11px">11px</Text>
-          <Divider />
         </View>
         <List>
           <Text key="a" padding="12px 16px">

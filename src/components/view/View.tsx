@@ -1,7 +1,9 @@
-import { useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
+import React, { useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import type { Component } from "../../types";
+
+import Divider from "../divider";
 
 import styles from "./View.module.css";
 import borderStyles from "../../styles/border.module.css";
@@ -26,6 +28,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   padding,
   spacing,
   border,
+  dividers,
   shadow,
   fillColor,
   absolute,
@@ -46,7 +49,8 @@ export default function View<TDelegate extends React.ElementType = "div">({
   flex?: boolean,
   padding?: "4px" | "8px" | "16px" | "24px" | "0px 8px"| "8px 0px" | "8px 16px" |"12px 16px",
   spacing?: "4px" | "8px" |"12px" | "16px" |"24px",
-  border?: boolean | "top" | "bottom",
+  border?: boolean | "top" | "bottom" | "top bottom",
+  dividers?: boolean;
   shadow?: boolean | "light" | "heavy",
   fillColor?: "$primary"|"$content" | "$panel" | "$gutter" | "$icon" | "$border",
   absolute?: boolean;
@@ -145,7 +149,12 @@ export default function View<TDelegate extends React.ElementType = "div">({
         onPointerLeave={handlePointerLeave}
         {...props}
       >
-        {children}
+        {React.Children.map(children, (child, index) => (
+          <>
+            {dividers && index > 0 && <Divider />}
+            {child}
+          </>
+        ))}
       </Component>
       {isTooltipVisible && windowElement && createPortal(tooltipElement, windowElement)}
     </>

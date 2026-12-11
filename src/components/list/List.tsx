@@ -1,4 +1,4 @@
-import React from "react";
+import React, { type CSSProperties } from "react";
 
 import type { Component } from "../../types";
 
@@ -6,7 +6,7 @@ import { View } from "..";
 
 import styles from "./List.module.css";
 
-type Children = React.ReactElement<{ draggable: boolean; border: false | "top" }> | Children[];
+type Children = React.ReactElement<{ draggable: boolean; style: CSSProperties; border: false | "top" }> | Children[];
 
 export default function List({ children, ...props }: Component<{ children: Children }, typeof View<"div">>) {
   return (
@@ -17,6 +17,9 @@ export default function List({ children, ...props }: Component<{ children: Child
           React.isValidElement(child) &&
           React.cloneElement(child, {
             draggable: true,
+            style: {
+              cursor: "pointer",
+            },
             border: index !== 0 && "top",
           }),
       )}
