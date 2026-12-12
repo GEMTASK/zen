@@ -5,7 +5,7 @@ import { Menu, View, Window } from "..";
 
 import About from "./clients/about";
 import Styleguide from "../../clients/styleguide/Styleguide";
-import Browser from "./browser";
+import Browser from "./clients/browser";
 
 import trianglesImage from "../../assets/wallpaper.jpg";
 
@@ -36,11 +36,11 @@ function initClient(clients: Record<string, Client>, clientName: string, args?: 
 const clients = {
   about: { title: "About Desktop", client: <About />, minimumSize: { width: 500, height: 255 } },
   styleguide: { title: "Styleguide", client: <Styleguide />, xminimumSize: { width: undefined, height: undefined } },
-  browser: { icon: GlobeIcon, title: "Browser", client: <Browser />, minimumSize: { width: 1500, height: 1100 } },
+  browser: { icon: GlobeIcon, title: "Browser", client: <Browser />, size: { width: 1500, height: 1100 } },
 };
 
 const startupClients: Client[] = [
-  { ...clients.styleguide, position: { x: 100, y: 100 } }, //
+  { ...clients.styleguide, position: { x: 15, y: 15 } }, //
 ];
 
 //
@@ -74,7 +74,11 @@ export default function Desktop() {
     });
   };
 
-  const handleWindowInitialLayout = (id: string, initialSize: { width: number; height: number }) => {
+  const handleWindowInitialLayout = (
+    id: string,
+    minimumSize: { width: number; height: number },
+    initialSize: { width: number; height: number },
+  ) => {
     setWindows((windows) =>
       windows.map((window) =>
         window.id === id
@@ -86,7 +90,7 @@ export default function Desktop() {
                   y: Math.ceil((document.body.clientHeight - initialSize.height - 32) / 2),
                 },
               }),
-              ...(!window.minimumSize && { minimumSize: initialSize }),
+              ...(!window.minimumSize && { minimumSize: minimumSize }),
             }
           : window,
       ),
@@ -140,12 +144,13 @@ export default function Desktop() {
           background: `url(${trianglesImage}) center center / cover`,
         }}
       >
-        {windows.map(({ id, title, client, position, minimumSize }) => (
+        {windows.map(({ id, title, client, position, size, minimumSize }) => (
           <Window
             key={id}
             id={id}
             title={title}
             position={position}
+            size={size}
             minimumSize={minimumSize}
             order={orderedWindowIds.indexOf(id)}
             onFocus={handleWindowFocus}

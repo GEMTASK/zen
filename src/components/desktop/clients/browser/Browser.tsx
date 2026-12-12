@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Input, Menu, View } from "../..";
+import { Button, Input, Menu, View } from "../../..";
 import {
   BookmarkIcon,
   CalendarsIcon,

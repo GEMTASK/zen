@@ -11,6 +11,7 @@ export default function Window({
   id,
   title,
   position,
+  size,
   minimumSize,
   order,
   children,
@@ -23,10 +24,15 @@ export default function Window({
     id: string;
     title: string;
     position?: { x: number; y: number };
+    size?: { width?: number; height?: number };
     minimumSize?: { width?: number; height?: number };
     order: number;
     onFocus?: (id: string) => void;
-    onInitialLayout?: (id: string, initialSize: { width: number; height: number }) => void;
+    onInitialLayout?: (
+      id: string,
+      initialSize: { width: number; height: number },
+      minimumSize: { width: number; height: number },
+    ) => void;
     onDimensionsChange?: (
       id: string,
       position: { x: number; y: number },
@@ -106,22 +112,32 @@ export default function Window({
 
   useLayoutEffect(() => {
     if (windowElementRef.current) {
-      const windowRect = windowElementRef.current.getBoundingClientRect();
+      const minimumWindowRect = windowElementRef.current.getBoundingClientRect();
 
-      onInitialLayout?.(id, {
-        width: Math.ceil(windowRect.width),
-        height: Math.ceil(windowRect.height),
-      });
+      windowElementRef.current.style.width = `${size?.width ?? minimumSize?.width ?? minimumWindowRect.width}px`;
+      windowElementRef.current.style.height = `${size?.height ?? minimumSize?.height ?? minimumWindowRect.height}px`;
+
+      const initialWindowRect = windowElementRef.current.getBoundingClientRect();
+
+      onInitialLayout?.(
+        id,
+        {
+          width: Math.ceil(minimumSize?.width ?? minimumWindowRect.width),
+          height: Math.ceil(minimumSize?.height ?? minimumWindowRect.height),
+        },
+        {
+          width: Math.ceil(size?.width ?? initialWindowRect.width),
+          height: Math.ceil(size?.height ?? initialWindowRect.height),
+        },
+      );
     }
-  }, [id, onInitialLayout]);
+  }, [id, onInitialLayout, size?.width, size?.height, minimumSize?.width, minimumSize?.height]);
 
   //
 
   const windowStyle = {
     left: position?.x,
     top: position?.y,
-    width: minimumSize?.width,
-    height: minimumSize?.height,
     zIndex: order,
     minHeight: 32,
   };
