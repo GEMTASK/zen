@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffectEvent, useLayoutEffect, useRef } from "react";
 
 import type { Component } from "../../types";
 
@@ -110,7 +110,7 @@ export default function Window({
 
   //
 
-  useLayoutEffect(() => {
+  const onMount = useEffectEvent(() => {
     if (windowElementRef.current) {
       const minimumWindowRect = windowElementRef.current.getBoundingClientRect();
 
@@ -131,7 +131,13 @@ export default function Window({
         },
       );
     }
-  }, [id, onInitialLayout, size?.width, size?.height, minimumSize?.width, minimumSize?.height]);
+  });
+
+  useLayoutEffect(() => {
+    console.log("Window useLayoutEffect()");
+
+    onMount();
+  }, []);
 
   //
 
