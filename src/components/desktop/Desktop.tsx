@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { CircleQuestionMarkIcon, GlobeIcon } from "lucide-react";
+import { CircleQuestionMarkIcon, EyeIcon, GlobeIcon } from "lucide-react";
 
 import { Menu, View, Window } from "..";
 
@@ -7,6 +7,7 @@ import About from "./clients/about";
 import Styleguide from "../../clients/styleguide/Styleguide";
 import Browser from "./clients/browser";
 import Fountain from "./clients/fountain";
+import Eyes from "./clients/eyes";
 
 import trianglesImage from "../../assets/wallpaper.jpg";
 
@@ -39,11 +40,13 @@ const clients = {
   styleguide: { title: "Styleguide", client: <Styleguide />, xminimumSize: { width: undefined, height: undefined } },
   browser: { icon: GlobeIcon, title: "Browser", client: <Browser />, size: { width: 1500, height: 1100 } },
   fountain: { icon: GlobeIcon, title: "Fountain", client: <Fountain />, size: { width: 300, height: 400 + 32 } },
+  eyes: { icon: EyeIcon, title: "Eyes", client: <Eyes />, xsize: { width: 255, height: 165 } },
 };
 
 const startupClients: Client[] = [
   { ...clients.styleguide, position: { x: 15, y: 15 } },
   { ...clients.fountain, position: { x: 330, y: 15 } },
+  { ...clients.eyes, position: { x: 645, y: 15 } },
 ];
 
 //
