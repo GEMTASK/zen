@@ -6,6 +6,7 @@ import { Menu, View, Window } from "..";
 import About from "./clients/about";
 import Styleguide from "../../clients/styleguide/Styleguide";
 import Browser from "./clients/browser";
+import Fountain from "./clients/fountain";
 
 import trianglesImage from "../../assets/wallpaper.jpg";
 
@@ -37,10 +38,12 @@ const clients = {
   about: { title: "About Desktop", client: <About />, minimumSize: { width: 500, height: 255 } },
   styleguide: { title: "Styleguide", client: <Styleguide />, xminimumSize: { width: undefined, height: undefined } },
   browser: { icon: GlobeIcon, title: "Browser", client: <Browser />, size: { width: 1500, height: 1100 } },
+  fountain: { icon: GlobeIcon, title: "Fountain", client: <Fountain />, size: { width: 300, height: 400 + 32 } },
 };
 
 const startupClients: Client[] = [
-  { ...clients.styleguide, position: { x: 15, y: 15 } }, //
+  { ...clients.styleguide, position: { x: 15, y: 15 } },
+  { ...clients.fountain, position: { x: 330, y: 15 } },
 ];
 
 //

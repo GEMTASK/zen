@@ -114,8 +114,8 @@ export default function Window({
     if (windowElementRef.current) {
       const minimumWindowRect = windowElementRef.current.getBoundingClientRect();
 
-      windowElementRef.current.style.width = `${size?.width ?? minimumSize?.width ?? minimumWindowRect.width}px`;
-      windowElementRef.current.style.height = `${size?.height ?? minimumSize?.height ?? minimumWindowRect.height}px`;
+      windowElementRef.current.style.width = `${size?.width ?? minimumSize?.width ?? Math.ceil(minimumWindowRect.width)}px`;
+      windowElementRef.current.style.height = `${size?.height ?? minimumSize?.height ?? Math.ceil(minimumWindowRect.height)}px`;
 
       const initialWindowRect = windowElementRef.current.getBoundingClientRect();
 
@@ -173,8 +173,8 @@ export default function Window({
       >
         {title}
       </Titlebar>
-      <View flex id="window" style={{ zIndex: 0 }}>
-        <View flex rounded="bottom" style={{ zIndex: -1, overflow: "clip" }}>
+      <View flex id="window" style={{ zIndex: 0, minHeight: 0 }}>
+        <View flex rounded="bottom" style={{ zIndex: -1, overflow: "clip", minHeight: 0 }}>
           {children}
         </View>
       </View>
