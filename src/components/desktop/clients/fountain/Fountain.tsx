@@ -15,11 +15,11 @@ function initializeParticle(
     timeToLive: 0,
   },
 ) {
-  particle.position.x = 50;
-  particle.position.y = 133;
-  particle.velocity.x = (Math.random() - 0.5) / 20;
-  particle.velocity.y = (-Math.random() - 0.5) / 10;
-  particle.timeToLive = Math.round(Math.random() * 2000);
+  particle.position.x = 0;
+  particle.position.y = 0;
+  particle.velocity.x = (Math.random() - 0.5) / 30;
+  particle.velocity.y = (Math.random() + 0.5) / 10;
+  particle.timeToLive = Math.round(Math.random() * 3000);
 
   return particle;
 }
@@ -43,8 +43,8 @@ export default function Fountain() {
         particle.position.x += particle.velocity.x * deltaTime;
         particle.position.y += particle.velocity.y * deltaTime;
 
-        particle.velocity.y += 0.0001 * deltaTime;
-        particle.timeToLive -= 1 * deltaTime;
+        particle.velocity.y -= 0.0001 * deltaTime;
+        particle.timeToLive -= deltaTime;
 
         if (particle.timeToLive <= 0) {
           initializeParticle(particle);
@@ -53,8 +53,8 @@ export default function Fountain() {
         const particleElement = particleRefs.current.get(index);
 
         if (particleElement) {
-          particleElement.style.translate = `${particle.position.x}px ${particle.position.y}px`;
-          particleElement.style.opacity = `${particle.timeToLive / 300}`;
+          particleElement.style.translate = `${particle.position.x + 50}px ${133 - particle.position.y}px`;
+          particleElement.style.opacity = `${particle.timeToLive / 3000}`;
         }
       });
 
