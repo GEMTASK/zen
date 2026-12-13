@@ -17,9 +17,9 @@ function initializeParticle(
 ) {
   particle.position.x = 50;
   particle.position.y = 133;
-  particle.velocity.x = (Math.random() - 0.5) / 3;
-  particle.velocity.y = -Math.random() - 0.5;
-  particle.timeToLive = Math.round(Math.random() * 300);
+  particle.velocity.x = (Math.random() - 0.5) / 20;
+  particle.velocity.y = (-Math.random() - 0.5) / 10;
+  particle.timeToLive = Math.round(Math.random() * 2000);
 
   return particle;
 }
@@ -30,15 +30,23 @@ export default function Fountain() {
   const particleRefs = useRef(new Map<number, SVGElement>());
 
   useEffect(() => {
-    const animate = (delta: number) => {
+    let previousTimeStamp = 0;
+
+    const animate = (timeStamp: number) => {
+      if (previousTimeStamp === 0) {
+        previousTimeStamp = timeStamp;
+      }
+
+      const deltaTime = timeStamp - previousTimeStamp;
+
       particles.map((particle, index) => {
-        particle.position.x += particle.velocity.x;
-        particle.position.y += particle.velocity.y;
+        particle.position.x += particle.velocity.x * deltaTime;
+        particle.position.y += particle.velocity.y * deltaTime;
 
-        particle.velocity.y += 0.01;
-        particle.timeToLive -= 1;
+        particle.velocity.y += 0.0001 * deltaTime;
+        particle.timeToLive -= 1 * deltaTime;
 
-        if (particle.timeToLive === 0) {
+        if (particle.timeToLive <= 0) {
           initializeParticle(particle);
         }
 
@@ -49,6 +57,8 @@ export default function Fountain() {
           particleElement.style.opacity = `${particle.timeToLive / 300}`;
         }
       });
+
+      previousTimeStamp = timeStamp;
 
       requestAnimationFrame(animate);
     };
