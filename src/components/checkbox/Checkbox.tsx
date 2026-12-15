@@ -21,15 +21,7 @@ export default function Checkbox({
   };
 
   return (
-    <View
-      horizontal
-      clickable
-      as="label"
-      align="middle left"
-      spacing="8px"
-
-      {...props}
-    >
+    <View horizontal clickable as="label" align="middle left" spacing="8px" tabIndex={-1} {...props}>
       <View rounded fillColor={value ? "$primary" : "$icon"}>
         <View
           as="input"
