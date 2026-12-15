@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronDownIcon, HomeIcon } from "lucide-react";
 
-import { View, Text, Divider, Button, Menu, Modal, List } from "../../components";
+import { View, Text, Divider, Button, Menu, Modal, List, Table } from "../../components";
 import { Checkbox, Checklist, Form, Input, Select } from "../../components";
 
 const InputField = Form.Field.withComponent(Input);
@@ -148,6 +148,9 @@ export default function Styleguide() {
         <Button primary pill icon={HomeIcon}>
           Press Me
         </Button>
+      </View>
+      <View>
+        <Table></Table>
       </View>
       {isModalVisible && (
         <Modal

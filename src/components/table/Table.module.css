@@ -1,0 +1,8 @@
+.Table {
+  display: table;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+  }
+}
