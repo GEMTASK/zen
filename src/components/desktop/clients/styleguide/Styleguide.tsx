@@ -126,6 +126,7 @@ export default function Styleguide() {
           <Checklist items={checklistItems} onValueChange={handleChecklistValueChange} />
         </View>
         <View selectable dividers border="top bottom">
+          <Text fontSize="32px">32px</Text>
           <Text fontSize="24px">24px</Text>
           <Text fontSize="18px">18px</Text>
           <Text>14px</Text>
