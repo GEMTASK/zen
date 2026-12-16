@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { CircleQuestionMarkIcon, EyeIcon, GlobeIcon } from "lucide-react";
+import { CircleQuestionMarkIcon, EyeIcon, GlobeIcon, PaletteIcon } from "lucide-react";
 
 import { Menu, View, Window } from "..";
 
@@ -45,8 +45,8 @@ const clients = {
 
 const startupClients: Client[] = [
   { ...clients.styleguide, position: { x: 15, y: 15 } },
-  { ...clients.fountain, position: { x: 330, y: 15 } },
-  { ...clients.eyes, position: { x: 645, y: 15 } },
+  // { ...clients.fountain, position: { x: 330, y: 15 } },
+  // { ...clients.eyes, position: { x: 645, y: 15 } },
 ];
 
 //
@@ -129,6 +129,7 @@ export default function Desktop() {
 
   const utilitiesMenuItems = [
     <Menu.Item value="browser" icon={GlobeIcon} title="Browser" />, //
+    <Menu.Item value="styleguide" icon={PaletteIcon} title="Styleguide" />, //
   ];
 
   //
