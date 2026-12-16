@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef } from "react";
+
 import type { Component } from "../../types";
 
 import { View, Text, Icon } from "..";
@@ -10,6 +12,7 @@ export default function Button({
   rightIcon,
   primary,
   hover,
+  fillColor,
   active,
   selected,
   bold,
@@ -24,12 +27,15 @@ export default function Button({
     rightIcon?: React.ComponentProps<typeof Icon>["icon"];
     primary?: boolean;
     hover?: boolean;
+    fillColor?: React.ComponentProps<typeof View>["fillColor"];
     active?: boolean;
     selected?: boolean;
     bold?: boolean;
   },
   typeof View<"button">
 >) {
+  const buttonElementRef = useRef<HTMLButtonElement>(null);
+
   const buttonClassName = [
     styles.Button,
     pill && styles.pill,
@@ -43,10 +49,20 @@ export default function Button({
 
   const horizontalIconMargin = rightIcon?.displayName === "ChevronDown" ? -2 : 0;
 
+  useLayoutEffect(() => {
+    if (buttonElementRef.current) {
+      buttonElementRef.current.style.setProperty(
+        "--button-fill-color",
+        fillColor ? `var(--intuition-${fillColor.slice(1)}-color)` : "var(--intuition-icon-color)",
+      );
+    }
+  }, [fillColor]);
+
   return (
     <View
       horizontal
       as="button"
+      ref={buttonElementRef}
       padding={children ? "8px 16px" : "8px"}
       spacing="8px"
       align="middle center"

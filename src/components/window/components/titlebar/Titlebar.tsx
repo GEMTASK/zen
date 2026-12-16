@@ -76,7 +76,7 @@ export default function Titlebar({
       onPointerUp={handleTitlebarPointerUp}
       {...props}
     >
-      <Button hover rounded icon={XIcon} {...buttonProps} onClick={handleCloseButtonClick} />
+      <Button hover rounded fillColor="$border" icon={XIcon} {...buttonProps} onClick={handleCloseButtonClick} />
       <Text flex light textAlign="center" fontWeight="700">
         {children}
       </Text>

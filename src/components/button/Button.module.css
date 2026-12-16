@@ -5,7 +5,7 @@
   cursor: pointer;
 
   &:not(.hover) {
-    background: var(--intuition-icon-color);
+    background: var(--button-fill-color);
   }
 
   &:not(.primary):focus-visible::before {
@@ -40,7 +40,7 @@
 
   &.hover.active,
   &.hover:hover {
-    background: var(--intuition-icon-color);
+    background: var(--button-fill-color);
   }
 
   &.selected {
