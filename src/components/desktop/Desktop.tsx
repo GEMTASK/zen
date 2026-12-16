@@ -1,13 +1,14 @@
 import React, { useState } from "react";
-import { CircleQuestionMarkIcon, EyeIcon, GlobeIcon, PaletteIcon } from "lucide-react";
+import { CalculatorIcon, CircleQuestionMarkIcon, EyeIcon, GlobeIcon, GpuIcon, PaletteIcon } from "lucide-react";
 
 import { Menu, View, Window } from "..";
 
 import About from "./clients/about";
-import Styleguide from "../../clients/styleguide/Styleguide";
+import Styleguide from "./clients/styleguide/Styleguide";
 import Browser from "./clients/browser";
 import Fountain from "./clients/fountain";
 import Eyes from "./clients/eyes";
+import Calculator from "./clients/calculator";
 
 import trianglesImage from "../../assets/wallpaper.jpg";
 
@@ -36,11 +37,42 @@ function initClient(clients: Record<string, Client>, clientName: string, args?: 
 }
 
 const clients = {
-  about: { title: "About Desktop", client: <About />, minimumSize: { width: 500, height: 255 } },
-  styleguide: { title: "Styleguide", client: <Styleguide />, xminimumSize: { width: undefined, height: undefined } },
-  browser: { icon: GlobeIcon, title: "Browser", client: <Browser />, size: { width: 1500, height: 1100 } },
-  fountain: { icon: GlobeIcon, title: "Fountain", client: <Fountain />, size: { width: 300, height: 400 + 32 } },
-  eyes: { icon: EyeIcon, title: "Eyes", client: <Eyes />, xsize: { width: 255, height: 165 } },
+  about: {
+    icon: CircleQuestionMarkIcon,
+    title: "About Desktop",
+    client: <About />,
+    minimumSize: { width: 500, height: 255 },
+  },
+  styleguide: {
+    icon: PaletteIcon,
+    title: "Styleguide",
+    client: <Styleguide />,
+    // minimumSize: { width: undefined, height: undefined },
+  },
+  browser: {
+    icon: GlobeIcon,
+    title: "Browser",
+    client: <Browser />,
+    size: { width: 1500, height: 1100 },
+  },
+  fountain: {
+    icon: GpuIcon,
+    title: "Fountain",
+    client: <Fountain />,
+    size: { width: 300, height: 400 + 32 },
+  },
+  eyes: {
+    icon: EyeIcon,
+    title: "Eyes",
+    client: <Eyes />,
+    xsize: { width: 255, height: 165 },
+  },
+  calculator: {
+    icon: CalculatorIcon,
+    title: "Calculator",
+    client: <Calculator />,
+    size: { width: 255, height: 330 },
+  },
 };
 
 const startupClients: Client[] = [
@@ -128,8 +160,11 @@ export default function Desktop() {
   ];
 
   const utilitiesMenuItems = [
-    <Menu.Item value="browser" icon={GlobeIcon} title="Browser" />, //
-    <Menu.Item value="styleguide" icon={PaletteIcon} title="Styleguide" />, //
+    <Menu.Item value="browser" icon={clients.browser.icon} title="Browser" />,
+    <Menu.Item value="styleguide" icon={clients.styleguide.icon} title="Styleguide" />,
+    <Menu.Item value="fountain" icon={clients.fountain.icon} title="Fountain" />,
+    <Menu.Item value="eyes" icon={clients.eyes.icon} title="Eyes" />,
+    <Menu.Item value="calculator" icon={clients.calculator.icon} title="Calculator" />,
   ];
 
   //

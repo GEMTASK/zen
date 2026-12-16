@@ -34,7 +34,7 @@ export default function Text<TDelegate extends React.ElementType = "div">({
   light?: boolean,
   caps?: boolean,
   textColor?: "$primary",
-  textAlign?: "center",
+  textAlign?: "left"|"center"|"right",
   fontSize?: FontSize,
   fontWeight?: "500" | "600" | "700",
   children: React.ReactNode,

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useImperativeHandle, useLayoutEffect, useRef } from "react";
 
 import type { Component } from "../../types";
 
@@ -7,6 +7,7 @@ import { View, Text, Icon } from "..";
 import styles from "./Button.module.css";
 
 export default function Button({
+  ref,
   pill,
   icon,
   rightIcon,
@@ -35,6 +36,8 @@ export default function Button({
   typeof View<"button">
 >) {
   const buttonElementRef = useRef<HTMLButtonElement>(null);
+
+  useImperativeHandle(ref, () => buttonElementRef.current!);
 
   const buttonClassName = [
     styles.Button,

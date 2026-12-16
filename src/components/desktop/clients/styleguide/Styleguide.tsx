@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { ChevronDownIcon, HomeIcon } from "lucide-react";
 
-import { View, Text, Divider, Button, Menu, Modal, List, Table } from "../../components";
-import { Checkbox, Checklist, Form, Input, Select } from "../../components";
+import { View, Text, Divider, Button, Menu, Modal, List, Table } from "../../..";
+import { Checkbox, Checklist, Form, Input, Select } from "../../..";
 
 const InputField = Form.Field.withComponent(Input);
 
@@ -149,9 +149,9 @@ export default function Styleguide() {
           Press Me
         </Button>
       </View>
-      <View>
+      {/* <View>
         <Table></Table>
-      </View>
+      </View> */}
       {isModalVisible && (
         <Modal
           title="Modal Title"
