@@ -1,14 +1,9 @@
 import React, { useState } from "react";
-import { CalculatorIcon, CircleQuestionMarkIcon, EyeIcon, GlobeIcon, GpuIcon, PaletteIcon } from "lucide-react";
+import { CircleQuestionMarkIcon } from "lucide-react";
+
+import clients from "./clients";
 
 import { Menu, View, Window } from "..";
-
-import About from "./clients/about";
-import Styleguide from "./clients/styleguide/Styleguide";
-import Browser from "./clients/browser";
-import Fountain from "./clients/fountain";
-import Eyes from "./clients/eyes";
-import Calculator from "./clients/calculator";
 
 import trianglesImage from "../../assets/wallpaper.jpg";
 
@@ -35,45 +30,6 @@ function initClient(clients: Record<string, Client>, clientName: string, args?: 
 
   throw new Error("Client does not exist");
 }
-
-const clients = {
-  about: {
-    icon: CircleQuestionMarkIcon,
-    title: "About Desktop",
-    client: <About />,
-    minimumSize: { width: 500, height: 255 },
-  },
-  styleguide: {
-    icon: PaletteIcon,
-    title: "Styleguide",
-    client: <Styleguide />,
-    // minimumSize: { width: undefined, height: undefined },
-  },
-  browser: {
-    icon: GlobeIcon,
-    title: "Browser",
-    client: <Browser />,
-    size: { width: 1500, height: 1100 },
-  },
-  fountain: {
-    icon: GpuIcon,
-    title: "Fountain",
-    client: <Fountain />,
-    size: { width: 300, height: 400 + 32 },
-  },
-  eyes: {
-    icon: EyeIcon,
-    title: "Eyes",
-    client: <Eyes />,
-    xsize: { width: 255, height: 165 },
-  },
-  calculator: {
-    icon: CalculatorIcon,
-    title: "Calculator",
-    client: <Calculator />,
-    size: { width: 255, height: 330 },
-  },
-};
 
 const startupClients: Client[] = [
   { ...clients.styleguide, position: { x: 15, y: 15 } },
