@@ -41,13 +41,12 @@ const clients = {
     icon: CircleQuestionMarkIcon,
     title: "About Desktop",
     client: <About />,
-    minimumSize: { width: 500, height: 255 },
+    size: { width: 500, height: 255 },
   },
   styleguide: {
     icon: PaletteIcon,
     title: "Styleguide",
     client: <Styleguide />,
-    // minimumSize: { width: undefined, height: undefined },
   },
   browser: {
     icon: GlobeIcon,
@@ -65,7 +64,7 @@ const clients = {
     icon: EyeIcon,
     title: "Eyes",
     client: <Eyes />,
-    xsize: { width: 255, height: 165 },
+    size: { width: 255, height: 165 },
   },
   calculator: {
     icon: CalculatorIcon,
