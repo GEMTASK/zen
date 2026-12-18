@@ -38,11 +38,25 @@ export default function Calculator() {
   };
 
   const handleOperatorClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    let updatedValue = value;
+    let updatedDisplay = display;
+
+    if (!clear) {
+      const argument = Number(display);
+
+      updatedValue = OPERATORS[op](value, argument);
+      updatedDisplay = updatedValue.toString();
+
+      setDisplay(updatedDisplay);
+    }
+
+    //
+
     if (event.currentTarget.value === "+") {
       setOp(event.currentTarget.value);
     }
 
-    setValue(Number(display));
+    setValue(Number(updatedDisplay));
 
     setClear(true);
 
@@ -65,14 +79,16 @@ export default function Calculator() {
   };
 
   const handleEqualsClick = () => {
-    const argument = Number(display);
+    if (!clear) {
+      const argument = Number(display);
 
-    const updatedValue = OPERATORS[op](value, argument);
+      const updatedValue = OPERATORS[op](value, argument);
 
-    setValue(0);
-    setDisplay(updatedValue.toString());
+      setValue(0);
+      setDisplay(updatedValue.toString());
 
-    setClear(true);
+      setClear(true);
+    }
   };
 
   return (
