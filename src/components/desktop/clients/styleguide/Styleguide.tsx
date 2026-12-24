@@ -83,6 +83,12 @@ export default function Styleguide() {
 
   return (
     <View flex>
+      <View flex horizontal border="bottom">
+        <View flex fillColor="$panel" style={{ height: 32 }} />
+        <View flex fillColor="$gutter" style={{ height: 32 }} />
+        <View flex fillColor="$icon" style={{ height: 32 }} />
+        <View flex fillColor="$border" style={{ height: 32 }} />
+      </View>
       <View horizontal border="bottom" fillColor="$panel" padding="16px" spacing="16px">
         <Text flex as="a" href="/">
           Hello
