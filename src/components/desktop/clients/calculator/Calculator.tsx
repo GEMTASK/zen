@@ -59,23 +59,6 @@ export default function Calculator() {
     setValue(Number(updatedDisplay));
 
     setClear(true);
-
-    // if (!clear) {
-    //   const argument = Number(display);
-
-    //   const updatedValue = OPERATORS[op](value, argument);
-
-    //   setValue(updatedValue);
-    //   setDisplay(updatedValue.toString());
-    // } else {
-    //   setValue(Number(display));
-
-    //   if (event.currentTarget.value === "+") {
-    //     setOp(event.currentTarget.value);
-    //   }
-
-    //   setClear(true);
-    // }
   };
 
   const handleEqualsClick = () => {

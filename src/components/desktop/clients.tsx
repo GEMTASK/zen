@@ -1,4 +1,12 @@
-import { CalculatorIcon, CircleQuestionMarkIcon, EyeIcon, GlobeIcon, GpuIcon, PaletteIcon } from "lucide-react";
+import {
+  CalculatorIcon,
+  CircleQuestionMarkIcon,
+  ClockIcon,
+  EyeIcon,
+  GlobeIcon,
+  GpuIcon,
+  PaletteIcon,
+} from "lucide-react";
 
 import About from "./clients/about";
 import Styleguide from "./clients/styleguide/Styleguide";
@@ -6,6 +14,7 @@ import Browser from "./clients/browser";
 import Fountain from "./clients/fountain";
 import Eyes from "./clients/eyes";
 import Calculator from "./clients/calculator";
+import Clock from "./clients/clock";
 
 const clients = {
   about: {
@@ -42,6 +51,12 @@ const clients = {
     title: "Calculator",
     client: <Calculator />,
     size: { width: 255, height: 330 },
+  },
+  clock: {
+    icon: ClockIcon,
+    title: "Clock",
+    client: <Clock />,
+    size: { width: 300, height: 330 },
   },
 };
 

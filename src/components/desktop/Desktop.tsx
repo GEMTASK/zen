@@ -121,6 +121,7 @@ export default function Desktop() {
     <Menu.Item value="fountain" icon={clients.fountain.icon} title="Fountain" />,
     <Menu.Item value="eyes" icon={clients.eyes.icon} title="Eyes" />,
     <Menu.Item value="calculator" icon={clients.calculator.icon} title="Calculator" />,
+    <Menu.Item value="clock" icon={clients.clock.icon} title="Clock" />,
   ];
 
   //
