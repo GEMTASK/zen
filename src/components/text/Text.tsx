@@ -33,18 +33,19 @@ export default function Text<TDelegate extends React.ElementType = "div">({
   as?: TDelegate | "div",
   light?: boolean,
   caps?: boolean,
-  textColor?: "$primary",
-  textAlign?: "left"|"center"|"right",
+  textColor?: false | "$primary" | "$content",
+  textAlign?: "left" | "center"|"right",
   fontSize?: FontSize,
-  fontWeight?: "500" | "600" | "700",
+  fontWeight?: false | "500" | "600" | "700",
   children: React.ReactNode,
 }, typeof View<TDelegate>>) {
   const { parentElementIsText } = useContext(TextContext);
 
   const innerClassName = [
+    styles.inner,
     light && styles.light,
     caps && styles.caps,
-    textColor && textColorStyles[textColor],
+    textColor && textColorStyles[textColor.replace(/\$/, "_")],
     textAlign && textAlignStyles[textAlign],
     fontSize && fontSizeStyles[`_${fontSize}`],
     fontWeight && fontWeightStyles[`_${fontWeight}`],

@@ -7,6 +7,10 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.inner {
+  display: inline;
+}
+
 .light {
   opacity: 0.6;
 }

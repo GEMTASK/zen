@@ -1,3 +1,7 @@
-.primary {
+._primary {
   color: var(--intuition-primary-color);
+}
+
+._content {
+  color: var(--intuition-content-color);
 }

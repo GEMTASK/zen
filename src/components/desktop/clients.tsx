@@ -1,5 +1,6 @@
 import {
   CalculatorIcon,
+  CalendarIcon,
   CircleQuestionMarkIcon,
   ClockIcon,
   EyeIcon,
@@ -15,6 +16,7 @@ import Fountain from "./clients/fountain";
 import Eyes from "./clients/eyes";
 import Calculator from "./clients/calculator";
 import Clock from "./clients/clock";
+import Calendar from "./clients/calendar";
 
 const clients = {
   about: {
@@ -57,6 +59,12 @@ const clients = {
     title: "Clock",
     client: <Clock />,
     size: { width: 300, height: 330 },
+  },
+  calendar: {
+    icon: CalendarIcon,
+    title: "Calendar",
+    size: { width: 360, height: 330 },
+    client: <Calendar />,
   },
 };
 

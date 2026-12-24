@@ -52,7 +52,7 @@ export default function View<TDelegate extends React.ElementType = "div">({
   border?: boolean | "top" | "bottom" |"right" | "top bottom",
   dividers?: boolean;
   shadow?: boolean | "light" | "heavy",
-  fillColor?: "$primary" | "$content" | "$panel" | "$gutter" | "$icon" | "$border",
+  fillColor?: false | "$primary" | "$content" | "$panel" | "$gutter" | "$icon" | "$border",
   absolute?: boolean;
   rounded?: boolean | "top" | "bottom",
   selectable?: boolean,
