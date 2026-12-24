@@ -4,6 +4,7 @@ import { CircleQuestionMarkIcon } from "lucide-react";
 import clients from "./clients";
 
 import { Menu, View, Window } from "..";
+import Clock from "./components/clock";
 
 import trianglesImage from "../../assets/wallpaper.jpg";
 
@@ -129,13 +130,16 @@ export default function Desktop() {
 
   return (
     <View flex style={{ userSelect: "none" }}>
-      <View id="window" horizontal shadow fillColor="$content" padding="0px 8px" style={{ zIndex: 1 }}>
-        <Menu items={desktopMenuItems} contentOffset={0} onItemSelect={handleMenuItemSelect}>
-          <Menu.Item bold title="Desktop" padding="8px" style={{ minHeight: 32 }} />
-        </Menu>
-        <Menu items={utilitiesMenuItems} contentOffset={0} onItemSelect={handleMenuItemSelect}>
-          <Menu.Item title="Utilities" padding="8px" style={{ minHeight: 32 }} />
-        </Menu>
+      <View id="window" horizontal shadow align="justify" fillColor="$content" padding="0px 16px" style={{ zIndex: 1 }}>
+        <View horizontal style={{ marginLeft: -8 }}>
+          <Menu items={desktopMenuItems} contentOffset={0} onItemSelect={handleMenuItemSelect}>
+            <Menu.Item bold title="Desktop" padding="8px" style={{ minHeight: 32 }} />
+          </Menu>
+          <Menu items={utilitiesMenuItems} contentOffset={0} onItemSelect={handleMenuItemSelect}>
+            <Menu.Item title="Utilities" padding="8px" style={{ minHeight: 32 }} />
+          </Menu>
+        </View>
+        <Clock />
       </View>
       <View
         flex

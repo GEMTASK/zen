@@ -22,6 +22,10 @@
   flex: 1;
 }
 
+.justify {
+  justify-content: space-between;
+}
+
 /*  */
 
 .top_left {
