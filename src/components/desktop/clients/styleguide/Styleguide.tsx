@@ -83,7 +83,7 @@ export default function Styleguide() {
 
   return (
     <View flex>
-      <View flex horizontal border="bottom">
+      <View horizontal border="bottom">
         <View flex fillColor="$panel" style={{ height: 32 }} />
         <View flex fillColor="$gutter" style={{ height: 32 }} />
         <View flex fillColor="$icon" style={{ height: 32 }} />

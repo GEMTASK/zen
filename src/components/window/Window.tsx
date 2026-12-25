@@ -59,26 +59,22 @@ export default function Window({
     }
   };
 
+  const handlePositionChangeUpdate = (deltaLeft: number, deltaTop: number) => {
+    if (windowElementRef.current && initialWindowRectRef.current && windowElementRef.current.parentElement) {
+      windowElementRef.current.style.left = `${initialWindowRectRef.current.left + deltaLeft}px`;
+      windowElementRef.current.style.top = `${initialWindowRectRef.current.top + deltaTop - windowElementRef.current.parentElement.offsetTop}px`;
+    }
+  };
+
   const handleDimensionsChangeUpdate = (
     deltaLeft: number,
     deltaTop: number,
-    deltaWidth: number | undefined = 0,
-    deltaHeight: number | undefined = 0,
+    deltaWidth: number = 0,
+    deltaHeight: number = 0,
   ) => {
     if (windowElementRef.current && initialWindowRectRef.current && windowElementRef.current.parentElement) {
-      const updatedWidth = initialWindowRectRef.current.width + deltaWidth;
-      const updatedHeight = initialWindowRectRef.current.height + deltaHeight;
-
-      windowElementRef.current.style.left = `${initialWindowRectRef.current.left + deltaLeft}px`;
-
-      // if (minimumSize?.width && updatedWidth > minimumSize.width) {
-      //   windowElementRef.current.style.left = `${initialWindowRectRef.current.left + deltaLeft}px`;
-      // }
-
-      if (minimumSize?.height && updatedHeight > minimumSize.height) {
-        windowElementRef.current.style.top = `${initialWindowRectRef.current.top + deltaTop - windowElementRef.current.parentElement.offsetTop}px`;
-      }
-
+      windowElementRef.current.style.left = `${Math.min(initialWindowRectRef.current.width - (minimumSize?.width ?? 0) + initialWindowRectRef.current.left, initialWindowRectRef.current.left + deltaLeft)}px`;
+      windowElementRef.current.style.top = `${Math.min(initialWindowRectRef.current.height - (minimumSize?.height ?? 0) + initialWindowRectRef.current.top - windowElementRef.current.parentElement.offsetTop, initialWindowRectRef.current.top + deltaTop - windowElementRef.current.parentElement.offsetTop)}px`;
       windowElementRef.current.style.width = `${Math.max(minimumSize?.width ?? 0, initialWindowRectRef.current.width + deltaWidth)}px`;
       windowElementRef.current.style.height = `${Math.max(minimumSize?.height ?? 0, initialWindowRectRef.current.height + deltaHeight)}px`;
     }
@@ -171,7 +167,7 @@ export default function Window({
       />
       <Titlebar
         onMoveBegin={handleDimensionsChangeBegin}
-        onMoveUpdate={handleDimensionsChangeUpdate}
+        onMoveUpdate={handlePositionChangeUpdate}
         onMoveEnd={handleDiemensionsChangeEnd}
         onCloseButtonClick={handleCloseButtonClick}
       >
