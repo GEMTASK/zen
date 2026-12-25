@@ -46,7 +46,7 @@ const clients = {
     icon: EyeIcon,
     title: "Eyes",
     client: <Eyes />,
-    xsize: { width: 255, height: 165 },
+    size: { width: 255, height: 165 },
   },
   calculator: {
     icon: CalculatorIcon,

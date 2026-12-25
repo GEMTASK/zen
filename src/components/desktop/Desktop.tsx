@@ -71,9 +71,11 @@ export default function Desktop() {
 
   const handleWindowInitialLayout = (
     id: string,
-    minimumSize: { width: number; height: number },
     initialSize: { width: number; height: number },
+    minimumSize: { width: number; height: number },
   ) => {
+    console.log("handleWindowInitialLayout", minimumSize);
+
     setWindows((windows) =>
       windows.map((window) =>
         window.id === id

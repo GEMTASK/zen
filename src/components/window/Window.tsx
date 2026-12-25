@@ -69,21 +69,18 @@ export default function Window({
       const updatedWidth = initialWindowRectRef.current.width + deltaWidth;
       const updatedHeight = initialWindowRectRef.current.height + deltaHeight;
 
-      if (minimumSize?.width && updatedWidth >= minimumSize.width) {
-        windowElementRef.current.style.left = `${initialWindowRectRef.current.left + deltaLeft}px`;
-      }
+      windowElementRef.current.style.left = `${initialWindowRectRef.current.left + deltaLeft}px`;
 
-      if (minimumSize?.height && updatedHeight >= minimumSize.height) {
+      // if (minimumSize?.width && updatedWidth > minimumSize.width) {
+      //   windowElementRef.current.style.left = `${initialWindowRectRef.current.left + deltaLeft}px`;
+      // }
+
+      if (minimumSize?.height && updatedHeight > minimumSize.height) {
         windowElementRef.current.style.top = `${initialWindowRectRef.current.top + deltaTop - windowElementRef.current.parentElement.offsetTop}px`;
       }
 
-      if (minimumSize?.width && updatedWidth >= minimumSize.width) {
-        windowElementRef.current.style.width = `${initialWindowRectRef.current.width + deltaWidth}px`;
-      }
-
-      if (minimumSize?.height && updatedHeight >= minimumSize.height) {
-        windowElementRef.current.style.height = `${initialWindowRectRef.current.height + deltaHeight}px`;
-      }
+      windowElementRef.current.style.width = `${Math.max(minimumSize?.width ?? 0, initialWindowRectRef.current.width + deltaWidth)}px`;
+      windowElementRef.current.style.height = `${Math.max(minimumSize?.height ?? 0, initialWindowRectRef.current.height + deltaHeight)}px`;
     }
   };
 
@@ -114,20 +111,20 @@ export default function Window({
     if (windowElementRef.current) {
       const minimumWindowRect = windowElementRef.current.getBoundingClientRect();
 
-      windowElementRef.current.style.width = `${size?.width ?? minimumSize?.width ?? Math.ceil(minimumWindowRect.width)}px`;
-      windowElementRef.current.style.height = `${size?.height ?? minimumSize?.height ?? Math.ceil(minimumWindowRect.height)}px`;
+      windowElementRef.current.style.width = `${size?.width ?? Math.ceil(minimumWindowRect.width)}px`;
+      windowElementRef.current.style.height = `${size?.height ?? Math.ceil(minimumWindowRect.height)}px`;
 
       const initialWindowRect = windowElementRef.current.getBoundingClientRect();
 
       onInitialLayout?.(
         id,
         {
-          width: Math.ceil(minimumSize?.width ?? minimumWindowRect.width),
-          height: Math.ceil(minimumSize?.height ?? minimumWindowRect.height),
-        },
-        {
           width: Math.ceil(size?.width ?? initialWindowRect.width),
           height: Math.ceil(size?.height ?? initialWindowRect.height),
+        },
+        {
+          width: Math.ceil(Math.min(size?.width ?? Infinity, minimumWindowRect.width)),
+          height: Math.ceil(Math.min(size?.height ?? Infinity, minimumWindowRect.height)),
         },
       );
     }
@@ -138,6 +135,13 @@ export default function Window({
 
     onMount();
   }, []);
+
+  useLayoutEffect(() => {
+    if (windowElementRef.current) {
+      windowElementRef.current.style.width = `${size?.width}px`;
+      windowElementRef.current.style.height = `${size?.height}px`;
+    }
+  }, [size?.width, size?.height]);
 
   //
 
