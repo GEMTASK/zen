@@ -61,8 +61,10 @@ export default function Window({
 
   const handlePositionChangeUpdate = (deltaLeft: number, deltaTop: number) => {
     if (windowElementRef.current && initialWindowRectRef.current && windowElementRef.current.parentElement) {
+      const parentTop = windowElementRef.current.parentElement.offsetTop;
+
       windowElementRef.current.style.left = `${initialWindowRectRef.current.left + deltaLeft}px`;
-      windowElementRef.current.style.top = `${initialWindowRectRef.current.top + deltaTop - windowElementRef.current.parentElement.offsetTop}px`;
+      windowElementRef.current.style.top = `${initialWindowRectRef.current.top + deltaTop - parentTop}px`;
     }
   };
 
@@ -73,10 +75,19 @@ export default function Window({
     deltaHeight: number = 0,
   ) => {
     if (windowElementRef.current && initialWindowRectRef.current && windowElementRef.current.parentElement) {
-      windowElementRef.current.style.left = `${Math.min(initialWindowRectRef.current.width - (minimumSize?.width ?? 0) + initialWindowRectRef.current.left, initialWindowRectRef.current.left + deltaLeft)}px`;
-      windowElementRef.current.style.top = `${Math.min(initialWindowRectRef.current.height - (minimumSize?.height ?? 0) + initialWindowRectRef.current.top - windowElementRef.current.parentElement.offsetTop, initialWindowRectRef.current.top + deltaTop - windowElementRef.current.parentElement.offsetTop)}px`;
-      windowElementRef.current.style.width = `${Math.max(minimumSize?.width ?? 0, initialWindowRectRef.current.width + deltaWidth)}px`;
-      windowElementRef.current.style.height = `${Math.max(minimumSize?.height ?? 0, initialWindowRectRef.current.height + deltaHeight)}px`;
+      const parentTop = windowElementRef.current.parentElement.offsetTop;
+
+      const initialWidth = initialWindowRectRef.current.width;
+      const initialHeight = initialWindowRectRef.current.height;
+
+      const width = initialWindowRectRef.current.width - (minimumSize?.width ?? 0) + initialWindowRectRef.current.left;
+      const height =
+        initialWindowRectRef.current.height - (minimumSize?.height ?? 0) + initialWindowRectRef.current.top - parentTop;
+
+      windowElementRef.current.style.left = `${Math.min(width, initialWindowRectRef.current.left + deltaLeft)}px`;
+      windowElementRef.current.style.top = `${Math.min(height, initialWindowRectRef.current.top + deltaTop - parentTop)}px`;
+      windowElementRef.current.style.width = `${Math.max(minimumSize?.width ?? 0, initialWidth + deltaWidth)}px`;
+      windowElementRef.current.style.height = `${Math.max(minimumSize?.height ?? 0, initialHeight + deltaHeight)}px`;
     }
   };
 
