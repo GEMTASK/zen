@@ -70,6 +70,7 @@ export default function Titlebar({
       fillColor="$gutter"
       rounded="top"
       align="middle justify"
+      spacing="8px"
       style={{ padding: "4px 4px 3px 4px", borderColor: "hsl(from var(--intuition-border-color) h s calc(l - 2))" }}
       onPointerDown={handleTitlebarPointerDown}
       onPointerMove={handleTitlebarPointerMove}
