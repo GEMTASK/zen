@@ -6,9 +6,12 @@ import clients from "./clients";
 import { Menu, View, Window } from "..";
 import Clock from "./components/clock";
 
-import trianglesImage from "../../assets/wallpaper.jpg";
+// import trianglesImage from "../../assets/wallpaper.jpg";
+
+import styles from "./Desktop.module.css";
 
 export type Client = {
+  icon: React.ComponentProps<typeof Menu.Item>["icon"];
   title: string;
   client: React.ReactElement<{ args?: Record<string, string> }>;
   position?: { x: number; y: number };
@@ -143,13 +146,15 @@ export default function Desktop() {
         </View>
         <Clock />
       </View>
-      <View
-        flex
-        style={{
-          zIndex: 0,
-          background: `url(${trianglesImage}) center center / cover`,
-        }}
-      >
+      {/*  */}
+      <View flex className={styles.Desktop}>
+        <View absolute /* shadow */ padding="16px" className={styles.Dock}>
+          <View rounded padding="8px 0px" fillColor="$content">
+            {windows.map(({ id, icon, title }) => (
+              <Menu.Item icon={icon} title={title} selected={id === orderedWindowIds.at(-1)} />
+            ))}
+          </View>
+        </View>
         {windows.map(({ id, title, client, position, size, minimumSize }) => (
           <Window
             key={id}

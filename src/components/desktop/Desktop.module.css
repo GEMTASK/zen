@@ -1,0 +1,14 @@
+.Desktop {
+  z-index: 0;
+  background: url(../../assets/wallpaper.jpg) center center / cover;
+}
+
+.Dock {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 240px;
+  background: hsla(0, 0%, 100%, 0.2);
+  backdrop-filter: blur(10px);
+  box-shadow: hsla(0, 0, 0, 0.1) 0px 0px 16px;
+}
