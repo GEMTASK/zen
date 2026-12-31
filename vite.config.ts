@@ -7,8 +7,8 @@ import { resolve } from "path";
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
-    react(), //
-    babel({ presets: [reactCompilerPreset()] }), //
+    react(),
+    babel({ presets: [reactCompilerPreset()] }),
     dts({
       tsconfigPath: "./tsconfig.app.json",
       exclude: ["src/main.tsx", "src/App.tsx"],

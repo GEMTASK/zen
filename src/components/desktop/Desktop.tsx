@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CircleQuestionMarkIcon } from "lucide-react";
 
 import clients from "./clients";
@@ -46,6 +46,19 @@ const startupClients: Client[] = [
 //
 
 export default function Desktop() {
+  const clientName = location.pathname.slice(1).split("/").at(-1);
+
+  if (clientName) {
+    const args = new URLSearchParams(window.location.search);
+    const argsObject = Object.fromEntries(args.entries());
+
+    const client = initClient(clients, clientName, argsObject);
+
+    if (client) {
+      startupClients.push(client);
+    }
+  }
+
   const [windows, setWindows] = useState<(Client & { id: string })[]>(
     startupClients.map((client) => ({ id: crypto.randomUUID(), ...client })),
   );
