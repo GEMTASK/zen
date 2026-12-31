@@ -1,0 +1,26 @@
+import { default as React } from 'react';
+import { Component } from '../../types';
+type ClassName = (undefined | false | string) | ClassName[];
+export default function View<TDelegate extends React.ElementType = "div">({ as: Component, ref, horizontal, wrap, align, flex, padding, spacing, border, dividers, shadow, fillColor, absolute, rounded, selectable, tooltip, clickable, active, children, className, onLayout, ...props }: Component<{
+    as?: TDelegate | "div";
+    horizontal?: boolean;
+    wrap?: boolean;
+    align?: "top center" | "middle left" | "middle center" | "middle justify" | "justify";
+    flex?: boolean;
+    padding?: "4px" | "8px" | "16px" | "24px" | "0px 8px" | "0px 16px" | "8px 0px" | "8px 16px" | "12px 16px";
+    spacing?: "4px" | "8px" | "12px" | "16px" | "24px";
+    border?: boolean | "top" | "bottom" | "right" | "top bottom";
+    dividers?: boolean;
+    shadow?: boolean | "light" | "heavy";
+    fillColor?: false | "$primary" | "$content" | "$panel" | "$gutter" | "$icon" | "$border";
+    absolute?: boolean;
+    rounded?: boolean | "top" | "bottom";
+    selectable?: boolean;
+    tooltip?: React.ReactNode;
+    clickable?: boolean;
+    active?: boolean;
+    className?: ClassName;
+    children?: React.ReactNode;
+    onLayout?: (element: HTMLElement) => void;
+}, TDelegate>): React.JSX.Element;
+export {};
