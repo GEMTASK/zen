@@ -366,20 +366,20 @@ function J(e) {
 		className: H.tooltip,
 		children: D
 	}), t[49] = D, t[50] = ct);
-	let lt = ct, ut = f ? 0 : void 0, $, dt, en, tn;
+	let lt = ct, ut = f ? 0 : void 0, dt, en, tn, nn;
 	if (t[51] !== a || t[52] !== m) {
 		let e;
-		t[54] === m ? e = t[55] : (e = (e, t) => /* @__PURE__ */ B.jsxs(B.Fragment, { children: [m && t > 0 && /* @__PURE__ */ B.jsx(V, {}), e] }), t[54] = m, t[55] = e), $ = p.Children.map(a, e), t[51] = a, t[52] = m, t[53] = $;
-	} else $ = t[53];
-	return t[56] !== k || t[57] !== L || t[58] !== J || t[59] !== b || t[60] !== ut || t[61] !== $ || t[62] !== st ? (dt = /* @__PURE__ */ B.jsx(k, {
+		t[54] === m ? e = t[55] : (e = (e, t) => /* @__PURE__ */ B.jsxs(B.Fragment, { children: [m && t > 0 && /* @__PURE__ */ B.jsx(V, {}), e] }), t[54] = m, t[55] = e), dt = p.Children.map(a, e), t[51] = a, t[52] = m, t[53] = dt;
+	} else dt = t[53];
+	return t[56] !== k || t[57] !== L || t[58] !== J || t[59] !== b || t[60] !== ut || t[61] !== dt || t[62] !== st ? (en = /* @__PURE__ */ B.jsx(k, {
 		ref: P,
 		className: st,
 		tabIndex: ut,
 		onPointerEnter: L,
 		onPointerLeave: J,
 		...b,
-		children: $
-	}), t[56] = k, t[57] = L, t[58] = J, t[59] = b, t[60] = ut, t[61] = $, t[62] = st, t[63] = dt) : dt = t[63], t[64] !== A || t[65] !== lt || t[66] !== M ? (en = A && M && d(lt, M), t[64] = A, t[65] = lt, t[66] = M, t[67] = en) : en = t[67], t[68] !== dt || t[69] !== en ? (tn = /* @__PURE__ */ B.jsxs(B.Fragment, { children: [dt, en] }), t[68] = dt, t[69] = en, t[70] = tn) : tn = t[70], tn;
+		children: dt
+	}), t[56] = k, t[57] = L, t[58] = J, t[59] = b, t[60] = ut, t[61] = dt, t[62] = st, t[63] = en) : en = t[63], t[64] !== A || t[65] !== lt || t[66] !== M ? (tn = A && M && d(lt, M), t[64] = A, t[65] = lt, t[66] = M, t[67] = tn) : tn = t[67], t[68] !== en || t[69] !== tn ? (nn = /* @__PURE__ */ B.jsxs(B.Fragment, { children: [en, tn] }), t[68] = en, t[69] = tn, t[70] = nn) : nn = t[70], nn;
 }
 var re = {
 	Text: "zen_Text_N3t1U",
@@ -792,7 +792,7 @@ var ut = {
 	flush: "zen_flush_-OGa9"
 };
 // src/components/input/Input.tsx
-function $(e) {
+function dt(e) {
 	let t = R.c(22), n, r, i, a, o;
 	if (t[0] !== e) {
 		let { value: s, label: c, flush: l, onValueChange: u, ...d } = e;
@@ -832,7 +832,7 @@ function $(e) {
 	}), t[19] = d, t[20] = h, t[21] = g) : g = t[21], g;
 }
 // src/components/checkbox/Checkbox.tsx
-function dt(e) {
+function en(e) {
 	let t = R.c(21), n, r, i, a;
 	if (t[0] !== e) {
 		let { label: o, value: s, onValueChange: c, ...l } = e;
@@ -873,7 +873,7 @@ function dt(e) {
 	}), t[17] = r, t[18] = d, t[19] = f, t[20] = p) : p = t[20], p;
 }
 // src/components/select/Select.tsx
-function en(e) {
+function tn(e) {
 	let t = R.c(56), n, r, i, a, o;
 	if (t[0] !== e) {
 		let { value: s, options: c, clickable: l, onValueChange: u, ...d } = e;
@@ -890,7 +890,7 @@ function en(e) {
 			value: e.value,
 			title: e.label
 		}), t[27] = o, t[28] = a);
-		let T = e.map(a), E = e.filter(tn), D;
+		let T = e.map(a), E = e.filter(nn), D;
 		t[29] === o ? D = t[30] : (D = (e) => e.value === o, t[29] = o, t[30] = D);
 		let O = E.find(D), k;
 		d = Q, p = T, m = s, h = i, u = J, S = "label", C = n, w = "8px", t[31] === Symbol.for("react.memo_cache_sentinel") ? (k = /* @__PURE__ */ B.jsx(Y, {
@@ -932,11 +932,11 @@ function en(e) {
 		children: D
 	}), t[50] = d, t[51] = p, t[52] = m, t[53] = h, t[54] = D, t[55] = O) : O = t[55], O;
 }
-function tn(e) {
+function nn(e) {
 	return e !== null && typeof e != "string";
 }
 // src/components/checklist/Checklist.tsx
-function nn(e) {
+function rn(e) {
 	let t = R.c(15), { id: n, checkboxValue: r, inputValue: i, onCheckboxValueChange: a, onInputValueChange: o } = e, s;
 	t[0] !== n || t[1] !== a ? (s = (e) => {
 		a(n, e);
@@ -946,10 +946,10 @@ function nn(e) {
 		o(n, e);
 	}, t[3] = n, t[4] = o, t[5] = l) : l = t[5];
 	let u = l, d, f, p;
-	return t[6] !== r || t[7] !== c ? (d = /* @__PURE__ */ B.jsx(dt, {
+	return t[6] !== r || t[7] !== c ? (d = /* @__PURE__ */ B.jsx(en, {
 		value: r,
 		onValueChange: c
-	}), t[6] = r, t[7] = c, t[8] = d) : d = t[8], t[9] !== u || t[10] !== i ? (f = /* @__PURE__ */ B.jsx($, {
+	}), t[6] = r, t[7] = c, t[8] = d) : d = t[8], t[9] !== u || t[10] !== i ? (f = /* @__PURE__ */ B.jsx(dt, {
 		flex: !0,
 		flush: !0,
 		value: i,
@@ -962,7 +962,7 @@ function nn(e) {
 		children: [d, f]
 	}), t[12] = d, t[13] = f, t[14] = p) : p = t[14], p;
 }
-function rn(e) {
+function an(e) {
 	let t = R.c(20), n, r, i, a;
 	t[0] === e ? (n = t[1], r = t[2], i = t[3]) : ({items: n, onValueChange: r, ...i} = e, t[0] = e, t[1] = n, t[2] = r, t[3] = i), t[4] !== n || t[5] !== r ? (a = (e, t) => {
 		r?.(n.map((n) => n.id === e ? {
@@ -982,7 +982,7 @@ function rn(e) {
 		let e;
 		t[14] !== o || t[15] !== c ? (e = (e) => {
 			let { id: t, checkboxValue: n, inputValue: r } = e;
-			return /* @__PURE__ */ B.jsx(nn, {
+			return /* @__PURE__ */ B.jsx(rn, {
 				id: t,
 				checkboxValue: n,
 				inputValue: r,
@@ -999,7 +999,7 @@ function rn(e) {
 	}), t[17] = i, t[18] = l, t[19] = u) : u = t[19], u;
 }
 // src/components/window/components/titlebar/Titlebar.tsx
-function an(e) {
+function on(e) {
 	let t = R.c(29), n, r, i, a, o, s;
 	t[0] === e ? (n = t[1], r = t[2], i = t[3], a = t[4], o = t[5], s = t[6]) : ({children: n, onMoveBegin: i, onMoveUpdate: o, onMoveEnd: a, onCloseButtonClick: r, ...s} = e, t[0] = e, t[1] = n, t[2] = r, t[3] = i, t[4] = a, t[5] = o, t[6] = s);
 	let c = l(null), u;
@@ -1027,8 +1027,8 @@ function an(e) {
 			padding: "6px 4px",
 			color: "hsl(0, 0%, 25%)"
 		},
-		onPointerDown: sn,
-		onPointerUp: on
+		onPointerDown: cn,
+		onPointerUp: sn
 	}, t[15] = v) : v = t[15];
 	let y = v, b, x, S, C, w;
 	return t[16] === Symbol.for("react.memo_cache_sentinel") ? (b = {
@@ -1069,13 +1069,13 @@ function an(e) {
 		]
 	}), t[22] = d, t[23] = p, t[24] = h, t[25] = s, t[26] = x, t[27] = S, t[28] = w) : w = t[28], w;
 }
-function on(e) {
-	return e.stopPropagation();
-}
 function sn(e) {
 	return e.stopPropagation();
 }
-var cn = {
+function cn(e) {
+	return e.stopPropagation();
+}
+var ln = {
 	Frame: "zen_Frame_Uhrjy",
 	topLeft: "zen_topLeft_M9ORD",
 	topCenter: "zen_topCenter_9uvvM",
@@ -1087,7 +1087,7 @@ var cn = {
 	middleLeft: "zen_middleLeft_xhGP2"
 };
 // src/components/window/components/frame/Frame.tsx
-function ln(e) {
+function un(e) {
 	let t = R.c(34), n, r, i, a;
 	t[0] === e ? (n = t[1], r = t[2], i = t[3], a = t[4]) : ({onResizeBegin: n, onResizeUpdate: i, onResizeEnd: r, ...a} = e, t[0] = e, t[1] = n, t[2] = r, t[3] = i, t[4] = a);
 	let o = l(null), s;
@@ -1118,45 +1118,45 @@ function ln(e) {
 	return t[15] === h ? (g = t[16], _ = t[17], v = t[18], y = t[19], b = t[20], x = t[21], S = t[22], C = t[23]) : (y = /* @__PURE__ */ B.jsx(J, {
 		absolute: !0,
 		id: "top-left",
-		className: cn.topLeft,
+		className: ln.topLeft,
 		...h
 	}), b = /* @__PURE__ */ B.jsx(J, {
 		absolute: !0,
 		id: "top-center",
-		className: cn.topCenter,
+		className: ln.topCenter,
 		...h
 	}), x = /* @__PURE__ */ B.jsx(J, {
 		absolute: !0,
 		id: "top-right",
-		className: cn.topRight,
+		className: ln.topRight,
 		...h
 	}), S = /* @__PURE__ */ B.jsx(J, {
 		absolute: !0,
 		id: "middle-right",
-		className: cn.centerRight,
+		className: ln.centerRight,
 		...h
 	}), C = /* @__PURE__ */ B.jsx(J, {
 		absolute: !0,
 		id: "bottom-right",
-		className: cn.bottomRight,
+		className: ln.bottomRight,
 		...h
 	}), g = /* @__PURE__ */ B.jsx(J, {
 		absolute: !0,
 		id: "bottom-center",
-		className: cn.bottomCenter,
+		className: ln.bottomCenter,
 		...h
 	}), _ = /* @__PURE__ */ B.jsx(J, {
 		absolute: !0,
 		id: "bottom-left",
-		className: cn.bottomLeft,
+		className: ln.bottomLeft,
 		...h
 	}), v = /* @__PURE__ */ B.jsx(J, {
 		absolute: !0,
 		id: "middle-left",
-		className: cn.middleLeft,
+		className: ln.middleLeft,
 		...h
 	}), t[15] = h, t[16] = g, t[17] = _, t[18] = v, t[19] = y, t[20] = b, t[21] = x, t[22] = S, t[23] = C), t[24] !== a || t[25] !== g || t[26] !== _ || t[27] !== v || t[28] !== y || t[29] !== b || t[30] !== x || t[31] !== S || t[32] !== C ? (w = /* @__PURE__ */ B.jsxs(J, {
-		className: cn.Frame,
+		className: ln.Frame,
 		...a,
 		children: [
 			y,
@@ -1171,7 +1171,7 @@ function ln(e) {
 	}), t[24] = a, t[25] = g, t[26] = _, t[27] = v, t[28] = y, t[29] = b, t[30] = x, t[31] = S, t[32] = C, t[33] = w) : w = t[33], w;
 }
 // src/components/window/Window.tsx
-function un(e) {
+function dn(e) {
 	let t = R.c(49), { id: n, title: r, position: i, size: a, minimumSize: s, order: u, children: d, onFocus: f, onInitialLayout: p, onDimensionsChange: m, onRequestClose: h } = e, g = l(null), _ = l(null), v;
 	t[0] !== n || t[1] !== f ? (v = () => {
 		f?.(n);
@@ -1243,12 +1243,12 @@ function un(e) {
 		minHeight: 32
 	}, t[28] = u, t[29] = z, t[30] = V, t[31] = H) : H = t[31];
 	let U = H, W, G, K, ee, q, te;
-	return t[32] !== D || t[33] !== T ? (W = /* @__PURE__ */ B.jsx(ln, {
+	return t[32] !== D || t[33] !== T ? (W = /* @__PURE__ */ B.jsx(un, {
 		absolute: !0,
 		onResizeBegin: x,
 		onResizeUpdate: T,
 		onResizeEnd: D
-	}), t[32] = D, t[33] = T, t[34] = W) : W = t[34], t[35] !== k || t[36] !== D || t[37] !== r ? (G = /* @__PURE__ */ B.jsx(an, {
+	}), t[32] = D, t[33] = T, t[34] = W) : W = t[34], t[35] !== k || t[36] !== D || t[37] !== r ? (G = /* @__PURE__ */ B.jsx(on, {
 		onMoveBegin: x,
 		onMoveUpdate: C,
 		onMoveEnd: D,
@@ -1288,9 +1288,9 @@ function un(e) {
 	}), t[43] = y, t[44] = W, t[45] = G, t[46] = q, t[47] = U, t[48] = te) : te = t[48], te;
 }
 // src/components/desktop/clients/about/About.tsx
-var dn = { color: "var(--intuition-primary-color)" }, 
+var er = { color: "var(--intuition-primary-color)" }, 
 // src/components/desktop/clients/styleguide/Styleguide.tsx
-er = lt.Field.withComponent($), tr = [
+tr = lt.Field.withComponent(dt), nr = [
 	/* @__PURE__ */ B.jsx(Q.Label, { label: "Menu Label" }),
 	/* @__PURE__ */ B.jsx(Q.Item, {
 		value: "1",
@@ -1311,7 +1311,7 @@ er = lt.Field.withComponent($), tr = [
 		icon: w,
 		title: "Menu Item with no Value"
 	})
-], nr = [
+], rr = [
 	"Options",
 	{
 		value: 1,
@@ -1348,17 +1348,17 @@ er = lt.Field.withComponent($), tr = [
 		}
 	]
 ];
-function rr(e, t) {
+function ir(e, t) {
 	console.log(e, t);
 }
-function ir(e) {
+function ar(e) {
 	console.log(e);
 }
-function ar(e) {
+function or(e) {
 	return !e;
 }
 // src/components/desktop/clients/fountain/Fountain.tsx
-function or(e = {
+function sr(e = {
 	position: {
 		x: 0,
 		y: 0
@@ -1371,9 +1371,9 @@ function or(e = {
 }) {
 	return e.position.x = 0, e.position.y = 0, e.velocity.x = (Math.random() - .5) / 30, e.velocity.y = (Math.random() + .5) / 10, e.timeToLive = Math.round(Math.random() * 3e3), e;
 }
-var sr = Array.from({ length: 100 }, () => or()), 
+var cr = Array.from({ length: 100 }, () => sr()), 
 // src/components/desktop/clients/eyes/Eyes.tsx
-cr = (e) => {
+lr = (e) => {
 	let t = R.c(29), n;
 	t[0] === e ? n = t[1] : ({...n} = e, t[0] = e, t[1] = n);
 	let r = l(null), [i, o] = u(0), [s, c] = u(0), [d, f] = u(0), [p, m] = u(0), h;
@@ -1450,9 +1450,9 @@ cr = (e) => {
 	}), t[26] = n, t[27] = L, t[28] = z) : z = t[28], z;
 }, 
 // src/components/desktop/clients/calculator/Calculator.tsx
-lr = { "+": (e, t) => e + t }, 
+ur = { "+": (e, t) => e + t }, 
 // src/components/desktop/clients/clock/Clock.tsx
-ur = (e) => {
+dr = (e) => {
 	let t = ((e.getHours() + e.getMinutes() / 60) * 30 + 180) * (Math.PI / 180), n = ((e.getMinutes() + e.getSeconds() / 60) * 6 + 180) * (Math.PI / 180), r = (e.getSeconds() * 6 + 180) * (Math.PI / 180);
 	return {
 		hour: {
@@ -1468,7 +1468,7 @@ ur = (e) => {
 			y: Math.cos(r) * 85 + Math.sin(r) * 0
 		}
 	};
-}, dr = ({ ...e }) => {
+}, ei = ({ ...e }) => {
 	let [t, n] = u(() => /* @__PURE__ */ new Date()), r = l(0);
 	a(() => {
 		let e = () => {
@@ -1481,7 +1481,7 @@ ur = (e) => {
 			clearTimeout(r.current);
 		};
 	}, []);
-	let i = ur(t);
+	let i = dr(t);
 	return /* @__PURE__ */ B.jsxs(J, {
 		as: "svg",
 		viewBox: "0 0 200 200",
@@ -1533,7 +1533,7 @@ ur = (e) => {
 	});
 }, 
 // src/components/desktop/clients/calendar/Calendar.tsx
-ei = [
+ti = [
 	"Sun",
 	"Mon",
 	"Tue",
@@ -1543,7 +1543,7 @@ ei = [
 	"Sat"
 ], 
 // src/components/desktop/clients.tsx
-ti = {
+$ = {
 	about: {
 		icon: v,
 		title: "About Desktop",
@@ -1589,7 +1589,7 @@ ti = {
 								href: "https://react.dev",
 								target: "_blank",
 								textColor: "$primary",
-								style: dn,
+								style: er,
 								children: "react"
 							}),
 							/* @__PURE__ */ B.jsx(Y, {
@@ -1597,7 +1597,7 @@ ti = {
 								href: "https://github.com/GEMTASK/intuition",
 								target: "_blank",
 								textColor: "$primary",
-								style: dn,
+								style: er,
 								children: "lucide-react"
 							}),
 							/* @__PURE__ */ B.jsx(Y, {
@@ -1605,7 +1605,7 @@ ti = {
 								href: "https://github.com/GEMTASK/intuition",
 								target: "_blank",
 								textColor: "$primary",
-								style: dn,
+								style: er,
 								children: "intuition"
 							}),
 							/* @__PURE__ */ B.jsx(Y, {
@@ -1613,7 +1613,7 @@ ti = {
 								href: "https://github.com/GEMTASK/intuition",
 								target: "_blank",
 								textColor: "$primary",
-								style: dn,
+								style: er,
 								children: "kopi-language"
 							})
 						]
@@ -1642,7 +1642,7 @@ ti = {
 				checkboxValue: !0,
 				inputValue: "Another checklist item"
 			}], e[1] = l) : l = e[1];
-			let [d, f] = u(l), p = ir, m;
+			let [d, f] = u(l), p = ar, m;
 			e[2] === Symbol.for("react.memo_cache_sentinel") ? (m = (e) => {
 				typeof e == "number" && n(e);
 			}, e[2] = m) : m = e[2];
@@ -1650,7 +1650,7 @@ ti = {
 			e[3] === Symbol.for("react.memo_cache_sentinel") ? (g = (e) => {
 				i(e);
 			}, e[3] = g) : g = e[3];
-			let v = g, y = rr, b;
+			let v = g, y = ir, b;
 			e[4] === Symbol.for("react.memo_cache_sentinel") ? (b = (e) => {
 				f(e);
 			}, e[4] = b) : b = e[4];
@@ -1712,7 +1712,7 @@ ti = {
 				onClick: () => c(!0),
 				children: "Open Modal"
 			}) }), e[11] = A) : A = e[11], e[12] === Symbol.for("react.memo_cache_sentinel") ? (j = /* @__PURE__ */ B.jsx(Q, {
-				items: tr,
+				items: nr,
 				onItemSelect: p,
 				children: /* @__PURE__ */ B.jsxs(J, {
 					border: "bottom",
@@ -1729,12 +1729,12 @@ ti = {
 						children: "Hello"
 					})]
 				})
-			}), e[12] = j) : j = e[12], e[13] === t ? M = e[14] : (M = /* @__PURE__ */ B.jsx(en, {
+			}), e[12] = j) : j = e[12], e[13] === t ? M = e[14] : (M = /* @__PURE__ */ B.jsx(tn, {
 				value: t,
-				options: nr,
+				options: rr,
 				onValueChange: h
 			}), e[13] = t, e[14] = M), e[15] === Symbol.for("react.memo_cache_sentinel") ? (N = /* @__PURE__ */ B.jsx(Q, {
-				items: tr,
+				items: nr,
 				onItemSelect: p,
 				children: /* @__PURE__ */ B.jsx(Z, {
 					pill: !0,
@@ -1750,19 +1750,19 @@ ti = {
 				horizontal: !0,
 				spacing: "16px",
 				style: F,
-				children: [/* @__PURE__ */ B.jsx(dt, {
+				children: [/* @__PURE__ */ B.jsx(en, {
 					label: "Do you agree?",
 					value: r,
 					onValueChange: v
-				}), /* @__PURE__ */ B.jsx(dt, {
+				}), /* @__PURE__ */ B.jsx(en, {
 					label: "I do not agree",
 					value: r,
 					onValueChange: v
 				})]
-			}), e[19] = r, e[20] = I), e[21] === Symbol.for("react.memo_cache_sentinel") ? (L = /* @__PURE__ */ B.jsx(er, {
+			}), e[19] = r, e[20] = I), e[21] === Symbol.for("react.memo_cache_sentinel") ? (L = /* @__PURE__ */ B.jsx(tr, {
 				name: "username",
 				label: "Input Label"
-			}), z = /* @__PURE__ */ B.jsx(er, {
+			}), z = /* @__PURE__ */ B.jsx(tr, {
 				name: "password",
 				label: "Input Label"
 			}), e[21] = L, e[22] = z) : (L = e[21], z = e[22]), e[23] === o ? H = e[24] : (H = /* @__PURE__ */ B.jsxs(lt, {
@@ -1770,7 +1770,7 @@ ti = {
 				spacing: "16px",
 				onFieldChange: y,
 				children: [L, z]
-			}), e[23] = o, e[24] = H), e[25] === d ? U = e[26] : (U = /* @__PURE__ */ B.jsx(J, { children: /* @__PURE__ */ B.jsx(rn, {
+			}), e[23] = o, e[24] = H), e[25] === d ? U = e[26] : (U = /* @__PURE__ */ B.jsx(J, { children: /* @__PURE__ */ B.jsx(an, {
 				items: d,
 				onValueChange: x
 			}) }), e[25] = d, e[26] = U), e[27] === Symbol.for("react.memo_cache_sentinel") ? (W = /* @__PURE__ */ B.jsxs(J, {
@@ -1939,7 +1939,7 @@ ti = {
 					})]
 				}), t[1] = a, t[2] = l), t[3] === Symbol.for("react.memo_cache_sentinel") ? (d = { paddingRight: 16 }, t[3] = d) : d = t[3];
 				let p = a ? D : O, m, g, _, v, y, b, x, S, E, A;
-				return t[4] === Symbol.for("react.memo_cache_sentinel") ? (m = { minHeight: 32 }, g = () => o(ar), t[4] = m, t[5] = g) : (m = t[4], g = t[5]), t[6] !== a || t[7] !== p ? (_ = /* @__PURE__ */ B.jsx(Z, {
+				return t[4] === Symbol.for("react.memo_cache_sentinel") ? (m = { minHeight: 32 }, g = () => o(or), t[4] = m, t[5] = g) : (m = t[4], g = t[5]), t[6] !== a || t[7] !== p ? (_ = /* @__PURE__ */ B.jsx(Z, {
 					hover: !0,
 					rounded: !0,
 					active: a,
@@ -1954,7 +1954,7 @@ ti = {
 				}), t[9] = v) : v = t[9], t[10] === _ ? y = t[11] : (y = /* @__PURE__ */ B.jsxs(J, {
 					horizontal: !0,
 					children: [_, v]
-				}), t[10] = _, t[11] = y), t[12] === r ? b = t[13] : (b = /* @__PURE__ */ B.jsx($, {
+				}), t[10] = _, t[11] = y), t[12] === r ? b = t[13] : (b = /* @__PURE__ */ B.jsx(dt, {
 					flex: !0,
 					border: !0,
 					rounded: !0,
@@ -2001,8 +2001,8 @@ ti = {
 				let e = 0, t = (r) => {
 					e === 0 && (e = r);
 					let i = r - e;
-					sr.map((e, t) => {
-						e.position.x = e.position.x + e.velocity.x * i, e.position.y = e.position.y + e.velocity.y * i, e.velocity.y = e.velocity.y - 1e-4 * i, e.timeToLive -= i, e.timeToLive <= 0 && or(e);
+					cr.map((e, t) => {
+						e.position.x = e.position.x + e.velocity.x * i, e.position.y = e.position.y + e.velocity.y * i, e.velocity.y = e.velocity.y - 1e-4 * i, e.timeToLive -= i, e.timeToLive <= 0 && sr(e);
 						let r = n.current.get(t);
 						r && (r.style.translate = `${e.position.x + 50}px ${133 - e.position.y}px`, r.style.opacity = `${e.timeToLive / 3e3}`);
 					}), e = r, requestAnimationFrame(t);
@@ -2012,7 +2012,7 @@ ti = {
 				flex: !0,
 				as: "svg",
 				viewBox: "0 0 100 133",
-				children: sr.map((e, t) => /* @__PURE__ */ B.jsx("circle", {
+				children: cr.map((e, t) => /* @__PURE__ */ B.jsx("circle", {
 					ref: (e) => void n.current.set(t, e),
 					r: "1"
 				}))
@@ -2026,7 +2026,7 @@ ti = {
 	eyes: {
 		icon: b,
 		title: "Eyes",
-		client: /* @__PURE__ */ B.jsx(cr, {}),
+		client: /* @__PURE__ */ B.jsx(lr, {}),
 		size: {
 			width: 255,
 			height: 165
@@ -2052,14 +2052,14 @@ ti = {
 				let r, u = i;
 				if (!o) {
 					let e = Number(i);
-					r = lr[c](t, e), u = r.toString(), a(u);
+					r = ur[c](t, e), u = r.toString(), a(u);
 				}
 				e.currentTarget.value === "+" && l(e.currentTarget.value), n(Number(u)), s(!0);
 			}, e[6] = o, e[7] = i, e[8] = c, e[9] = t, e[10] = h) : h = e[10];
 			let g = h, _;
 			e[11] !== o || e[12] !== i || e[13] !== c || e[14] !== t ? (_ = () => {
 				if (!o) {
-					let e = Number(i), r = lr[c](t, e);
+					let e = Number(i), r = ur[c](t, e);
 					n(0), a(r.toString()), s(!0);
 				}
 			}, e[11] = o, e[12] = i, e[13] = c, e[14] = t, e[15] = _) : _ = e[15];
@@ -2194,7 +2194,7 @@ ti = {
 	clock: {
 		icon: r,
 		title: "Clock",
-		client: /* @__PURE__ */ B.jsx(dr, {}),
+		client: /* @__PURE__ */ B.jsx(ei, {}),
 		size: {
 			width: 300,
 			height: 330
@@ -2242,7 +2242,7 @@ ti = {
 								textAlign: "right",
 								paddingRight: 7
 							},
-							children: ei[t]?.toUpperCase()
+							children: ti[t]?.toUpperCase()
 						}, t))
 					})]
 				}), /* @__PURE__ */ B.jsxs(J, {
@@ -2297,33 +2297,48 @@ function ii() {
 var ai = {
 	Desktop: "zen_Desktop_SWNmx",
 	Dock: "zen_Dock_7GdEj"
-}, oi = [{
-	...ti.styleguide,
+};
+// src/components/desktop/Desktop.tsx
+function oi(e, t, n) {
+	let r = e[t];
+	if (r) return {
+		...r,
+		id: crypto.randomUUID(),
+		client: p.cloneElement(r.client, { args: n })
+	};
+	throw Error("Client does not exist");
+}
+var si = [{
+	...$.styleguide,
 	position: {
 		x: 15,
 		y: 15
 	}
 }];
-function si() {
-	let e = R.c(33), t;
-	e[0] === Symbol.for("react.memo_cache_sentinel") ? (t = oi.map(li), e[0] = t) : t = e[0];
-	let [n, r] = u(t), i;
-	e[1] === n ? i = e[2] : (i = n.map(ci), e[1] = n, e[2] = i);
-	let [a, o] = u(i), s;
-	e[3] === a ? s = e[4] : (s = (e) => {
-		a.at(-1) !== e && o((t) => [...t.filter((t) => t !== e), e]);
-	}, e[3] = a, e[4] = s);
-	let c = s, l;
-	e[5] === Symbol.for("react.memo_cache_sentinel") ? (l = (e, t, n) => {
-		console.log("handleWindowDimensionsChange", t, n), r((r) => r.map((r) => r.id === e ? {
+function ci() {
+	let e = R.c(33), t = location.pathname.slice(1).split("/").at(-1), n;
+	if (t) {
+		let e = new URLSearchParams(window.location.search), n = oi($, t, Object.fromEntries(e.entries()));
+		n && si.push(n);
+	}
+	e[0] === Symbol.for("react.memo_cache_sentinel") ? (n = si.map(ui), e[0] = n) : n = e[0];
+	let [r, i] = u(n), a;
+	e[1] === r ? a = e[2] : (a = r.map(li), e[1] = r, e[2] = a);
+	let [o, s] = u(a), c;
+	e[3] === o ? c = e[4] : (c = (e) => {
+		o.at(-1) !== e && s((t) => [...t.filter((t) => t !== e), e]);
+	}, e[3] = o, e[4] = c);
+	let l = c, d;
+	e[5] === Symbol.for("react.memo_cache_sentinel") ? (d = (e, t, n) => {
+		console.log("handleWindowDimensionsChange", t, n), i((r) => r.map((r) => r.id === e ? {
 			...r,
 			position: t,
 			size: n
 		} : r));
-	}, e[5] = l) : l = e[5];
-	let d = l, f;
-	e[6] === Symbol.for("react.memo_cache_sentinel") ? (f = (e, t, n) => {
-		console.log("handleWindowInitialLayout", n), r((r) => r.map((r) => r.id === e ? {
+	}, e[5] = d) : d = e[5];
+	let f = d, p;
+	e[6] === Symbol.for("react.memo_cache_sentinel") ? (p = (e, t, n) => {
+		console.log("handleWindowInitialLayout", n), i((r) => r.map((r) => r.id === e ? {
 			...r,
 			...!r.position && { position: {
 				x: Math.ceil((document.body.clientWidth - t.width) / 2),
@@ -2331,26 +2346,16 @@ function si() {
 			} },
 			...!r.minimumSize && { minimumSize: n }
 		} : r));
-	}, e[6] = f) : f = e[6];
-	let m = f, h;
+	}, e[6] = p) : p = e[6];
+	let m = p, h;
 	e[7] === Symbol.for("react.memo_cache_sentinel") ? (h = (e) => {
 		if (typeof e != "string") return;
-		let t = (
-		// src/components/desktop/Desktop.tsx
-		function(e, t, n) {
-			let r = e[t];
-			if (r) return {
-				...r,
-				id: crypto.randomUUID(),
-				client: p.cloneElement(r.client, { args: n })
-			};
-			throw Error("Client does not exist");
-		})(ti, e);
-		t && (r((e) => [...e, t]), o((e) => [...e, t.id]));
+		let t = oi($, e);
+		t && (i((e) => [...e, t]), s((e) => [...e, t.id]));
 	}, e[7] = h) : h = e[7];
 	let g = h, _;
 	e[8] === Symbol.for("react.memo_cache_sentinel") ? (_ = (e) => {
-		r((t) => t.filter((t) => t.id !== e)), o((t) => t.filter((t) => t !== e));
+		i((t) => t.filter((t) => t.id !== e)), s((t) => t.filter((t) => t !== e));
 	}, e[8] = _) : _ = e[8];
 	let y = _, b;
 	e[9] === Symbol.for("react.memo_cache_sentinel") ? (b = [/* @__PURE__ */ B.jsx(Q.Item, {
@@ -2362,37 +2367,37 @@ function si() {
 	e[10] === Symbol.for("react.memo_cache_sentinel") ? (S = [
 		/* @__PURE__ */ B.jsx(Q.Item, {
 			value: "browser",
-			icon: ti.browser.icon,
+			icon: $.browser.icon,
 			title: "Browser"
 		}),
 		/* @__PURE__ */ B.jsx(Q.Item, {
 			value: "styleguide",
-			icon: ti.styleguide.icon,
+			icon: $.styleguide.icon,
 			title: "Styleguide"
 		}),
 		/* @__PURE__ */ B.jsx(Q.Item, {
 			value: "fountain",
-			icon: ti.fountain.icon,
+			icon: $.fountain.icon,
 			title: "Fountain"
 		}),
 		/* @__PURE__ */ B.jsx(Q.Item, {
 			value: "eyes",
-			icon: ti.eyes.icon,
+			icon: $.eyes.icon,
 			title: "Eyes"
 		}),
 		/* @__PURE__ */ B.jsx(Q.Item, {
 			value: "calculator",
-			icon: ti.calculator.icon,
+			icon: $.calculator.icon,
 			title: "Calculator"
 		}),
 		/* @__PURE__ */ B.jsx(Q.Item, {
 			value: "clock",
-			icon: ti.clock.icon,
+			icon: $.clock.icon,
 			title: "Clock"
 		}),
 		/* @__PURE__ */ B.jsx(Q.Item, {
 			value: "calendar",
-			icon: ti.calendar.icon,
+			icon: $.calendar.icon,
 			title: "Calendar"
 		})
 	], e[10] = S) : S = e[10];
@@ -2429,16 +2434,16 @@ function si() {
 				})
 			})]
 		}), /* @__PURE__ */ B.jsx(ri, {})]
-	}), e[15] = O) : O = e[15], e[16] !== a || e[17] !== n) {
+	}), e[15] = O) : O = e[15], e[16] !== o || e[17] !== r) {
 		let t;
-		e[19] === a ? t = e[20] : (t = (e) => {
+		e[19] === o ? t = e[20] : (t = (e) => {
 			let { id: t, icon: n, title: r } = e;
 			return /* @__PURE__ */ B.jsx(Q.Item, {
 				icon: n,
 				title: r,
-				selected: t === a.at(-1)
+				selected: t === o.at(-1)
 			});
-		}, e[19] = a, e[20] = t), k = n.map(t), e[16] = a, e[17] = n, e[18] = k;
+		}, e[19] = o, e[20] = t), k = r.map(t), e[16] = o, e[17] = r, e[18] = k;
 	} else k = e[18];
 	if (e[21] === k ? A = e[22] : (A = /* @__PURE__ */ B.jsx(J, {
 		absolute: !0,
@@ -2450,24 +2455,24 @@ function si() {
 			fillColor: "$content",
 			children: k
 		})
-	}), e[21] = k, e[22] = A), e[23] !== c || e[24] !== a || e[25] !== n) {
+	}), e[21] = k, e[22] = A), e[23] !== l || e[24] !== o || e[25] !== r) {
 		let t;
-		e[27] !== c || e[28] !== a ? (t = (e) => {
-			let { id: t, title: n, client: r, position: i, size: o, minimumSize: s } = e;
-			return /* @__PURE__ */ B.jsx(un, {
+		e[27] !== l || e[28] !== o ? (t = (e) => {
+			let { id: t, title: n, client: r, position: i, size: a, minimumSize: s } = e;
+			return /* @__PURE__ */ B.jsx(dn, {
 				id: t,
 				title: n,
 				position: i,
-				size: o,
+				size: a,
 				minimumSize: s,
-				order: a.indexOf(t),
-				onFocus: c,
+				order: o.indexOf(t),
+				onFocus: l,
 				onInitialLayout: m,
-				onDimensionsChange: d,
+				onDimensionsChange: f,
 				onRequestClose: y,
 				children: r
 			}, t);
-		}, e[27] = c, e[28] = a, e[29] = t) : t = e[29], j = n.map(t), e[23] = c, e[24] = a, e[25] = n, e[26] = j;
+		}, e[27] = l, e[28] = o, e[29] = t) : t = e[29], j = r.map(t), e[23] = l, e[24] = o, e[25] = r, e[26] = j;
 	} else j = e[26];
 	return e[30] !== A || e[31] !== j ? (M = /* @__PURE__ */ B.jsxs(J, {
 		flex: !0,
@@ -2479,13 +2484,13 @@ function si() {
 		})]
 	}), e[30] = A, e[31] = j, e[32] = M) : M = e[32], M;
 }
-function ci(e) {
+function li(e) {
 	return e.id;
 }
-function li(e) {
+function ui(e) {
 	return {
 		id: crypto.randomUUID(),
 		...e
 	};
 }
-export { Z as Button, dt as Checkbox, rn as Checklist, si as Desktop, V as Divider, lt as Form, le as Icon, $ as Input, ue as Label, et as List, Q as Menu, ot as Modal, it as Popover, en as Select, rt as Table, Y as Text, J as View, un as Window, ti as clients };
+export { Z as Button, en as Checkbox, an as Checklist, ci as Desktop, V as Divider, lt as Form, le as Icon, dt as Input, ue as Label, et as List, Q as Menu, ot as Modal, it as Popover, tn as Select, rt as Table, Y as Text, J as View, dn as Window, $ as clients };
