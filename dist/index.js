@@ -2488,4 +2488,4 @@ function li(e) {
 		...e
 	};
 }
-export { Z as Button, dt as Checkbox, rn as Checklist, si as Desktop, V as Divider, lt as Form, le as Icon, $ as Input, ue as Label, et as List, Q as Menu, ot as Modal, it as Popover, en as Select, rt as Table, Y as Text, J as View, un as Window };
+export { Z as Button, dt as Checkbox, rn as Checklist, si as Desktop, V as Divider, lt as Form, le as Icon, $ as Input, ue as Label, et as List, Q as Menu, ot as Modal, it as Popover, en as Select, rt as Table, Y as Text, J as View, un as Window, ti as clients };
