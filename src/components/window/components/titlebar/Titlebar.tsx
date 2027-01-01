@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { XIcon } from "lucide-react";
+import { MinusIcon, XIcon } from "lucide-react";
 
 import type { Component } from "../../../../types";
 
@@ -11,6 +11,7 @@ export default function Titlebar({
   onMoveUpdate,
   onMoveEnd,
   onCloseButtonClick,
+  onMinimizeButtonClick,
   ...props
 }: Component<
   {
@@ -18,6 +19,7 @@ export default function Titlebar({
     onMoveUpdate: (deltaX: number, deltaY: number) => void;
     onMoveEnd: () => void;
     onCloseButtonClick: () => void;
+    onMinimizeButtonClick: () => void;
   },
   typeof View<"div">
 >) {
@@ -52,6 +54,10 @@ export default function Titlebar({
     onCloseButtonClick();
   };
 
+  const handleMinimizeButtonClick = () => {
+    onMinimizeButtonClick();
+  };
+
   //
 
   const buttonProps = {
@@ -81,7 +87,7 @@ export default function Titlebar({
       <Text flex light textAlign="center" fontWeight="700">
         {children}
       </Text>
-      <View style={{ width: 24, height: 24 }} />
+      <Button hover rounded fillColor="$border" icon={MinusIcon} {...buttonProps} onClick={handleMinimizeButtonClick} />
     </View>
   );
 }

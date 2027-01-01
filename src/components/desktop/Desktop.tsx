@@ -17,6 +17,7 @@ export type Client = {
   position?: { x: number; y: number };
   size?: { width?: number; height?: number };
   minimumSize?: { width?: number; height?: number };
+  minimized?: boolean;
 };
 
 function initClient(clients: Record<string, Client>, clientName: string, args?: Record<string, string>) {
@@ -68,6 +69,8 @@ export default function Desktop() {
   //
 
   const handleWindowFocus = (id: string) => {
+    setWindows((windows) => windows.map((window) => (window.id !== id ? window : { ...window, minimized: false })));
+
     if (orderedWindowIds.at(-1) !== id) {
       setOrderedWindowIds((orderedWindowIds) => [...orderedWindowIds.filter((windowId) => windowId !== id), id]);
     }
@@ -104,6 +107,7 @@ export default function Desktop() {
                 },
               }),
               ...(!window.minimumSize && { minimumSize: minimumSize }),
+              size: initialSize,
             }
           : window,
       ),
@@ -126,6 +130,12 @@ export default function Desktop() {
   const handleWWindowRequestClose = (id: string) => {
     setWindows((windows) => windows.filter((window) => window.id !== id));
     setOrderedWindowIds((windowIds) => windowIds.filter((windowId) => windowId !== id));
+  };
+
+  const handleWWindowRequestMinimize = (id: string) => {
+    setWindows((windows) =>
+      windows.map((window) => (window.id === id ? { ...window, minimized: !window.minimized } : window)),
+    );
   };
 
   //
@@ -164,11 +174,16 @@ export default function Desktop() {
         <View absolute /* shadow */ padding="16px" className={styles.Dock}>
           <View rounded padding="8px 0px" fillColor="$content">
             {windows.map(({ id, icon, title }) => (
-              <Menu.Item icon={icon} title={title} selected={id === orderedWindowIds.at(-1)} />
+              <Menu.Item
+                icon={icon}
+                title={title}
+                selected={id === orderedWindowIds.at(-1)}
+                onClick={() => handleWindowFocus(id)}
+              />
             ))}
           </View>
         </View>
-        {windows.map(({ id, title, client, position, size, minimumSize }) => (
+        {windows.map(({ id, title, client, position, size, minimumSize, minimized }) => (
           <Window
             key={id}
             id={id}
@@ -176,11 +191,13 @@ export default function Desktop() {
             position={position}
             size={size}
             minimumSize={minimumSize}
+            minimized={!!minimized}
             order={orderedWindowIds.indexOf(id)}
             onFocus={handleWindowFocus}
             onInitialLayout={handleWindowInitialLayout}
             onDimensionsChange={handleWindowDimensionsChange}
             onRequestClose={handleWWindowRequestClose}
+            onRequestMinimize={handleWWindowRequestMinimize}
           >
             {client}
           </Window>

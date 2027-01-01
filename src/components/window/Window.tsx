@@ -14,11 +14,13 @@ export default function Window({
   size,
   minimumSize,
   order,
+  minimized,
   children,
   onFocus,
   onInitialLayout,
   onDimensionsChange,
   onRequestClose,
+  onRequestMinimize,
 }: Component<
   {
     id: string;
@@ -27,6 +29,7 @@ export default function Window({
     size?: { width?: number; height?: number };
     minimumSize?: { width?: number; height?: number };
     order: number;
+    minimized: boolean;
     onFocus?: (id: string) => void;
     onInitialLayout?: (
       id: string,
@@ -39,6 +42,7 @@ export default function Window({
       size: { width: number; height: number },
     ) => void;
     onRequestClose?: (id: string) => void;
+    onRequestMinimize?: (id: string) => void;
   },
   typeof View<"div">
 >) {
@@ -51,14 +55,6 @@ export default function Window({
     onFocus?.(id);
   };
 
-  const handleDimensionsChangeBegin = () => {
-    if (windowElementRef.current) {
-      windowElementRef.current.style.willChange = "left, top, width, height";
-
-      initialWindowRectRef.current = windowElementRef.current.getBoundingClientRect();
-    }
-  };
-
   const handlePositionChangeUpdate = (deltaLeft: number, deltaTop: number) => {
     if (windowElementRef.current && initialWindowRectRef.current && windowElementRef.current.parentElement) {
       const parentTop = windowElementRef.current.parentElement.offsetTop;
@@ -68,12 +64,15 @@ export default function Window({
     }
   };
 
-  const handleDimensionsChangeUpdate = (
-    deltaLeft: number,
-    deltaTop: number,
-    deltaWidth: number = 0,
-    deltaHeight: number = 0,
-  ) => {
+  const handleResizeChangeBegin = () => {
+    if (windowElementRef.current) {
+      windowElementRef.current.style.willChange = "left, top, width, height";
+
+      initialWindowRectRef.current = windowElementRef.current.getBoundingClientRect();
+    }
+  };
+
+  const handleResizeChangeUpdate = (deltaLeft: number, deltaTop: number, deltaWidth: number, deltaHeight: number) => {
     if (windowElementRef.current && initialWindowRectRef.current && windowElementRef.current.parentElement) {
       const parentTop = windowElementRef.current.parentElement.offsetTop;
 
@@ -91,7 +90,7 @@ export default function Window({
     }
   };
 
-  const handleDiemensionsChangeEnd = () => {
+  const handleResizeChangeEnd = () => {
     if (windowElementRef.current && initialWindowRectRef.current && windowElementRef.current.parentElement) {
       const windowRect = windowElementRef.current.getBoundingClientRect();
 
@@ -110,6 +109,10 @@ export default function Window({
 
   const handleCloseButtonClick = () => {
     onRequestClose?.(id);
+  };
+
+  const handleMinimizeButtonClick = () => {
+    onRequestMinimize?.(id);
   };
 
   //
@@ -152,6 +155,10 @@ export default function Window({
 
   //
 
+  if (minimized) {
+    return null;
+  }
+
   const windowStyle = {
     left: position?.x,
     top: position?.y,
@@ -172,15 +179,16 @@ export default function Window({
     >
       <Frame
         absolute
-        onResizeBegin={handleDimensionsChangeBegin}
-        onResizeUpdate={handleDimensionsChangeUpdate}
-        onResizeEnd={handleDiemensionsChangeEnd}
+        onResizeBegin={handleResizeChangeBegin}
+        onResizeUpdate={handleResizeChangeUpdate}
+        onResizeEnd={handleResizeChangeEnd}
       />
       <Titlebar
-        onMoveBegin={handleDimensionsChangeBegin}
+        onMoveBegin={handleResizeChangeBegin}
         onMoveUpdate={handlePositionChangeUpdate}
-        onMoveEnd={handleDiemensionsChangeEnd}
+        onMoveEnd={handleResizeChangeEnd}
         onCloseButtonClick={handleCloseButtonClick}
+        onMinimizeButtonClick={handleMinimizeButtonClick}
       >
         {title}
       </Titlebar>
