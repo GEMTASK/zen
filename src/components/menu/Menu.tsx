@@ -86,7 +86,7 @@ export default function Menu({
     <View padding="8px 0px">
       {items.map((item, index) =>
         React.cloneElement(item, {
-          key: index,
+          key: item.key ?? index,
           _onSelect: handleItemSelect,
         }),
       )}

@@ -72,9 +72,11 @@ export default function Button({
       className={buttonClassName}
       {...props}
     >
-      {icon && <Icon icon={icon} size={16} style={{ margin: "-2px 0" }} />}
-      {/* {children && <Text fontWeight={pill ? "500" : undefined}>{children}</Text>} */}
-      {children && <Text fontWeight={bold ? "500" : undefined}>{children}</Text>}
+      <View flex horizontal spacing="8px">
+        {icon && <Icon icon={icon} size={16} style={{ margin: "-2px 0" }} />}
+        {/* {children && <Text fontWeight={pill ? "500" : undefined}>{children}</Text>} */}
+        {children && <Text fontWeight={bold ? "500" : undefined}>{children}</Text>}
+      </View>
       {rightIcon && <Icon icon={rightIcon} size={16} style={{ margin: `-2px ${horizontalIconMargin}px` }} />}
     </View>
   );

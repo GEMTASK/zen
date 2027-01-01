@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { CircleQuestionMarkIcon } from "lucide-react";
+import React, { useState } from "react";
+import { CircleQuestionMarkIcon, MinusIcon } from "lucide-react";
 
 import clients from "./clients";
 
 import { Menu, View, Window } from "..";
+
 import Clock from "./components/clock";
 
 // import trianglesImage from "../../assets/wallpaper.jpg";
@@ -37,7 +38,7 @@ function initClient(clients: Record<string, Client>, clientName: string, args?: 
 }
 
 const startupClients: Client[] = [
-  { ...clients.styleguide, position: { x: 15, y: 15 } },
+  // { ...clients.styleguide, position: { x: 15, y: 15 } },
   // { ...clients.fountain, position: { x: 330, y: 15 } },
   // { ...clients.eyes, position: { x: 645, y: 15 } },
 ];
@@ -69,6 +70,8 @@ export default function Desktop() {
   //
 
   const handleWindowFocus = (id: string) => {
+    console.log("handleWindowFocus", windows[0]?.size);
+
     setWindows((windows) => windows.map((window) => (window.id !== id ? window : { ...window, minimized: false })));
 
     if (orderedWindowIds.at(-1) !== id) {
@@ -141,17 +144,17 @@ export default function Desktop() {
   //
 
   const desktopMenuItems = [
-    <Menu.Item value="about" icon={CircleQuestionMarkIcon} title="About Desktop" />, //
+    <Menu.Item key="about" value="about" icon={CircleQuestionMarkIcon} title="About Desktop" />, //
   ];
 
   const utilitiesMenuItems = [
-    <Menu.Item value="browser" icon={clients.browser.icon} title="Browser" />,
-    <Menu.Item value="styleguide" icon={clients.styleguide.icon} title="Styleguide" />,
-    <Menu.Item value="fountain" icon={clients.fountain.icon} title="Fountain" />,
-    <Menu.Item value="eyes" icon={clients.eyes.icon} title="Eyes" />,
-    <Menu.Item value="calculator" icon={clients.calculator.icon} title="Calculator" />,
-    <Menu.Item value="clock" icon={clients.clock.icon} title="Clock" />,
-    <Menu.Item value="calendar" icon={clients.calendar.icon} title="Calendar" />,
+    <Menu.Item key="browser" value="browser" icon={clients.browser.icon} title="Browser" />,
+    <Menu.Item key="styleguide" value="styleguide" icon={clients.styleguide.icon} title="Styleguide" />,
+    <Menu.Item key="fountain" value="fountain" icon={clients.fountain.icon} title="Fountain" />,
+    <Menu.Item key="eyes" value="eyes" icon={clients.eyes.icon} title="Eyes" />,
+    <Menu.Item key="calculator" value="calculator" icon={clients.calculator.icon} title="Calculator" />,
+    <Menu.Item key="clock" value="clock" icon={clients.clock.icon} title="Clock" />,
+    <Menu.Item key="calendar" value="calendar" icon={clients.calendar.icon} title="Calendar" />,
   ];
 
   //
@@ -173,35 +176,38 @@ export default function Desktop() {
       <View flex className={styles.Desktop}>
         <View absolute /* shadow */ padding="16px" className={styles.Dock}>
           <View rounded padding="8px 0px" fillColor="$content">
-            {windows.map(({ id, icon, title }) => (
+            {windows.map(({ id, icon, title, minimized }) => (
               <Menu.Item
+                key={id}
                 icon={icon}
                 title={title}
                 selected={id === orderedWindowIds.at(-1)}
+                rightIcon={minimized ? MinusIcon : undefined}
                 onClick={() => handleWindowFocus(id)}
               />
             ))}
           </View>
         </View>
-        {windows.map(({ id, title, client, position, size, minimumSize, minimized }) => (
-          <Window
-            key={id}
-            id={id}
-            title={title}
-            position={position}
-            size={size}
-            minimumSize={minimumSize}
-            minimized={!!minimized}
-            order={orderedWindowIds.indexOf(id)}
-            onFocus={handleWindowFocus}
-            onInitialLayout={handleWindowInitialLayout}
-            onDimensionsChange={handleWindowDimensionsChange}
-            onRequestClose={handleWWindowRequestClose}
-            onRequestMinimize={handleWWindowRequestMinimize}
-          >
-            {client}
-          </Window>
-        ))}
+        {windows
+          .filter(({ minimized }) => !minimized)
+          .map(({ id, title, client, position, size, minimumSize }) => (
+            <Window
+              key={id}
+              id={id}
+              title={title}
+              position={position}
+              size={size}
+              minimumSize={minimumSize}
+              order={orderedWindowIds.indexOf(id)}
+              onFocus={handleWindowFocus}
+              onInitialLayout={handleWindowInitialLayout}
+              onDimensionsChange={handleWindowDimensionsChange}
+              onRequestClose={handleWWindowRequestClose}
+              onRequestMinimize={handleWWindowRequestMinimize}
+            >
+              {client}
+            </Window>
+          ))}
       </View>
     </View>
   );

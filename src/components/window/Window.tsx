@@ -14,7 +14,6 @@ export default function Window({
   size,
   minimumSize,
   order,
-  minimized,
   children,
   onFocus,
   onInitialLayout,
@@ -29,7 +28,6 @@ export default function Window({
     size?: { width?: number; height?: number };
     minimumSize?: { width?: number; height?: number };
     order: number;
-    minimized: boolean;
     onFocus?: (id: string) => void;
     onInitialLayout?: (
       id: string,
@@ -141,12 +139,14 @@ export default function Window({
   });
 
   useLayoutEffect(() => {
-    console.log("Window useLayoutEffect()");
+    console.log("Window useLayoutEffect() onMount()");
 
     onMount();
   }, []);
 
   useLayoutEffect(() => {
+    console.log("Window useLayoutEffect()");
+
     if (windowElementRef.current) {
       windowElementRef.current.style.width = `${size?.width}px`;
       windowElementRef.current.style.height = `${size?.height}px`;
@@ -154,10 +154,6 @@ export default function Window({
   }, [size?.width, size?.height]);
 
   //
-
-  if (minimized) {
-    return null;
-  }
 
   const windowStyle = {
     left: position?.x,
