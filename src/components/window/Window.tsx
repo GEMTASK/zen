@@ -7,6 +7,8 @@ import { View } from "..";
 import Titlebar from "./components/titlebar";
 import Frame from "./components/frame";
 
+import styles from "./Window.module.css";
+
 export default function Window({
   id,
   title,
@@ -14,6 +16,7 @@ export default function Window({
   size,
   minimumSize,
   order,
+  minimized,
   children,
   onFocus,
   onInitialLayout,
@@ -28,6 +31,7 @@ export default function Window({
     size?: { width?: number; height?: number };
     minimumSize?: { width?: number; height?: number };
     order: number;
+    minimized: boolean;
     onFocus?: (id: string) => void;
     onInitialLayout?: (
       id: string,
@@ -106,11 +110,23 @@ export default function Window({
   };
 
   const handleCloseButtonClick = () => {
-    onRequestClose?.(id);
+    if (windowElementRef.current && styles.close) {
+      windowElementRef.current.addEventListener("animationend", () => {
+        onRequestClose?.(id);
+      });
+
+      windowElementRef.current.classList.add(styles.close);
+    }
   };
 
   const handleMinimizeButtonClick = () => {
-    onRequestMinimize?.(id);
+    if (windowElementRef.current && styles.minimize) {
+      windowElementRef.current.addEventListener("animationend", () => {
+        onRequestMinimize?.(id);
+      });
+
+      windowElementRef.current.classList.add(styles.minimize);
+    }
   };
 
   //
@@ -153,6 +169,15 @@ export default function Window({
     }
   }, [size?.width, size?.height]);
 
+  // useLayoutEffect(() => {
+  //   console.log("here");
+  //   if (minimized && windowElementRef.current && styles.minimize) {
+  //     windowElementRef.current.classList.add(styles.minimize);
+  //   } else if (!minimized && windowElementRef.current && styles.minimize) {
+  //     windowElementRef.current.classList.remove(styles.minimize);
+  //   }
+  // }, [minimized]);
+
   //
 
   const windowStyle = {
@@ -171,6 +196,7 @@ export default function Window({
       fillColor="$content"
       ref={windowElementRef}
       style={windowStyle}
+      className={styles.Window}
       onPointerDown={handleWindowFocus}
     >
       <Frame

@@ -125,7 +125,7 @@ export default function Desktop() {
     const client = initClient(clients, clientName);
 
     if (client) {
-      setWindows((windows) => [...windows, client]);
+      setWindows((windows) => [...windows, { ...client, minimized: false }]);
       setOrderedWindowIds((windowIds) => [...windowIds, client.id]);
     }
   };
@@ -136,9 +136,7 @@ export default function Desktop() {
   };
 
   const handleWWindowRequestMinimize = (id: string) => {
-    setWindows((windows) =>
-      windows.map((window) => (window.id === id ? { ...window, minimized: !window.minimized } : window)),
-    );
+    setWindows((windows) => windows.map((window) => (window.id === id ? { ...window, minimized: true } : window)));
   };
 
   //
@@ -190,7 +188,7 @@ export default function Desktop() {
         </View>
         {windows
           .filter(({ minimized }) => !minimized)
-          .map(({ id, title, client, position, size, minimumSize }) => (
+          .map(({ id, title, client, position, size, minimumSize, minimized }) => (
             <Window
               key={id}
               id={id}
@@ -199,6 +197,7 @@ export default function Desktop() {
               size={size}
               minimumSize={minimumSize}
               order={orderedWindowIds.indexOf(id)}
+              minimized={!!minimized}
               onFocus={handleWindowFocus}
               onInitialLayout={handleWindowInitialLayout}
               onDimensionsChange={handleWindowDimensionsChange}
